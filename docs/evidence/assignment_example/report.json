@@ -1,0 +1,463 @@
+{
+  "llm": {
+    "calls": 5,
+    "failed": 0,
+    "models": [
+      "gemini-4-hydrogen"
+    ],
+    "seconds": 59.1,
+    "input_tokens": 15614,
+    "output_tokens": 4208
+  },
+  "run": 2,
+  "vms": null,
+  "actions": [
+    {
+      "kind": "dispatch",
+      "action": "Dispatch Saudi Red Crescent Authority (997) from Red Crescent Station - Al Olaya (4.6 km) to Intersection A (King Fahd Rd / King Abdullah Rd), approaching from the north-west (upwind) via Al Takhassusi St for triage and potential transport to Olaya Medical Complex (3.0 km).",
+      "status": "sent_earlier",
+      "priority": "immediate",
+      "citations": [
+        "KB-01 §4.1",
+        "KB-02 §5.1",
+        "KB-03 §5.1",
+        "KB-04 §3.1"
+      ],
+      "responder": "red_crescent",
+      "needs_approval": false
+    },
+    {
+      "kind": "dispatch",
+      "action": "Dispatch Civil Defense (998) from Civil Defense Station 12 - Al Mursalat (1.4 km) to Intersection A (King Fahd Rd / King Abdullah Rd), approaching from the north-west (upwind) via Al Takhassusi St to address vehicle smoke and investigate sensor env-int-a-01 readings (5.3 %/m).",
+      "status": "sent_earlier",
+      "priority": "immediate",
+      "citations": [
+        "KB-01 §4.3",
+        "KB-02 §5.1",
+        "KB-03 §4.1",
+        "KB-03 §4.2",
+        "KB-03 §5.1"
+      ],
+      "responder": "civil_defense",
+      "needs_approval": false
+    },
+    {
+      "kind": "dispatch",
+      "action": "Dispatch Traffic Police (993) from Traffic Police - North Sector (2.1 km) to Intersection A (King Fahd Rd / King Abdullah Rd), approaching from the north-west (upwind) via Al Takhassusi St to secure the 3-lane blockage and manage scene traffic.",
+      "status": "sent_earlier",
+      "priority": "immediate",
+      "citations": [
+        "KB-01 §4.1",
+        "KB-02 §5.1",
+        "KB-03 §5.1"
+      ],
+      "responder": "traffic_police",
+      "needs_approval": false
+    },
+    {
+      "kind": "notify",
+      "action": "Notify Traffic Management Centre of INC-1043 at Intersection A (King Fahd Rd / King Abdullah Rd) to adjust traffic signals and mitigate heavy congestion across the 3 blocked lanes.",
+      "status": "sent",
+      "priority": "immediate",
+      "citations": [
+        "KB-01 §4.1"
+      ],
+      "responder": "traffic_management",
+      "needs_approval": false
+    },
+    {
+      "kind": "diversion",
+      "action": "Recommend activating pre-approved diversions at INT-A pending duty-officer approval: Northbound King Fahd Rd exit early at Al Takhassusi St north to Northern Ring Rd; Eastbound King Abdullah Rd via Olaya St northbound to Imam Saud bin Abdulaziz Rd; Westbound King Abdullah Rd via Al Takhassusi St southbound; divert heavy vehicles (>3.5 tonnes) at the previous major interchange.",
+      "status": "approved_earlier",
+      "priority": "high",
+      "citations": [
+        "KB-01 §10.1",
+        "KB-01 §10.2",
+        "KB-01 §11.4"
+      ],
+      "responder": "traffic_management",
+      "needs_approval": true
+    },
+    {
+      "kind": "notify",
+      "action": "Notify the Environment Authority (National Center for Environmental Compliance) of smoke obscuration above alert threshold (5.3 %/m, peaking at 6.3 %/m on sensor env-int-a-01) at Intersection A (King Fahd Rd / King Abdullah Rd).",
+      "status": "sent",
+      "priority": "high",
+      "citations": [
+        "KB-03 §4.1"
+      ],
+      "responder": "environment_authority",
+      "needs_approval": false
+    },
+    {
+      "kind": "notify",
+      "action": "Notify COC Duty Officer within 2 minutes of High-severity classification (100% confidence) for INC-1043 at Intersection A with all recommended response, diversion, and Level 2 escalation actions for review and approval.",
+      "status": "sent",
+      "priority": "immediate",
+      "citations": [
+        "KB-02 §2.2",
+        "KB-02 §4.1",
+        "KB-02 §5.2"
+      ],
+      "responder": "coc_duty_officer",
+      "needs_approval": false
+    },
+    {
+      "kind": "escalation",
+      "action": "Recommend Level 2 (City) escalation broadcast to partner agencies upon COC Duty Officer approval, activating a multi-agency coordination cell with liaison officers from Traffic Police, Saudi Red Crescent, and Civil Defense for INC-1043 at Intersection A.",
+      "status": "approved_earlier",
+      "priority": "high",
+      "citations": [
+        "KB-02 §3.3",
+        "KB-02 §5.1",
+        "KB-04 §4.2"
+      ],
+      "responder": "coc_duty_officer",
+      "needs_approval": true
+    }
+  ],
+  "outcome": [
+    {
+      "items": [
+        "Saudi Red Crescent (997)",
+        "Civil Defense (998)",
+        "Traffic Police (993)"
+      ],
+      "title": "Alerted at once"
+    },
+    {
+      "items": [
+        "Traffic Management Centre",
+        "Environment authority (NCEC)",
+        "COC duty officer"
+      ],
+      "title": "Notified"
+    },
+    {
+      "items": [
+        "diversion",
+        "escalation broadcast"
+      ],
+      "title": "Approved in an earlier run"
+    }
+  ],
+  "summary": "Confirmed 3-vehicle multi-vehicle collision with smoke (5.3 %/m, peaking at 6.3 %/m on sensor env-int-a-01) blocking 3 lanes and causing heavy congestion at Intersection A (King Fahd Rd / King Abdullah Rd), verified by citizen report and drone video (100% High confidence). Immediate upwind dispatches from the north-west via Al Takhassusi St, signal management, pre-approved diversions, environmental notification, Level 2 escalation, and duty-officer notification are recommended. Alerted at once: Saudi Red Crescent (997), Civil Defense (998), Traffic Police (993). Notified: Traffic Management Centre, Environment authority (NCEC), COC duty officer. Approved in an earlier run: diversion, escalation broadcast.",
+  "approval": {
+    "decision": "not_required"
+  },
+  "degraded": [],
+  "evidence": [
+    {
+      "why": "Camera cam-int-a-01 reports heavy congestion (22 vehicles at mean speed 0.07 box-heights/s), which is an expected effect of the intersection collision and blocked lanes.",
+      "time": "11:51:03",
+      "source": "camera:cam-int-a-01",
+      "read_by": "rule",
+      "event_id": "evt-f4718f5bd6c6",
+      "relation": "consistent",
+      "event_type": "congestion",
+      "observation": "Heavy congestion: 22 vehicles, mean speed 0.07 box-heights/s"
+    },
+    {
+      "why": "Environmental sensor env-int-a-01 detected smoke obscuration at 5.3 %/m (above the 4.0 %/m threshold), consistent with the citizen report of smoke coming from one of the crashed vehicles.",
+      "time": "11:51:43",
+      "source": "sensor:env-int-a-01",
+      "read_by": "rule",
+      "event_id": "evt-3cc7cfef3208",
+      "relation": "consistent",
+      "event_type": "sensor_threshold",
+      "observation": "Smoke obscuration 5.3 %/m, above the 4 %/m alert threshold"
+    },
+    {
+      "why": "Citizen report directly describes two cars colliding at the King Fahd and King Abdullah intersection with smoke coming from one vehicle and northbound traffic stuck.",
+      "time": "11:52:33",
+      "source": "citizen:citizen-app",
+      "read_by": "llm_text",
+      "event_id": "evt-e9abbb9f5f2d",
+      "relation": "direct",
+      "event_type": "citizen_report",
+      "observation": "Two cars crashed at the King Fahd and King Abdullah intersection, with smoke coming out of one vehicle and northbound traffic stuck."
+    },
+    {
+      "why": "Drone aerial imagery directly confirms a multi-vehicle collision in the middle of the intersection with vehicles stopped at irregular angles, multiple people on the roadway, and emergency vehicles blocking 3 lanes.",
+      "time": "11:53:35",
+      "source": "drone:drone-tello-01",
+      "read_by": "llm_vision",
+      "event_id": "evt-2c0f18ad00cb",
+      "relation": "direct",
+      "event_type": "drone_verification",
+      "observation": "Aerial frames show a multi-vehicle collision in the middle of the intersection with a silver SUV and white vehicles stopped at irregular angles, multiple people on the roadway, and two fire trucks and an ambulance blocking lanes on scene."
+    }
+  ],
+  "location": {
+    "id": "INT-A",
+    "lat": 24.7413,
+    "lon": 46.6578,
+    "name": "Intersection A - King Fahd Rd / King Abdullah Rd"
+  },
+  "messages": [
+    {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T08:54:45.152390+00:00",
+      "recipient": "traffic_management",
+      "message_ar": "البلاغ INC-1043: حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (100%). الموقع: التقاطع أ - طريق الملك فهد / طريق الملك عبدالله (24.7413, 46.6578). المعطيات: 3 مركبات، إغلاق 3 مسارات وازدحام شديد، دخان 5.3 %/م (تنبيه 4). الاتجاه: من الشمال الغربي مع اتجاه الريح. الجهات المشاركة: الهلال الأحمر، الدفاع المدني، المرور. الإجراء المطلوب: تعديل الإشارات المرورية في التقاطع أ لتخفيف الازدحام الشديد عبر المسارات الثلاثة المغلقة.",
+      "message_en": "INC-1043: Multi-vehicle collision. Severity: High, Confidence: High (100%). Location: Intersection A - King Fahd Rd / King Abdullah Rd (24.7413, 46.6578). Known: 3 vehicles involved, 3 lanes blocked causing heavy congestion, smoke 5.3 %/m (alert 4). Approach: from the north-west (upwind). Other agencies responding: Red Crescent, Civil Defense, Traffic Police. Action: Adjust traffic signals at Intersection A to mitigate heavy congestion across the 3 blocked lanes.",
+      "action_index": [
+        3
+      ]
+    },
+    {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T08:54:45.153691+00:00",
+      "recipient": "environment_authority",
+      "message_ar": "البلاغ INC-1043: حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (100%). الموقع: التقاطع أ - طريق الملك فهد / طريق الملك عبدالله (24.7413, 46.6578). المعطيات: 3 مركبات، رصد دخان فوق عتبة التنبيه بنسبة 5.3 %/م وذروة 6.3 %/م على الحساس env-int-a-01 (تنبيه 4). الاتجاه: من الشمال الغربي مع اتجاه الريح. الجهات المشاركة: الهلال الأحمر، الدفاع المدني، المرور. الإجراء المطلوب: متابعة وتقييم مستويات الدخان البيئية التي تجاوزت عتبة التنبيه في التقاطع أ.",
+      "message_en": "INC-1043: Multi-vehicle collision. Severity: High, Confidence: High (100%). Location: Intersection A - King Fahd Rd / King Abdullah Rd (24.7413, 46.6578). Known: 3 vehicles involved, smoke obscuration above alert threshold at 5.3 %/m peaking at 6.3 %/m on sensor env-int-a-01 (alert 4). Approach: from the north-west (upwind). Other agencies responding: Red Crescent, Civil Defense, Traffic Police. Action: Monitor and assess environmental smoke levels above alert threshold at Intersection A.",
+      "action_index": [
+        5
+      ]
+    },
+    {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T08:54:45.154969+00:00",
+      "recipient": "coc_duty_officer",
+      "message_ar": "البلاغ INC-1043: حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (100%). الموقع: التقاطع أ - طريق الملك فهد / طريق الملك عبدالله (24.7413, 46.6578). المعطيات: 3 مركبات، إغلاق 3 مسارات، دخان 5.3 %/م (ذروة 6.3 %/م). الاتجاه: من الشمال الغربي مع اتجاه الريح. الجهات المشاركة: الهلال الأحمر، الدفاع المدني، المرور. الإجراء المطلوب: إشعار عاجل خلال دقيقتين بتصنيف الخطورة العالية (ثقة 100%) ومراجعة إجراءات الاستجابة والتحويلات المقررة مسبقا والتصعيد للمستوى الثاني.",
+      "message_en": "INC-1043: Multi-vehicle collision. Severity: High, Confidence: High (100%). Location: Intersection A - King Fahd Rd / King Abdullah Rd (24.7413, 46.6578). Known: 3 vehicles, 3 lanes blocked, smoke 5.3 %/m (peak 6.3 %/m). Approach: from the north-west (upwind). Other agencies responding: Red Crescent, Civil Defense, Traffic Police. Action: Urgent notice within 2 minutes of High-severity (100% confidence) classification; review recommended response, pre-planned diversions, and Level 2 escalation actions.",
+      "action_index": [
+        6
+      ]
+    }
+  ],
+  "severity": "High",
+  "situation": "Confirmed 3-vehicle multi-vehicle collision with smoke (5.3 %/m, peaking at 6.3 %/m on sensor env-int-a-01) blocking 3 lanes and causing heavy congestion at Intersection A (King Fahd Rd / King Abdullah Rd), verified by citizen report and drone video (100% High confidence). Immediate upwind dispatches from the north-west via Al Takhassusi St, signal management, pre-approved diversions, environmental notification, Level 2 escalation, and duty-officer notification are recommended.",
+  "confidence": {
+    "band": "High",
+    "method": "log-odds evidence fusion with documented source reliabilities (KB-02 §12)",
+    "percent": 100,
+    "contributions": [
+      {
+        "why": "Citizen report directly describes two cars colliding at the King Fahd and King Abdullah intersection with smoke coming from one vehicle and northbound traffic stuck.",
+        "method": "llm_text",
+        "source": "citizen:citizen-app",
+        "weight": 1.0,
+        "event_id": "evt-e9abbb9f5f2d",
+        "relation": "direct",
+        "delta_logit": 2.005,
+        "reliability": 0.65
+      },
+      {
+        "why": "Drone aerial imagery directly confirms a multi-vehicle collision in the middle of the intersection with vehicles stopped at irregular angles, multiple people on the roadway, and emergency vehicles blocking 3 lanes.",
+        "method": "llm_vision",
+        "source": "drone:drone-tello-01",
+        "weight": 1.0,
+        "event_id": "evt-2c0f18ad00cb",
+        "relation": "direct",
+        "delta_logit": 3.584,
+        "reliability": 0.9
+      },
+      {
+        "why": "Camera cam-int-a-01 reports heavy congestion (22 vehicles at mean speed 0.07 box-heights/s), which is an expected effect of the intersection collision and blocked lanes.",
+        "method": "rule",
+        "source": "camera:cam-int-a-01",
+        "weight": 1.0,
+        "event_id": "evt-f4718f5bd6c6",
+        "relation": "consistent",
+        "delta_logit": 0.782,
+        "reliability": 0.7
+      },
+      {
+        "why": "Environmental sensor env-int-a-01 detected smoke obscuration at 5.3 %/m (above the 4.0 %/m threshold), consistent with the citizen report of smoke coming from one of the crashed vehicles.",
+        "method": "rule",
+        "source": "sensor:env-int-a-01",
+        "weight": 1.0,
+        "event_id": "evt-3cc7cfef3208",
+        "relation": "consistent",
+        "delta_logit": 0.97,
+        "reliability": 0.8
+      }
+    ]
+  },
+  "hypothesis": {
+    "alternative": null,
+    "most_likely": "multi_vehicle_collision",
+    "open_questions": [
+      "Confirm whether any occupants or pedestrians sustained injuries given the presence of an ambulance and multiple people on the roadway.",
+      "Confirm whether the vehicle smoke source has been fully mitigated by the fire crews on scene."
+    ]
+  },
+  "held_drafts": [
+    {
+      "mode": "after_approval",
+      "reason": "approved in an earlier run; not sent again",
+      "channel": "notification",
+      "sent_at": null,
+      "recipient": "traffic_management",
+      "message_ar": "البلاغ INC-1043: حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (100%). الموقع: التقاطع أ - طريق الملك فهد / طريق الملك عبدالله (24.7413, 46.6578). المعطيات: 3 مركبات، إغلاق 3 مسارات، دخان 5.3 %/م. الاتجاه: من الشمال الغربي مع اتجاه الريح. الجهات المشاركة: الهلال الأحمر، الدفاع المدني، المرور. الإجراء المطلوب: تفعيل التحويلات في التقاطع أ: المتجه شمالا بطريق الملك فهد عبر التخصصي للطريق الدائري الشمالي؛ المتجه شرقا بطريق الملك عبدالله عبر العليا شمالا لطريق الإمام سعود؛ المتجه غربا عبر التخصصي جنوبا؛ تحويل الشاحنات (>3.5 طن) بالتقاطع الرئيسي السابق.",
+      "message_en": "INC-1043: Multi-vehicle collision. Severity: High, Confidence: High (100%). Location: Intersection A - King Fahd Rd / King Abdullah Rd (24.7413, 46.6578). Known: 3 vehicles, 3 lanes blocked, smoke 5.3 %/m. Approach: from the north-west (upwind). Other agencies: Red Crescent, Civil Defense, Traffic Police. Action: Activate diversions at INT-A: NB King Fahd exit Al Takhassusi north to Northern Ring Rd; EB King Abdullah via Olaya NB to Imam Saud Rd; WB via Al Takhassusi SB; divert heavy vehicles (>3.5t) at prior major interchange.",
+      "action_index": [
+        4
+      ]
+    },
+    {
+      "mode": "after_approval",
+      "reason": "approved in an earlier run; not sent again",
+      "channel": "escalation broadcast",
+      "sent_at": null,
+      "recipient": "coc_duty_officer",
+      "message_ar": "البلاغ INC-1043: حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (100%). الموقع: التقاطع أ - طريق الملك فهد / طريق الملك عبدالله (24.7413, 46.6578). المعطيات: 3 مركبات، إغلاق 3 مسارات، دخان 5.3 %/م. الاتجاه: من الشمال الغربي مع اتجاه الريح. الجهات المشاركة: الهلال الأحمر، الدفاع المدني، المرور. الإجراء المطلوب: بث تصعيد المستوى الثاني (المدينة) للجهات الشريكة (الثقة: عالية 100%) وفق سياسات التصعيد والتحويل المقررة، لتفعيل إدارة الإشارات والتحويلات والإشعار البيئي وخلية تنسيق بمندوبي المرور والهلال الأحمر والدفاع المدني.",
+      "message_en": "INC-1043: Multi-vehicle collision. Severity: High, Confidence: High (100%). Location: Intersection A - King Fahd Rd / King Abdullah Rd (24.7413, 46.6578). Known: 3 vehicles, 3 lanes blocked, smoke 5.3 %/m. Approach: north-west (upwind). Other agencies: Red Crescent, Civil Defense, Traffic Police. Action: Issue Level 2 (City) escalation broadcast to partner agencies (Confidence: High 100%) per city escalation and established diversion policies, activating signal control, diversions, environmental notice, and a multi-agency coordination cell with Traffic Police, Red Crescent, and Civil Defense l",
+      "action_index": [
+        7
+      ]
+    }
+  ],
+  "incident_id": "INC-1043",
+  "generated_at": "2026-12-16T08:54:45.166205+00:00",
+  "policy_check": {
+    "issues": [
+      "message to coc_duty_officer cut to 600 characters (KB-04 §3.2)"
+    ],
+    "attempts": 1,
+    "severity_raised_to_minimum": false
+  },
+  "incident_type": "multi_vehicle_collision",
+  "manual_review": false,
+  "incident_label": "Multi-vehicle collision",
+  "public_advisory": null,
+  "severity_minimum": "High",
+  "severity_reasons": [
+    "KB-02 §10.2: multi vehicle collision is High by default",
+    "KB-02 §10.2: collision with fire or smoke",
+    "KB-02 §10.2: collision with 3 lanes blocked",
+    "Planner: Minimum severity is High under KB-05 §5.1 and KB-02 §10.2 because the incident is a multi-vehicle collision involving 3 vehicles, confirmed smoke above alert threshold (5.3 %/m on env-int-a-01), and 3 lanes blocked, with no suspected casualties or trapped persons reported."
+  ],
+  "related_incidents": [],
+  "supporting_sources": [
+    {
+      "excerpt": "**Multi-vehicle collision**: dispatch Saudi Red Crescent Authority (emergency medical services, 997), Traffic Police (993) and notify the Traffic Management Centre to manage signals and traffic flow. Red Crescent is dispatched for every MVC",
+      "section": "KB-01 Traffic Incident Response Procedures > 4. Mandatory responders by incident type",
+      "chunk_id": "KB-01 §4.1",
+      "document": "KB-01 Traffic Incident Response Procedures"
+    },
+    {
+      "excerpt": "Escalations at High severity or above require confirmation by the COC duty officer before the escalation notification is broadcast to partner agencies. Life-saving dispatch under KB-01 section 4 is never delayed by this approval: the Red Cr",
+      "section": "KB-02 Emergency Escalation Guide > 5. Duty-officer approval",
+      "chunk_id": "KB-02 §5.1",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "Responders approach smoke and fire scenes from upwind. Wind direction and speed are taken from the city weather feed. In Riyadh, the prevailing wind is from the north to north-west.",
+      "section": "KB-03 Environmental Hazard and Aerial Verification Protocol > 5. Approach and protection",
+      "chunk_id": "KB-03 §5.1",
+      "document": "KB-03 Environmental Hazard and Aerial Verification Protocol"
+    },
+    {
+      "excerpt": "A responder alert contains, in this order:\n- incident identifier and type;\n- severity and confidence band;\n- location: name, road and direction, and coordinates;\n- what is known: number of vehicles, persons, hazards (fire, smoke, fuel, CO);",
+      "section": "KB-04 Responder and Public Messaging Standard > 3. Responder alerts",
+      "chunk_id": "KB-04 §3.1",
+      "document": "KB-04 Responder and Public Messaging Standard"
+    },
+    {
+      "excerpt": "**Collision with fire or smoke**: in addition to 4.1 or 4.2, dispatch Civil Defense (fire and rescue, 998). Responders shall approach from upwind (see KB-03 section 5).",
+      "section": "KB-01 Traffic Incident Response Procedures > 4. Mandatory responders by incident type",
+      "chunk_id": "KB-01 §4.3",
+      "document": "KB-01 Traffic Incident Response Procedures"
+    },
+    {
+      "excerpt": "**Smoke or CO above alert threshold**: notify Civil Defense to investigate the source and the environment authority (National Center for Environmental Compliance).",
+      "section": "KB-03 Environmental Hazard and Aerial Verification Protocol > 4. Responders",
+      "chunk_id": "KB-03 §4.1",
+      "document": "KB-03 Environmental Hazard and Aerial Verification Protocol"
+    },
+    {
+      "excerpt": "**Smoke near a road with traffic impact**: follow KB-01 section 4.3 (collision with fire or smoke).",
+      "section": "KB-03 Environmental Hazard and Aerial Verification Protocol > 4. Responders",
+      "chunk_id": "KB-03 §4.2",
+      "document": "KB-03 Environmental Hazard and Aerial Verification Protocol"
+    },
+    {
+      "excerpt": "A diversion plan shall be activated when two or more lanes in one direction are blocked, regardless of incident type.",
+      "section": "KB-01 Traffic Incident Response Procedures > 10. When diversion is required",
+      "chunk_id": "KB-01 §10.1",
+      "document": "KB-01 Traffic Incident Response Procedures"
+    },
+    {
+      "excerpt": "A diversion plan shall be activated for any collision, vehicle fire or road obstruction classified High or Critical under KB-02.",
+      "section": "KB-01 Traffic Incident Response Procedures > 10. When diversion is required",
+      "chunk_id": "KB-01 §10.2",
+      "document": "KB-01 Traffic Incident Response Procedures"
+    },
+    {
+      "excerpt": "Heavy vehicles (more than 3.5 tonnes) shall be diverted at the previous major interchange, not at the last exit before the scene.",
+      "section": "KB-01 Traffic Incident Response Procedures > 11. Choosing the diversion route",
+      "chunk_id": "KB-01 §11.4",
+      "document": "KB-01 Traffic Incident Response Procedures"
+    },
+    {
+      "excerpt": "**High severity and above**: the COC duty officer must always be notified, regardless of the incident type. The notification shall include the recommended actions and the confidence of the incident classification.",
+      "section": "KB-02 Emergency Escalation Guide > 2. Notification rules",
+      "chunk_id": "KB-02 §2.2",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "Notification of the COC duty officer for High severity: within 2 minutes of classification.",
+      "section": "KB-02 Emergency Escalation Guide > 4. Timelines",
+      "chunk_id": "KB-02 §4.1",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "The duty officer may approve, modify (for example change severity) or reject the recommended escalation. The decision, the officer's identity and a short justification are recorded in the incident report.",
+      "section": "KB-02 Emergency Escalation Guide > 5. Duty-officer approval",
+      "chunk_id": "KB-02 §5.2",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "**Level 2 - City**: the COC activates a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent and Civil Defense. Applies to High severity.",
+      "section": "KB-02 Emergency Escalation Guide > 3. Escalation levels",
+      "chunk_id": "KB-02 §3.3",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "An escalation notice at High severity or above is broadcast to partner agencies only after duty-officer approval (KB-02 section 5.1). The notice records the approving officer.",
+      "section": "KB-04 Responder and Public Messaging Standard > 4. Escalation notices",
+      "chunk_id": "KB-04 §4.2",
+      "document": "KB-04 Responder and Public Messaging Standard"
+    },
+    {
+      "excerpt": "An incident is High, unless it is Critical, when any of the following holds:\n- The incident type is a multi-vehicle collision, a vehicle fire, or a pedestrian struck by a vehicle. These types are High by default.\n- Any collision with fire o",
+      "section": "KB-02 Emergency Escalation Guide > 10. Severity criteria > 10.2 High",
+      "chunk_id": "KB-02 §10.2",
+      "document": "KB-02 Emergency Escalation Guide"
+    }
+  ],
+  "unpublished_advisory": {
+    "ar": "تنبيه مروري: يشهد التقاطع أ (طريق الملك فهد مع طريق الملك عبدالله) إغلاق ثلاثة مسارات وازدحاما مروريا شديدا. الطرق البديلة: للمتجهين شمالا عبر طريق الملك فهد الخروج مبكرا إلى شارع التخصصي شمالا نحو الطريق الدائري الشمالي؛ للمتجهين شرقا عبر طريق الملك عبدالله سلوك شارع العليا شمالا إلى طريق الإمام سعود بن عبدالعزيز؛ وللمتجهين غربا سلوك شارع التخصصي جنوبا.",
+    "en": "Traffic advisory: Three lanes are blocked causing heavy congestion at Intersection A (King Fahd Rd and King Abdullah Rd). Alternative routes: Northbound King Fahd Rd traffic should exit early at Al Takhassusi St north to Northern Ring Rd; Eastbound King Abdullah Rd traffic should use Olaya St northbound to Imam Saud bin Abdulaziz Rd; Westbound King Abdullah Rd traffic should use Al Takhassusi St southbound."
+  },
+  "investigation_tool_calls": [
+    {
+      "args": {
+        "minutes": 60,
+        "radius_m": 2000
+      },
+      "tool": "nearby_events"
+    },
+    {
+      "args": {
+        "minutes": 30
+      },
+      "tool": "sensor_history"
+    },
+    {
+      "args": {
+        "minutes": 15
+      },
+      "tool": "traffic_flow"
+    },
+    {
+      "args": {},
+      "tool": "weather"
+    }
+  ]
+}

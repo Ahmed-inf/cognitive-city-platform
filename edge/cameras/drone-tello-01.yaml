@@ -1,0 +1,12 @@
+# The always-on patrol drone. Its video runs through the same edge pipeline; it reports
+# what it sees (people, vehicles, stopped vehicles) as drone_verification events.
+camera_id: drone-tello-01
+location_id: ERR-14
+location_name: Eastern Ring Rd / Khurais Rd interchange (Exit 14)
+lat: 24.7291
+lon: 46.7788
+source_type: drone
+enabled_rules: [drone_verification, person_down]
+# Top-down views need an aerial model: COCO YOLO sees no vehicles from above (DEVLOG, day 1).
+# Trained by experiments/train_aerial.py. The live Tello (low, oblique) can use the COCO default.
+model: models/yolo11s_visdrone_fp16_openvino_model/yolo11s_visdrone.xml

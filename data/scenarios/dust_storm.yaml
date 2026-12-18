@@ -1,0 +1,63 @@
+# A dust front reaches the Northern Ring Road. PM10 passes the 600 µg/m³ visibility-hazard level
+# (KB-03 3.4) and traffic slows. Expect a dust storm, High (KB-02 10.2), the environment authority's
+# advisory and speed-reduction signs (KB-03 4.3), and NO drone flight: KB-03 11.1 forbids outdoor
+# flights at PM10 >= 600, and the policy check enforces it.
+#
+# Times are seconds relative to the last alert (t = 0, stamped "now").
+name: Dust storm on the Northern Ring Road
+about: PM10 above the 600 µg/m³ visibility hazard with slowing traffic. Expect a High dust storm with advisories - and no drone (KB-03 §11.1).
+location: NRR-E
+
+decision:
+  decision: approve
+  officer: COC duty officer (demo)
+  note: Advisory and escalation approved; the speed reduction already went to the TMC.
+
+context:
+  - source_type: sensor
+    source_id: env-nrr-e-01
+    event_type: sensor_reading
+    description: PM10 reading
+    from_s: -600
+    every_s: 60
+    payloads:
+      - {metric: pm10, value: 140, unit: "µg/m³", threshold: 300}
+      - {metric: pm10, value: 210, unit: "µg/m³", threshold: 300}
+      - {metric: pm10, value: 330, unit: "µg/m³", threshold: 300}
+      - {metric: pm10, value: 470, unit: "µg/m³", threshold: 300}
+      - {metric: pm10, value: 590, unit: "µg/m³", threshold: 300}
+      - {metric: pm10, value: 660, unit: "µg/m³", threshold: 300}
+      - {metric: pm10, value: 710, unit: "µg/m³", threshold: 300}
+      - {metric: pm10, value: 740, unit: "µg/m³", threshold: 300}
+      - {metric: pm10, value: 720, unit: "µg/m³", threshold: 300}
+      - {metric: pm10, value: 735, unit: "µg/m³", threshold: 300}
+  - source_type: camera
+    source_id: cam-nrr-e-01
+    event_type: traffic_flow
+    description: periodic vehicle count
+    from_s: -600
+    every_s: 120
+    payloads:
+      - {vehicles_on_road: 18, stopped: 0, mean_speed: 0.71}
+      - {vehicles_on_road: 19, stopped: 0, mean_speed: 0.60}
+      - {vehicles_on_road: 21, stopped: 2, mean_speed: 0.38}
+      - {vehicles_on_road: 24, stopped: 5, mean_speed: 0.22}
+      - {vehicles_on_road: 25, stopped: 6, mean_speed: 0.19}
+
+events:
+  - at_s: -240
+    source_type: sensor
+    source_id: env-nrr-e-01
+    event_type: sensor_threshold
+    location_id: NRR-E
+    description: "PM10 710 µg/m³, above the 600 µg/m³ visibility-hazard level"
+    payload: {metric: pm10, value: 710, unit: "µg/m³", threshold: 600, consecutive_over: 2}
+
+  - at_s: 0
+    source_type: camera
+    source_id: cam-nrr-e-01
+    event_type: congestion
+    location_id: NRR-E
+    confidence: 0.85
+    description: "Heavy congestion: 25 vehicles, mean speed 0.19 box-heights/s, visibility visibly reduced"
+    payload: {vehicles_on_road: 25, mean_speed: 0.19}

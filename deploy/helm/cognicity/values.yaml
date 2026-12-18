@@ -1,0 +1,78 @@
+# CogniCity operations centre on Kubernetes. These defaults run on Docker Desktop's Kubernetes next
+# to the compose stack (other ports); other environments override them (values-gke.yaml). The edge
+# node stays outside the cluster, next to the cameras, and publishes to the MQTT service.
+#
+#   docker build -f deploy/docker/Dockerfile.centre -t cognicity-centre:dev .
+#   kubectl create namespace cognicity
+#   kubectl -n cognicity create secret generic cognicity-gemini --from-env-file=.env
+#   helm install cognicity deploy/helm/cognicity -n cognicity --wait
+
+image:
+  repository: cognicity-centre
+  tag: dev
+  pullPolicy: IfNotPresent  # Docker Desktop's Kubernetes uses the local image store
+
+# The Gemini key comes from a Secret you create, never from this file. Only its GEMINI_API_KEY entry is read.
+gemini:
+  existingSecret: cognicity-gemini
+
+# Plain settings (centre/cognicity/config.py, upper case). Anything not set keeps its default.
+env:
+  LLM_MODEL: gemini-4-hydrogen
+  LLM_FALLBACK_MODEL: gemini-3.5-flash
+  APPROVAL_TIMEOUT_S: "180"  # KB-02 §5.3
+  PUBLIC_URL: http://localhost:8080  # how the edge reaches the API to download uploaded clips
+
+postgres:
+  enabled: true  # false where a managed database is used (Cloud SQL): set database.existingSecret
+  image: pgvector/pgvector:pg17
+  password: cognicity  # for a laptop only; anywhere else use database.existingSecret
+  storage: 5Gi
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 1Gi }
+
+database:
+  existingSecret: ""  # a Secret with key DATABASE_URL; required when postgres.enabled is false
+
+mqtt:
+  enabled: true  # false to use an external broker: set mqtt.url
+  url: ""  # e.g. mqtts://centre:password@broker.example:8883
+  image: eclipse-mosquitto:2
+  service:
+    type: LoadBalancer  # the edge publishes from outside the cluster; Docker Desktop maps it to localhost
+    port: 1884  # 1883 is the compose broker's on the demo laptop
+  storage: 1Gi
+  resources:
+    requests: { cpu: 20m, memory: 32Mi }
+    limits: { memory: 256Mi }
+
+api:
+  replicas: 1
+  service:
+    type: LoadBalancer
+    port: 8080  # 8000 is the compose API's
+  resources:
+    requests: { cpu: 100m, memory: 384Mi }
+    limits: { memory: 1536Mi }
+
+worker:
+  replicas: 2  # an MQTT shared subscription gives each event to one worker
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 512Mi }
+
+agents:
+  replicas: 2  # jobs are claimed with FOR UPDATE SKIP LOCKED: any number of replicas
+  threads: 4  # incidents analysed in parallel per replica
+  resources:
+    requests: { cpu: 200m, memory: 512Mi }
+    limits: { memory: 2Gi }
+
+# Keyframes and uploaded clips. The edge writes keyframes where the centre reads them: on one machine
+# a shared folder (hostPath); in production object storage. Without hostPath, a volume claim.
+media:
+  hostPath: ""
+  storage: 5Gi
+  storageClass: ""
+  accessMode: ReadWriteOnce  # one node; a multi-node cluster needs ReadWriteMany (or object storage)

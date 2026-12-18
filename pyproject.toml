@@ -1,0 +1,28 @@
+# uv workspace: one lock file for the three Python packages.
+#   contracts/  the CityEvent schema shared by edge and centre
+#   edge/       edge node (runs next to the cameras, OpenVINO on the Intel NPU)
+#   centre/     operations centre (api + worker containers)
+[project]
+name = "cognitive-city-platform"
+version = "0.2.0"
+requires-python = ">=3.12,<3.13"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["contracts", "edge", "centre"]
+exclude = ["experiments"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint.isort]
+known-first-party = ["contracts", "edge_node", "cognicity"]
+
+[tool.pytest.ini_options]
+testpaths = ["contracts/tests", "edge/tests", "centre/tests"]

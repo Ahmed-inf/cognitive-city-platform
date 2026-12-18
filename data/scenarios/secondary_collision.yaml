@@ -1,0 +1,78 @@
+# A crash at Intersection A, then a second crash in the queue behind it, 1 km south on King Fahd Rd.
+# The two are more than 600 m apart, so they open two incidents (KB-01 2.3). The investigation of
+# each one sees the other through nearby_events and should link them (cause / consequence), and the
+# planner should add the secondary-collision measures of KB-01 7.2 (queue protection, warnings).
+#
+# Times are seconds relative to the last alert (t = 0, stamped "now").
+name: Secondary collision in the queue behind a crash
+about: A crash at Intersection A, then a rear-end crash in the queue 1 km south. Two incidents; expect them to be linked as cause and consequence.
+location: INT-A
+
+decision:
+  decision: approve
+  officer: COC duty officer (demo)
+  note: Approved; queue protection on King Fahd Rd northbound.
+
+context:
+  - source_type: camera
+    source_id: cam-int-a-01
+    event_type: traffic_flow
+    description: periodic vehicle count
+    from_s: -600
+    every_s: 60
+    payloads:
+      - {vehicles_on_road: 12, stopped: 0, mean_speed: 0.61}
+      - {vehicles_on_road: 13, stopped: 0, mean_speed: 0.58}
+      - {vehicles_on_road: 16, stopped: 4, mean_speed: 0.21}
+      - {vehicles_on_road: 21, stopped: 12, mean_speed: 0.06}
+      - {vehicles_on_road: 23, stopped: 15, mean_speed: 0.04}
+      - {vehicles_on_road: 24, stopped: 17, mean_speed: 0.03}
+      - {vehicles_on_road: 24, stopped: 18, mean_speed: 0.03}
+      - {vehicles_on_road: 25, stopped: 18, mean_speed: 0.02}
+      - {vehicles_on_road: 25, stopped: 19, mean_speed: 0.02}
+      - {vehicles_on_road: 25, stopped: 19, mean_speed: 0.02}
+
+events:
+  # the first crash, at the intersection
+  - at_s: -480
+    source_type: camera
+    source_id: cam-int-a-01
+    event_type: collision_suspected
+    location_id: INT-A
+    confidence: 0.82
+    description: "Two vehicles stopped in contact after one braked hard (track 14 decelerated from 1.3 to 0 box-heights/s)"
+    payload: {vehicles: [car, car], pattern_complete: true}
+
+  - at_s: -455
+    source_type: dispatch
+    source_id: cad-997
+    event_type: dispatch_call
+    location_id: INT-A
+    confidence: 0.9
+    description: >-
+      Caller reports a two-car crash in the middle of the King Fahd / King Abdullah intersection.
+      One driver says his neck hurts. Both cars are blocking the northbound lanes.
+
+  # the queue grows south; 7 minutes later a car hits its tail at speed
+  - at_s: -30
+    source_type: citizen
+    source_id: citizen-app
+    event_type: citizen_report
+    lat: 24.7327
+    lon: 46.6611
+    location_name: Citizen GPS on King Fahd Rd northbound, south of Intersection A
+    confidence: 0.6
+    description: >-
+      A car just slammed into the back of the stopped traffic on King Fahd Road going north.
+      The traffic was standing still because of an accident ahead. Airbags went off.
+
+  - at_s: 0
+    source_type: camera
+    source_id: cam-kfr-n-07
+    event_type: collision_suspected
+    lat: 24.7325
+    lon: 46.6613
+    location_name: King Fahd Rd northbound, 1 km south of Intersection A
+    confidence: 0.77
+    description: "Fast vehicle stopped in contact with the last vehicle of a stationary queue"
+    payload: {vehicles: [car, car], pattern_complete: true}

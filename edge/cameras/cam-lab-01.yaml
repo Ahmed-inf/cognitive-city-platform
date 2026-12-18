@@ -1,0 +1,10 @@
+# The webcam on the desk, standing in for a pole camera at Intersection A during the live demo.
+camera_id: cam-lab-01
+location_id: INT-A
+location_name: Intersection A - King Fahd Rd / King Abdullah Rd
+lat: 24.7413
+lon: 46.6578
+source_type: camera
+enabled_rules: [pedestrian_on_road, person_down]
+zones:
+  road: [[0.0, 0.45], [1.0, 0.45], [1.0, 1.0], [0.0, 1.0]]

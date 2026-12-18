@@ -1,0 +1,93 @@
+# Lint, the centre tests against a real Postgres with pgvector, the edge tests, the centre image
+# (which also builds the console) and the Helm chart. No secrets: nothing here calls Gemini.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.13"  # the version the centre image uses
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Ruff
+        run: |
+          uvx ruff@0.17.7 check centre edge contracts experiments tools
+          uvx ruff@0.17.7 format --check centre edge contracts experiments tools
+
+  centre:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: cognicity
+          POSTGRES_PASSWORD: cognicity
+          POSTGRES_DB: cognicity
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cognicity" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://cognicity:cognicity@localhost:5432/cognicity
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - name: Migrate a fresh database
+        run: uv run --frozen --package cognicity-centre python -m cognicity.migrate
+      - name: Load the knowledge base (real clauses and BM25 terms, zero vectors; no embedding API)
+        run: uv run --frozen --package cognicity-centre python centre/tests/ci_seed_kb.py
+      - name: Centre and contract tests
+        run: uv run --frozen --package cognicity-centre --with pytest pytest -q centre/tests contracts/tests
+
+  edge:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: OpenCV's system libraries
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libgl1 libglib2.0-0 libxcb1
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - name: Edge tests (OpenVINO on the CPU here; the NPU is measured on the edge box)
+        run: uv run --frozen --package edge-node --with pytest pytest -q edge/tests
+
+  image-and-chart:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Centre image (console build, reranker download, dependencies from uv.lock)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.centre
+          tags: cognicity-centre:ci
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - uses: azure/setup-helm@v4
+        with:
+          version: v4.3.3
+      - name: Helm chart
+        run: |
+          helm lint --strict deploy/helm/cognicity
+          helm template cognicity deploy/helm/cognicity > /dev/null

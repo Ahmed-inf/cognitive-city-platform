@@ -1,0 +1,21 @@
+{
+  "dataset": "VisDrone2019-DET val (548 images)",
+  "model": "YOLO11s, COCO-pretrained, fine-tuned on VisDrone train",
+  "imgsz": 640,
+  "epochs_requested": 50,
+  "mAP50": 0.3782,
+  "mAP50_95": 0.2211,
+  "per_class_mAP50_95": {
+    "pedestrian": 0.1821,
+    "people": 0.1065,
+    "bicycle": 0.0566,
+    "car": 0.5324,
+    "van": 0.3015,
+    "truck": 0.2399,
+    "tricycle": 0.1423,
+    "awning-tricycle": 0.085,
+    "bus": 0.3769,
+    "motor": 0.1875
+  },
+  "openvino_model": "models\\yolo11s_visdrone_fp16_openvino_model"
+}

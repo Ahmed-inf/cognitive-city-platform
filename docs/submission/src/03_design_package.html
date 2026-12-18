@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CogniCity: Design package</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+
+<!-- 1 ============================== COVER -->
+<section class="page cover">
+  <div class="row" style="gap:44px;height:100%">
+    <div style="width:500px;display:flex;flex-direction:column">
+      <div class="kicker" style="margin-top:34px">Technical proposal · design package</div>
+      <h1>One verified picture of the city's incidents</h1>
+      <p class="sub">CogniCity: detection on Intel edge boxes, four AI agents grounded in city policy, a drone for verification, and a named duty officer for everything that reaches the public.</p>
+      <div class="grid g2" style="margin-top:auto;margin-bottom:24px;gap:22px 26px">
+        <div class="stat agent"><div class="v">92% → 100%</div><div class="l">the brief's example, before and after the drone</div></div>
+        <div class="stat out"><div class="v">29 s</div><div class="l">first alert to three emergency services dispatched</div></div>
+        <div class="stat human"><div class="v">0</div><div class="l">public-facing actions sent before a person approved</div></div>
+        <div class="stat edge"><div class="v">4</div><div class="l">scenarios run end to end through the working prototype</div></div>
+      </div>
+    </div>
+    <figure style="flex:1;align-self:center">
+      <img class="shot" src="../../evidence/assignment_example/04_approval.png" alt="The operator console with the approval card">
+      <figcaption>The working prototype: the brief's example 44 s after the first alert, three services already dispatched, the officer's approval card open.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · December 2026</span><span>1</span></div>
+  <aside class="notes">This is a working platform, not only a design: every number in the deck comes from the prototype and the recorded runs in docs/evidence. In one sentence: detection runs where the video is recorded, four agents reason over all four sources with the city's own policy, a drone verifies, and a named duty officer decides anything that reaches the public. The screenshot is the brief's own example, 44 seconds after the first alert.</aside>
+</section>
+
+<!-- 2 ============================== THE BRIEF -->
+<section class="page">
+  <div class="kicker">The brief</div>
+  <h1>What the city asked for</h1>
+  <p class="sub">A cognitive city platform for traffic, public safety, emergency response and efficiency, built on edge, agentic and physical AI.</p>
+  <div class="grid g3 roomy" style="gap:20px;margin-top:6px">
+    <div class="card">
+      <h3 class="muted" style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px">Goals</h3>
+      <div class="grid" style="gap:12px">
+        <div class="item source"><span class="tile sm"><i data-icon="car"></i></span><div><h3>Traffic flow</h3><p>congestion seen and handled early</p></div></div>
+        <div class="item source"><span class="tile sm"><i data-icon="shield"></i></span><div><h3>Public safety</h3><p>incidents found, verified, classified</p></div></div>
+        <div class="item source"><span class="tile sm"><i data-icon="siren"></i></span><div><h3>Emergency response</h3><p>the right agencies, at once</p></div></div>
+        <div class="item source"><span class="tile sm"><i data-icon="gauge"></i></span><div><h3>Efficiency</h3><p>one picture for the operations centre</p></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="muted" style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">Data sources</h3>
+      <div class="grid" style="gap:12px">
+        <div class="item source"><span class="tile sm"><i data-icon="cctv"></i></span><div><h3>Traffic cameras</h3><p>video at every junction</p></div></div>
+        <div class="item source"><span class="tile sm"><i data-icon="wind"></i></span><div><h3>Environmental sensors</h3><p>PM10, smoke, CO, wind</p></div></div>
+        <div class="item source"><span class="tile sm"><i data-icon="phone-call"></i></span><div><h3>Emergency dispatch</h3><p>911 / CAD call text and location</p></div></div>
+        <div class="item source"><span class="tile sm"><i data-icon="message-square-warning"></i></span><div><h3>Citizen reports</h3><p>app text and location, unverified</p></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="muted" style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">Four phases</h3>
+      <div class="grid" style="gap:12px">
+        <div class="item agent"><span class="tile sm"><i data-icon="file-text"></i></span><div><h3>1 · Solution design</h3><p>sources and AI components, 1–2 pages</p></div></div>
+        <div class="item agent"><span class="tile sm"><i data-icon="workflow"></i></span><div><h3>2 · Agentic design</h3><p>four agents, diagrams, a workflow</p></div></div>
+        <div class="item agent"><span class="tile sm"><i data-icon="cpu"></i></span><div><h3>3 · Prototype</h3><p>LangGraph or LlamaIndex; bonus: vision</p></div></div>
+        <div class="item agent"><span class="tile sm"><i data-icon="book-open"></i></span><div><h3>4 · Policy RAG</h3><p>3–5 documents, cited sources</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card t human row center" style="margin-top:26px;padding:16px 20px;gap:16px">
+    <span class="tile sm"><i data-icon="target"></i></span>
+    <div style="font-size:16px"><b>The brief's example:</b> congestion at an intersection + smoke detected + a citizen's accident report <span class="c">→</span> <b>Multi-vehicle collision · High · 92%</b>, with recommended actions and supporting sources.</div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package</span><span>2</span></div>
+  <aside class="notes">The brief, in three columns: what the city wants, what it has, and what we were asked to produce. The example at the bottom is the acceptance test we built towards; slide 11 shows our recorded output for exactly that input.</aside>
+</section>
+
+<!-- 3 ============================== CONSTRAINTS -->
+<section class="page">
+  <div class="kicker">Constraints first</div>
+  <h1>The constraints we designed for</h1>
+  <p class="sub" style="margin-bottom:14px"><span class="tag" style="--c:var(--agent)">brief</span> set by the assignment &nbsp; <span class="tag" style="--c:var(--human)">local</span> Saudi operating reality</p>
+  <div class="grid g3 tight" style="gap:14px">
+    <div class="card agent"><span class="tag">brief</span><h3 style="margin-top:8px">Four sources, one decision</h3><p class="small muted">One event contract for every source, each with a documented reliability. Confidence is computed by evidence fusion, never asked of a model.</p></div>
+    <div class="card agent"><span class="tag">brief</span><h3 style="margin-top:8px">Edge, agentic and physical AI</h3><p class="small muted">Vision on the junction's edge box (Intel NPU, OpenVINO), four LangGraph agents in the centre, a drone that a person launches.</p></div>
+    <div class="card agent"><span class="tag">brief</span><h3 style="margin-top:8px">Grounded in city policy</h3><p class="small muted">Policy retrieved clause by clause and cited (KB-02 §5.1); mandatory rules enforced in code after the model answers.</p></div>
+    <div class="card agent"><span class="tag">brief</span><h3 style="margin-top:8px">Scalable and resilient</h3><p class="small muted">Stateless services on Kubernetes; job leases and checkpoints in Postgres, so a crash resumes. A fallback for every model.</p></div>
+    <div class="card agent"><span class="tag">brief</span><h3 style="margin-top:8px">Leverage open source</h3><p class="small muted">LangGraph, OpenVINO, YOLO, ByteTrack, pgvector, Mosquitto. We built the glue and the judgement; Metro AI Suite is the production edge.</p></div>
+    <div class="card human"><span class="tag">local</span><h3 style="margin-top:8px">Authority stays with people</h3><p class="small muted">Dispatch never waits; escalation waits up to 3 minutes; diversions, public messages, flights and downgrades wait for a named officer.</p></div>
+    <div class="card human"><span class="tag">local</span><h3 style="margin-top:8px">Sensitive video, weak links</h3><p class="small muted">Video stays on the edge box. Events and keyframes leave, and wait in an on-disk outbox until the centre confirms them stored.</p></div>
+    <div class="card human"><span class="tag">local</span><h3 style="margin-top:8px">Dust, night and haze</h3><p class="small muted">No single source decides. Sensors and reports corroborate cameras; low confidence brings a person and a drone, not a public message.</p></div>
+    <div class="card human"><span class="tag">local</span><h3 style="margin-top:8px">Arabic, English, residency</h3><p class="small muted">Signs and public messages in both languages (KB-04). Models sit behind one interface, so a local model server can replace the API.</p></div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package</span><span>3</span></div>
+  <aside class="notes">We started from constraints, not technology. Five come from the brief; four are the reality of operating in a Saudi city: authority stays with people, video is sensitive and links are weak, dust and night degrade cameras, and messages must be in Arabic and English with data kept in the Kingdom. Each later slide answers one or more of these.</aside>
+</section>
+
+<!-- 4 ============================== REQUIREMENT TO EVIDENCE -->
+<section class="page">
+  <div class="kicker">Requirements</div>
+  <h1>Every requirement, and where it is met</h1>
+  <table class="big" style="margin-top:18px">
+    <tr><th style="width:31%">The brief asks for</th><th>Delivered</th><th style="width:27%">Evidence</th></tr>
+    <tr><td class="k">Phase 1 · Solution design brief</td><td>Data sources; AI components for detection, classification, recommended actions and escalation</td><td class="mono small">01_solution_design.pdf</td></tr>
+    <tr><td class="k">Phase 2 · Agentic AI design</td><td>The four agents, interaction and data-flow diagrams, the decomposition, the example as it ran</td><td class="mono small">02_agentic_design.pdf</td></tr>
+    <tr><td class="k">Phase 3 · Prototype (LangGraph)</td><td>Ingestion, orchestration, correlation, actions, report; bonus vision pipeline on the NPU</td><td class="mono small">centre/ · edge/ · 79 + 21 tests</td></tr>
+    <tr><td class="k">Phase 4 · Policy RAG, 3–5 documents</td><td>5 documents, about 13 pages, 200 clauses; every action cites a clause</td><td class="mono small">knowledge_base/</td></tr>
+    <tr><td class="k">Design package</td><td>This deck: architecture 5–7 · agent design 8–13 and 16 · RAG design 14–15 · deployment strategy 17–19</td><td class="mono small">03_design_package.pdf / .pptx</td></tr>
+    <tr><td class="k">Source code, configuration, samples</td><td>Docker Compose and Helm; scenario files; sample inputs</td><td class="mono small">deploy/ · data/scenarios/</td></tr>
+    <tr><td class="k">Demo evidence</td><td>Four scenarios end to end: screenshots, terminal output, trace, report</td><td class="mono small">docs/evidence/</td></tr>
+    <tr><td class="k">README</td><td>Setup, dependencies, assumptions</td><td class="mono small">README.md</td></tr>
+  </table>
+  <div class="foot"><span><b>CogniCity</b> · Design package</span><span>4</span></div>
+  <aside class="notes">A checklist against the brief, so a reviewer can find each requirement in seconds. The design package's four required parts, architecture, agent design, RAG design and deployment strategy, are the sections of this deck.</aside>
+</section>
+
+<!-- 5 ============================== AT A GLANCE -->
+<section class="page">
+  <div class="kicker">Architecture</div>
+  <h1>The solution at a glance</h1>
+  <figure style="width:1030px;margin:14px auto 0">
+    <img src="../../diagrams/context.dark.svg" alt="Solution context diagram">
+    <figcaption>Colours mark the layer in every figure. Only events, keyframes and commands cross the network; video stays on the edge box.</figcaption>
+  </figure>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Architecture</span><span>5</span></div>
+  <aside class="notes">Left to right: the four city sources plus the drone; the edge box at the junction, which turns video into events on the NPU; the MQTT broker; the operations centre with the four agents, policy retrieval, Postgres and the console; and on the bottom, who receives what: emergency services at once, traffic and public messages after approval, and the duty officer deciding by name.</aside>
+</section>
+
+<!-- 6 ============================== EDGE -->
+<section class="page edge">
+  <div class="kicker">Architecture · edge AI</div>
+  <h1>Detection where the video is recorded</h1>
+  <p class="sub">One Intel Core Ultra box per junction: YOLO11s on the NPU with OpenVINO, tracking and readable scene rules. Events and keyframes leave; video does not.</p>
+  <figure style="margin-top:4px"><img src="../../diagrams/edge.dark.svg" alt="Edge pipeline diagram"></figure>
+  <div class="grid g4" style="margin-top:18px">
+    <div class="stat edge"><div class="v">19–20 ms</div><div class="l">a frame on the NPU (YOLO11s, FP16)</div></div>
+    <div class="stat edge"><div class="v">36.6 FPS</div><div class="l">whole loop at 1280×720; iGPU and CPU left free</div></div>
+    <div class="stat edge"><div class="v">58 / 58</div><div class="l">events stored exactly once through link and broker failures</div></div>
+    <div class="stat edge"><div class="v">0</div><div class="l">video streams sent to the centre: one keyframe per event</div></div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Architecture</span><span>6</span></div>
+  <aside class="notes">The edge box decodes the camera, detects on the NPU, tracks with ByteTrack and applies five readable rules: stopped vehicle, collision, congestion, person on the road, and the drone verdict. Events go out over MQTT 5 and wait in an on-disk outbox until the centre confirms they are stored; a failure test lost none. Measured on a Core Ultra 7 265K. The production edge path is Intel's DL Streamer Pipeline Server, slide 19.</aside>
+</section>
+
+<!-- 7 ============================== PHYSICAL AI -->
+<section class="page physical">
+  <div class="kicker">Architecture · physical AI</div>
+  <h1>A drone that verifies, under limits the edge enforces</h1>
+  <div class="row" style="gap:30px;margin-top:18px">
+    <div style="width:720px">
+      <div class="grid g2" style="gap:14px">
+        <figure><img class="shot" src="../../img/drone_coco_yolo11s.jpg" alt="Drone view with COCO weights"><figcaption>COCO weights from above: no vehicles found.</figcaption></figure>
+        <figure><img class="shot" src="../../img/drone_visdrone_yolo11s.jpg" alt="Drone view with VisDrone weights"><figcaption>Fine-tuned on VisDrone: three cars and the truck.</figcaption></figure>
+      </div>
+      <div class="card t" style="margin-top:22px">
+        <div class="grid g2" style="gap:14px">
+          <div class="stat"><div class="v">0.378</div><div class="l">mAP50 on VisDrone validation (cars 0.532), 22 min of fine-tuning</div></div>
+          <div class="stat"><div class="v">+3.58</div><div class="l">log-odds a direct drone verdict adds: 92% → 100% in the brief's example</div></div>
+        </div>
+      </div>
+      <div class="card item physical" style="margin-top:22px"><span class="tile sm"><i data-icon="drone"></i></span><div><h3>In the city, an approved drone</h3><p>A docked drone of an approved type, e.g. a DJI Matrice 3D in a DJI Dock 2, registered with GACA. Its driver is written, not yet flown. The Tello EDU is the indoor lab unit.</p></div></div>
+    </div>
+    <div style="flex:1;gap:11px" class="grid">
+      <div class="item human"><span class="tile sm"><i data-icon="user-check"></i></span><div><h3>A person launches it</h3><p>Agents recommend a flight; the officer's approval launches it</p></div></div>
+      <div class="item"><span class="tile sm"><i data-icon="timer"></i></span><div><h3>60 s per flight</h3><p>Lands at the limit whatever the centre says (KB-03 §11.4)</p></div></div>
+      <div class="item"><span class="tile sm"><i data-icon="battery-low"></i></span><div><h3>Battery floors</h3><p>No take-off under 35%; lands at 30%</p></div></div>
+      <div class="item"><span class="tile sm"><i data-icon="arrow-up-to-line"></i></span><div><h3>Low, fixed height</h3><p>Indoors it rises about 1.2 m and observes; it never flies a route</p></div></div>
+      <div class="item"><span class="tile sm"><i data-icon="video-off"></i></span><div><h3>Video or link lost</h3><p>Hovers, then lands after 15 s</p></div></div>
+      <div class="item"><span class="tile sm"><i data-icon="clock-alert"></i></span><div><h3>Stale commands refused</h3><p>Anything older than 30 s is ignored</p></div></div>
+      <div class="item policy"><span class="tile sm"><i data-icon="wind"></i></span><div><h3>Never in dust</h3><p>No flight with PM10 ≥ 600 µg/m³ (KB-03 §11.1)</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Architecture</span><span>7</span></div>
+  <aside class="notes">Physical AI, kept deliberately narrow: observe only. The limits live on the edge, in the drone bridge, so they hold even if the network to the centre fails. The detector trained on street-level images found nothing from above, so we fine-tuned YOLO11s on VisDrone for 22 minutes; the verdict then returns as new evidence and starts a second analysis. Flights in the evidence are replays of recorded clips through the real bridge. The Tello EDU is only the lab unit, flown indoors to show the workflow; it is not the drone we propose for the city. In the city the same bridge drives a docked drone of an approved type, such as a DJI Matrice 3D in a DJI Dock 2, registered with GACA and flown under its permit. Docked, because DJI's Cloud API flies an aircraft from a control room only through a dock. Its driver is written to DJI's published protocol and tested against a simulated dock, but has not flown. Outdoors it flies to a point 50 metres short of the scene at 60 metres, checks wind and rain at the dock, and returns home.</aside>
+</section>
+
+<!-- 8 ============================== FOUR AGENTS -->
+<section class="page agent">
+  <div class="kicker">Agent design</div>
+  <h1>Four agents, each with one job</h1>
+  <div class="grid g4 roomy" style="margin-top:24px;gap:16px">
+    <div class="card"><span class="tile"><i data-icon="scan-eye"></i></span><h3 style="margin-top:12px">Perception</h3><p class="small muted">Turns each event into one typed observation: what was seen, how sure, whether the source is unsure.</p><div class="tiny faint">model for text and images; rules for camera and sensor · 2.8 s</div></div>
+    <div class="card"><span class="tile"><i data-icon="search"></i></span><h3 style="margin-top:12px">Investigation</h3><p class="small muted">Explains the incident; tags each event direct, consistent or conflicting. Four read-only tools.</p><div class="tiny faint">model with tools: nearby events, sensor history, traffic, weather · 10.0 s</div></div>
+    <div class="card"><span class="tile"><i data-icon="clipboard-list"></i></span><h3 style="margin-top:12px">Planning</h3><p class="small muted">Decides type, severity and actions; every action cites a retrieved clause.</p><div class="tiny faint">model, then the policy check in code · 15.2 s</div></div>
+    <div class="card"><span class="tile"><i data-icon="send"></i></span><h3 style="margin-top:12px">Coordination</h3><p class="small muted">Writes what each agency receives, and when; road signs in Arabic and English.</p><div class="tiny faint">model; dispatch itself from fixed templates · 14.1 s</div></div>
+  </div>
+  <div class="policy" style="margin-top:26px">
+    <span class="small muted" style="margin-right:8px"><b class="c">Code, not agents:</b></span>
+    <span class="chip">incident correlation</span><span class="chip">evidence fusion</span><span class="chip">policy retrieval</span><span class="chip">policy check</span><span class="chip">dispatch</span><span class="chip">approval gate</span><span class="chip">release and stand-down</span><span class="chip">report</span>
+  </div>
+  <div class="grid g3 roomy" style="margin-top:16px;gap:16px">
+    <div class="card"><h3>Split by judgement, not by source</h3><p class="small muted" style="margin:0">Reading, explaining, deciding and writing fail differently; each is tested and traced on its own.</p></div>
+    <div class="card"><h3>A model proposes; code verifies</h3><p class="small muted" style="margin:0">A plan that breaks a rule goes back, at most twice; then code completes it and flags it (KB-05 §6).</p></div>
+    <div class="card"><h3>Tools, not sub-agents</h3><p class="small muted" style="margin:0">An agent per source would add a 10–25 s model call without adding judgement.</p></div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Agent design</span><span>8</span></div>
+  <aside class="notes">The brief names the four agents; we gave each exactly one job, and kept everything that can be checked out of the models: correlation, confidence, retrieval, the policy check, dispatch and the approval gate are code. The times are from the recorded run of the brief's example. Why not one big agent: it cannot be tested per step, and one failure loses everything. Why not free conversation between agents: an emergency workflow needs a bounded, auditable path.</aside>
+</section>
+
+<!-- 9 ============================== INTERACTION -->
+<section class="page agent">
+  <div class="kicker">Agent design · interaction</div>
+  <h1>One graph, two loops, one person</h1>
+  <figure style="width:1030px;margin:12px auto 0"><img src="../../diagrams/agents.dark.svg" alt="Agent interaction diagram"></figure>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Agent design</span><span>9</span></div>
+  <aside class="notes">The LangGraph graph as it runs. Badges show what decides at each step: a model, code or a person. Two loops: a plan that breaks a rule is regenerated, at most twice; and the drone's verdict joins the incident as new evidence and starts run 2, which keeps the decisions already made. interrupt() pauses the graph at the duty officer for minutes or hours without holding a process; checkpoints in Postgres let it resume after a crash.</aside>
+</section>
+
+<!-- 10 ============================== DATA FLOW -->
+<section class="page">
+  <div class="kicker">Agent design · data flow</div>
+  <h1>How data moves, and what never moves</h1>
+  <div class="row" style="gap:26px;margin-top:12px">
+    <figure style="width:810px"><img src="../../diagrams/dataflow.dark.svg" alt="Data-flow diagram"></figure>
+    <div class="grid" style="flex:1;align-content:start;gap:14px">
+      <div class="item edge"><span class="tile sm"><i data-icon="eye-off"></i></span><div><h3>Video stays local</h3><p>Frames are processed where they are recorded (1); keyframes only (2)</p></div></div>
+      <div class="item data"><span class="tile sm"><i data-icon="hard-drive"></i></span><div><h3>Stored exactly once</h3><p>Outbox until stored (3); idempotent by event id (5, 6)</p></div></div>
+      <div class="item data"><span class="tile sm"><i data-icon="database"></i></span><div><h3>One store</h3><p>Events, vectors, jobs, checkpoints and trace in Postgres (6, 7, 14)</p></div></div>
+      <div class="item agent"><span class="tile sm"><i data-icon="lock-keyhole"></i></span><div><h3>Minimum to the model</h3><p>Only this incident's evidence; a validated, structured answer (8)</p></div></div>
+      <div class="item human"><span class="tile sm"><i data-icon="user-check"></i></span><div><h3>Decisions come back as jobs</h3><p>The officer's decision resumes the graph (10, 11)</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Agent design</span><span>10</span></div>
+  <aside class="notes">Fourteen numbered flows, keyed on the diagram. The points a reviewer usually asks about: video frames never cross the network; every event is confirmed stored before the edge forgets it; one Postgres holds events, policy vectors, the job queue, the graph checkpoints and the audit trace; and the model sees only the evidence of the incident it is analysing.</aside>
+</section>
+
+<!-- 11 ============================== THE EXAMPLE -->
+<section class="page">
+  <div class="kicker">Agent design · the brief's example</div>
+  <h1>The brief's example, as it ran</h1>
+  <div class="row" style="gap:18px;margin-top:16px;align-items:stretch">
+    <div class="grid" style="width:350px;gap:12px">
+      <div class="small muted" style="letter-spacing:.1em;text-transform:uppercase;font-size:12px;font-weight:700">Input · Intersection A</div>
+      <div class="card item source"><span class="tile sm"><i data-icon="cctv"></i></span><div><h3>Camera</h3><p>Congestion: 22 vehicles, near standstill</p></div></div>
+      <div class="card item source"><span class="tile sm"><i data-icon="wind"></i></span><div><h3>Smoke sensor</h3><p>5.3 %/m over a 4 %/m threshold</p></div></div>
+      <div class="card item source"><span class="tile sm"><i data-icon="message-square-warning"></i></span><div><h3>Citizen report</h3><p>"two cars crashed … smoke coming out of one vehicle"</p></div></div>
+    </div>
+    <div class="arrow"><i data-icon="arrow-right"></i></div>
+    <div class="card" style="flex:1">
+      <div class="small muted" style="letter-spacing:.1em;text-transform:uppercase;font-size:12px;font-weight:700">Output · INC-1043</div>
+      <div style="font:700 30px/1.2 'Segoe UI Variable Display','Segoe UI';margin:6px 0 2px">Multi-vehicle collision · <span style="color:var(--out)">High</span> · <span style="color:var(--agent)">92%</span></div>
+      <div class="small muted" style="margin-bottom:10px">100% after the drone's footage · High by KB-02 §10.2 · 4 documents, 16 clauses cited</div>
+      <table style="font-size:14px">
+        <tr><td class="k" style="color:var(--out)">At once</td><td>Dispatch Red Crescent, Civil Defense, Traffic Police; approach from upwind</td><td class="mono tiny faint">KB-01 §4.1, §4.3</td></tr>
+        <tr><td class="k" style="color:var(--out)">At once</td><td>Notify traffic management, the environment authority, the duty officer</td><td class="mono tiny faint">KB-02 §2.2, KB-03 §4.1</td></tr>
+        <tr><td class="k" style="color:var(--human)">On approval</td><td>Level 2 escalation to partner agencies</td><td class="mono tiny faint">KB-02 §3.3, §5.1</td></tr>
+        <tr><td class="k" style="color:var(--human)">On approval</td><td>Diversion via Al Takhassusi St; road signs in Arabic and English</td><td class="mono tiny faint">KB-01 §10.2, KB-04 §7.3</td></tr>
+        <tr><td class="k" style="color:var(--human)">On approval</td><td>Drone verification</td><td class="mono tiny faint">KB-03 §10.1</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="stat out"><div class="v">29 s</div><div class="l">three emergency services dispatched</div></div>
+    <div class="stat human"><div class="v">44 s</div><div class="l">approval card, messages ready to send</div></div>
+    <div class="stat physical"><div class="v">128 s</div><div class="l">confirmed by the drone's footage</div></div>
+    <div class="stat agent"><div class="v">58</div><div class="l">audit records: every step, call and decision</div></div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Agent design · docs/evidence/assignment_example/</span><span>11</span></div>
+  <aside class="notes">The acceptance test from the brief. Input on the left, our recorded output on the right: multi-vehicle collision, High, 92 percent, matching the brief's expected answer, with every action citing the clause that requires it. Life-saving dispatch went out at 29 seconds from fixed templates, without waiting for anyone; the diversion, escalation and drone waited for the officer, who approved at 46 seconds. The drone's footage then confirmed the collision and confidence rose to 100 percent.</aside>
+</section>
+
+<!-- 12 ============================== HUMAN IN THE LOOP -->
+<section class="page human">
+  <div class="kicker">Agent design · human in the loop</div>
+  <h1>People decide what reaches the public</h1>
+  <figure style="width:900px;margin:4px auto 0"><img src="../../diagrams/hitl.dark.svg" alt="Timeline of the brief's example"></figure>
+  <div class="grid g3" style="margin-top:12px;gap:14px">
+    <div class="card item out"><span class="tile sm"><i data-icon="ambulance"></i></span><div><h3>Never waits</h3><p>Dispatch and notifications, at once (KB-02 §5.1)</p></div></div>
+    <div class="card item human"><span class="tile sm"><i data-icon="hourglass"></i></span><div><h3>Waits up to 3 minutes</h3><p>Escalation; then proceeds, flagged (KB-02 §5.3)</p></div></div>
+    <div class="card item human"><span class="tile sm"><i data-icon="user-check"></i></span><div><h3>Waits for a person</h3><p>Diversions, advisories, flights, downgrades (KB-05 §4)</p></div></div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Agent design</span><span>12</span></div>
+  <aside class="notes">The timeline is drawn from the recorded trace, not by hand. Three tiers of authority: an ambulance must never wait for a click; the escalation broadcast waits up to three minutes and then goes, flagged for review; anything public, a flight or a downgrade waits for a named person with no timeout. When the officer confirms a downgrade, every agency alerted earlier that is no longer needed receives a stand-down, as KB-04 section 8.1 requires.</aside>
+</section>
+
+<!-- 13 ============================== CONFIDENCE -->
+<section class="page">
+  <div class="kicker">Agent design · confidence</div>
+  <h1>Confidence is computed from the evidence</h1>
+  <div class="row" style="gap:30px;margin-top:16px">
+    <div style="width:700px">
+      <div class="card t agent" style="font:20px/1.4 'Cambria Math','Cambria',serif;text-align:center;padding:14px">
+        logit(<i>p</i>) = logit(0.20) + Σ<sub><i>i</i></sub> <i>w<sub>i</sub></i> · <i>r<sub>i</sub></i> · [ logit(<i>q<sub>i</sub></i>) − logit(0.20) ]
+        <div class="tiny muted" style="font-family:'Segoe UI';margin-top:4px"><i>q</i> source reliability · <i>r</i> relation: direct 1, consistent 0.35, conflicting −1 · <i>w</i> = 0.5<sup>n</sup> for repeats of a source</div>
+      </div>
+      <div class="bars tall" style="margin-top:26px">
+        <span>Prior</span><div class="bar data" style="width:20%"></div><span class="n">20%</span>
+        <span>+ Citizen report · direct · 0.65</span><div class="bar source" style="width:65%"></div><span class="n">65%</span>
+        <span>+ Smoke sensor · consistent · 0.80</span><div class="bar source" style="width:83%"></div><span class="n">83%</span>
+        <span>+ Camera · consistent · 0.70</span><div class="bar agent" style="width:92%"></div><span class="n">92%</span>
+        <span>+ Drone verdict · direct · 0.90</span><div class="bar physical" style="width:99.7%"></div><span class="n">100%</span>
+      </div>
+      <p class="tiny faint" style="margin-top:10px">The brief's example, INC-1043. Bands (KB-02 §12.2): High ≥ 85%, Medium 60–84%, Low &lt; 60%.</p>
+    </div>
+    <div style="flex:1;gap:22px;align-content:start" class="grid">
+      <div class="item agent"><span class="tile sm"><i data-icon="scale"></i></span><div><h3>Reproducible</h3><p>The same evidence always gives the same number; a model's own percentage does not</p></div></div>
+      <div class="item agent"><span class="tile sm"><i data-icon="list-ordered"></i></span><div><h3>Explained</h3><p>Every contribution is shown to the officer and in the report</p></div></div>
+      <div class="item human"><span class="tile sm"><i data-icon="shield"></i></span><div><h3>Never lowers severity</h3><p>Low confidence adds a verification request (KB-02 §12.3)</p></div></div>
+      <div class="item data"><span class="tile sm"><i data-icon="flask-conical"></i></span><div><h3>Fitted later</h3><p>Weights are documented assumptions until the city's incident history can fit them</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Agent design · centre/cognicity/agents/confidence.py</span><span>13</span></div>
+  <aside class="notes">The brief shows 92 percent; we compute it rather than ask a model for it. Log-odds fusion, the naive-Bayes form: each piece of evidence moves the odds by an amount set by its source's documented reliability and by how it relates to the hypothesis. A conflicting source subtracts. The bars are the brief's example step by step: the citizen report takes it to 65, the smoke sensor to 83, the camera to 92, and the drone to 99.7.</aside>
+</section>
+
+<!-- 14 ============================== RAG -->
+<section class="page policy">
+  <div class="kicker">RAG design</div>
+  <h1>Policy retrieved clause by clause, cited exactly</h1>
+  <figure style="width:1060px;margin:10px auto 0"><img src="../../diagrams/rag.dark.svg" alt="Policy retrieval pipeline"></figure>
+  <div style="margin-top:12px">
+    <span class="chip"><i data-icon="file-text"></i>KB-01 Traffic Incident Response Procedures</span>
+    <span class="chip"><i data-icon="file-text"></i>KB-02 Emergency Escalation Guide</span>
+    <span class="chip"><i data-icon="file-text"></i>KB-03 Environmental Hazard and Aerial Verification Protocol</span>
+    <span class="chip"><i data-icon="file-text"></i>KB-04 Responder and Public Messaging Standard</span>
+    <span class="chip"><i data-icon="file-text"></i>KB-05 Automated Decision Support Policy</span>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · RAG design · centre/cognicity/rag.py</span><span>14</span></div>
+  <aside class="notes">Five policy documents, about 13 pages, split at the clause: one numbered clause is one passage with its heading path, so a citation such as KB-02 section 5.1 points at exactly one rule. At query time BM25 and vector search each return 20 candidates; a cross-encoder on OpenVINO re-scores them in 66 milliseconds; the final order fuses that with the dense list. Planning may cite only what was retrieved, and the check drops anything else.</aside>
+</section>
+
+<!-- 15 ============================== RAG MEASURED AND ENFORCED -->
+<section class="page policy">
+  <div class="kicker">RAG design · measured and enforced</div>
+  <h1>Chosen by measurement, then enforced in code</h1>
+  <div class="row" style="gap:34px;margin-top:16px">
+    <div style="width:610px">
+      <h3>MRR@10 on 46 labelled questions <span class="faint" style="font-weight:400">· 12 configurations compared</span></h3>
+      <div class="bars" style="margin-top:12px;grid-template-columns:230px 1fr 48px">
+        <span>Full-text search (before)</span><div class="bar data" style="width:57.5%"></div><span class="n">0.575</span>
+        <span>BM25</span><div class="bar data" style="width:70.6%"></div><span class="n">0.706</span>
+        <span>Full-text + dense (before)</span><div class="bar data" style="width:80.8%"></div><span class="n">0.808</span>
+        <span>BM25 + re-ranker, no API</span><div class="bar edge" style="width:85.1%"></div><span class="n">0.851</span>
+        <span><b>Shipped:</b> dense ×2 + re-ranker</span><div class="bar policy" style="width:94.7%"></div><span class="n">0.947</span>
+        <span>Dense alone</span><div class="bar agent" style="width:96.1%"></div><span class="n">0.961</span>
+      </div>
+      <p class="small muted" style="margin-top:14px">The shipped fusion ties dense alone (−0.013, 95% interval −0.067 to +0.035) and still reaches 0.85 when the embedding service is down. Hit@1 0.913.</p>
+      <div class="card t" style="margin-top:12px">
+        <h3><i data-icon="sparkles" class="inl"></i> Live, in the dust storm</h3>
+        <p class="small" style="margin:0">The model proposed a drone flight at PM10 710 µg/m³. The check sent the plan back, citing KB-03 §11.1; the second plan passed.</p>
+      </div>
+    </div>
+    <div style="flex:1">
+      <h3>What the policy check enforces after Planning</h3>
+      <table style="margin-top:8px;font-size:14px">
+        <tr><td>Severity never below the matrix minimum</td><td class="mono tiny faint">KB-05 §5.1</td></tr>
+        <tr><td>Every action cites a retrieved clause</td><td class="mono tiny faint">KB-05 §6.1</td></tr>
+        <tr><td>Mandatory responders present</td><td class="mono tiny faint">KB-01 §4</td></tr>
+        <tr><td>Escalation at High and above</td><td class="mono tiny faint">KB-02 §3.3</td></tr>
+        <tr><td>Diversion for a blocking incident at High</td><td class="mono tiny faint">KB-01 §10.2</td></tr>
+        <tr><td>Drone at Medium and above; never in dust</td><td class="mono tiny faint">KB-03 §10.1, §11.1</td></tr>
+        <tr><td>Downgrades held for the officer</td><td class="mono tiny faint">KB-05 §4.4</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:10px">Two failed attempts: code completes the plan and flags it for review (KB-05 §6.2).</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · RAG design · experiments/retrieval/RESULTS.md</span><span>15</span></div>
+  <aside class="notes">We did not pick hybrid search by fashion. Twelve configurations were measured on 46 labelled questions with paired bootstrap intervals. Equal-weight hybrid scored below dense alone; the shipped fusion ties dense alone and, unlike it, has a fallback: with the embedding service down it still reaches 0.85. Retrieval finds the rules; code enforces them. In the dust-storm run the model proposed a drone flight, and the check sent the plan back because KB-03 forbids flying at that dust level.</aside>
+</section>
+
+<!-- 16 ============================== CONSOLE -->
+<section class="page human">
+  <div class="kicker">Agent design · the duty officer's console</div>
+  <h1>One screen for the duty officer</h1>
+  <div class="row" style="gap:20px;margin-top:14px">
+    <figure style="width:800px"><img class="shot" src="../../evidence/assignment_example/04_approval.png" alt="Console with the approval card"><figcaption>Map of cameras, sensors, stations and the drone; incidents; the approval card with each message to be sent.</figcaption></figure>
+    <figure style="width:252px"><img class="shot" src="../../evidence/assignment_example/07_trace_panel.png" alt="Audit trace panel"><figcaption>Audit trace: every step, call and rule.</figcaption></figure>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · docs/evidence/</span><span>16</span></div>
+  <aside class="notes">What the officer actually sees. On the approval card each gated item is approved or rejected on its own, and the exact text that will be sent, in Arabic and English, is shown before sending. The audit trace on the right lists every agent step, model call, tool call, rule and decision with timings. The console also has an operator assistant that answers from the same policy documents, a scenario runner, video upload through the edge detector and the drone panel.</aside>
+</section>
+
+<!-- 17 ============================== RESILIENCE -->
+<section class="page">
+  <div class="kicker">Deployment strategy · resilience</div>
+  <h1>When a part fails, the platform degrades; it does not stop</h1>
+  <div class="grid g3" style="margin-top:18px;gap:16px">
+    <div class="card item edge"><span class="tile sm"><i data-icon="wifi-off"></i></span><div><h3>Roadside link or broker</h3><p>Events wait in the edge outbox and are resent; stored once</p><div class="tiny faint" style="margin-top:6px">failure test: 58 events, 58 rows</div></div></div>
+    <div class="card item data"><span class="tile sm"><i data-icon="rotate-ccw"></i></span><div><h3>A worker or agent runner</h3><p>Another claims the job when the lease expires; the graph resumes at its checkpoint</p><div class="tiny faint" style="margin-top:6px">job-lease test</div></div></div>
+    <div class="card item agent"><span class="tile sm"><i data-icon="brain"></i></span><div><h3>The language model or quota</h3><p>One repair, then the fallback model; a circuit breaker; rule templates last</p><div class="tiny faint" style="margin-top:6px">seen live when a quota ran out</div></div></div>
+    <div class="card item policy"><span class="tile sm"><i data-icon="cloud-off"></i></span><div><h3>The embedding service</h3><p>Retrieval falls back to BM25 and the cross-encoder</p><div class="tiny faint" style="margin-top:6px">MRR 0.85, against 0.57 before</div></div></div>
+    <div class="card item physical"><span class="tile sm"><i data-icon="video-off"></i></span><div><h3>The drone's video link</h3><p>Hovers, then lands at 15 s; every flight ends by 60 s</p><div class="tiny faint" style="margin-top:6px">edge tests</div></div></div>
+    <div class="card item human"><span class="tile sm"><i data-icon="hourglass"></i></span><div><h3>Nobody answers the card</h3><p>Escalation goes at 3 minutes, flagged for review; the rest waits</p><div class="tiny faint" style="margin-top:6px">graph tests</div></div></div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Deployment strategy</span><span>17</span></div>
+  <aside class="notes">Resilience is designed per failure, and each line has a test or a live observation behind it. The two that matter most operationally: no event is lost when a roadside link drops, and an emergency dispatch never depends on a language model, because dispatch is a fixed template and the plan has a rule-based fallback.</aside>
+</section>
+
+<!-- 18 ============================== DEPLOYMENT -->
+<section class="page">
+  <div class="kicker">Deployment strategy · scale</div>
+  <h1>One codebase, three places to run it</h1>
+  <figure style="width:900px;margin:6px auto 0"><img src="../../diagrams/deployment.dark.svg" alt="Deployment options"></figure>
+  <div class="grid g3" style="margin-top:12px;gap:14px">
+    <div class="card item edge"><span class="tile sm"><i data-icon="cpu"></i></span><div><h3>Edge scales with junctions</h3><p>One box per junction; cameras per box sized per site</p></div></div>
+    <div class="card item agent"><span class="tile sm"><i data-icon="boxes"></i></span><div><h3>Centre scales out</h3><p>Stateless API, workers and agent runners on Kubernetes</p></div></div>
+    <div class="card item data"><span class="tile sm"><i data-icon="database"></i></span><div><h3>One stateful part</h3><p>Postgres, run highly available</p></div></div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Deployment strategy · deploy/</span><span>18</span></div>
+  <aside class="notes">The same container images run on a laptop with Docker Compose, in a city data centre on Kubernetes with Helm, and on Google Kubernetes Engine. Detection grows with the number of junctions, because each box handles its own cameras; the centre's services are stateless and scale horizontally; Postgres is the one component to run highly available. Production sizing is an estimate until a pilot measures real load.</aside>
+</section>
+
+<!-- 19 ============================== OPEN SOURCE -->
+<section class="page">
+  <div class="kicker">Deployment strategy · open source</div>
+  <h1>Leverage open source; build the glue and the judgement</h1>
+  <div class="row" style="gap:30px;margin-top:16px">
+    <div style="width:470px">
+      <h3>We use</h3>
+      <div style="margin-top:8px">
+        <span class="chip big edge"><i data-icon="cpu"></i>OpenVINO</span><span class="chip big edge"><i data-icon="scan-eye"></i>Ultralytics YOLO11</span><span class="chip big edge"><i data-icon="route"></i>ByteTrack</span><span class="chip big data"><i data-icon="radio-tower"></i>Mosquitto · MQTT 5</span><span class="chip big agent"><i data-icon="workflow"></i>LangGraph</span><span class="chip big data"><i data-icon="database"></i>PostgreSQL · pgvector</span><span class="chip big data"><i data-icon="server"></i>FastAPI</span><span class="chip big human"><i data-icon="map"></i>React · MapLibre</span><span class="chip big policy"><i data-icon="list-ordered"></i>MiniLM cross-encoder</span>
+      </div>
+      <h3 style="margin-top:14px">We built</h3>
+      <p class="small muted">The event contract and the edge rules; the four agents, their tools and prompts; evidence fusion; clause-level retrieval and the policy checks; the approval workflow and stand-downs; the drone bridge and its limits; the console; the evaluations.</p>
+    </div>
+    <div style="flex:1">
+      <h3>Intel Metro AI Suite <span class="faint" style="font-weight:400">· a written mapping, release 2026.2</span></h3>
+      <table class="big" style="margin-top:8px">
+        <tr><th>Brief requirement</th><th>Metro AI Suite</th><th>CogniCity</th></tr>
+        <tr><td>Edge camera detection and tracking</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+        <tr><td>Collision, fire, pedestrian rules</td><td class="no">no</td><td class="yes">yes</td></tr>
+        <tr><td>Sensors, 911, citizen reports</td><td class="no">no</td><td class="yes">yes</td></tr>
+        <tr><td>Four agents, RAG, cited actions</td><td class="no">no</td><td class="yes">yes</td></tr>
+        <tr><td>Severity, escalation, approval</td><td class="no">no</td><td class="yes">yes</td></tr>
+        <tr><td>Drone verification</td><td class="no">no</td><td class="yes">yes</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:10px"><b style="color:var(--ink)">Production path:</b> DL Streamer Pipeline Server and SceneScape at the edge, translated into our event contract by a small MQTT adapter; the agentic layer unchanged.</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Deployment strategy · docs/decisions/012</span><span>19</span></div>
+  <aside class="notes">The brief asks us to leverage and extend open source. Mature components where they exist; our code is the judgement and the glue. Intel's own reference for this domain is Metro AI Suite: its Smart Intersection covers edge perception very well, but not correlation across sources, agents, policy retrieval or approval. So the production plan keeps Intel's supported edge stack below and this platform's reasoning above, joined by MQTT. This mapping is a written analysis, not a hands-on trial.</aside>
+</section>
+
+<!-- 20 ============================== MEASURED -->
+<section class="page">
+  <div class="kicker">Measured</div>
+  <h1>What was measured</h1>
+  <div class="grid g4" style="margin-top:44px;gap:60px 30px">
+    <div class="stat big edge"><div class="v">19–20 ms</div><div class="l">detection per frame on the NPU</div><div class="tiny faint">docs/models.md</div></div>
+    <div class="stat big edge"><div class="v">36.6 FPS</div><div class="l">whole edge loop, 1280×720</div><div class="tiny faint">docs/models.md</div></div>
+    <div class="stat big physical"><div class="v">0.378</div><div class="l">aerial mAP50 after fine-tuning (cars 0.532)</div><div class="tiny faint">experiments/</div></div>
+    <div class="stat big policy"><div class="v">0.947</div><div class="l">policy retrieval MRR@10, 46 questions</div><div class="tiny faint">RESULTS.md</div></div>
+    <div class="stat big data"><div class="v">58 / 58</div><div class="l">events stored exactly once under failure</div><div class="tiny faint">docs/decisions/002</div></div>
+    <div class="stat big out"><div class="v">29 s</div><div class="l">to three services dispatched, the brief's example</div><div class="tiny faint">docs/evidence/</div></div>
+    <div class="stat big agent"><div class="v">92 → 100%</div><div class="l">confidence before and after the drone</div><div class="tiny faint">docs/evidence/</div></div>
+    <div class="stat big human"><div class="v">79 + 21</div><div class="l">automated tests, centre and edge</div><div class="tiny faint">centre/tests, edge/tests</div></div>
+  </div>
+  <p class="small muted" style="margin-top:56px">Development machine: Intel Core Ultra 7 265K (CPU, Arc iGPU, AI Boost NPU). Language models: gemini-4-hydrogen for the agents, gemini-3.5-flash as fallback; 5 calls and 39–59 s of model time per analysis.</p>
+  <div class="foot"><span><b>CogniCity</b> · Design package</span><span>20</span></div>
+  <aside class="notes">Eight numbers, each with the file that proves it. The detector timings are on the NPU of the development machine; retrieval is measured against labelled questions; delivery under failure is a scripted failure test; and the end-to-end figures are from the recorded run of the brief's example.</aside>
+</section>
+
+<!-- 21 ============================== LIMITS AND ROADMAP -->
+<section class="page">
+  <div class="kicker">Honest limits · next steps</div>
+  <h1>Where the prototype stands, and the pilot that follows</h1>
+  <div class="grid g2 roomy" style="margin-top:22px;gap:24px">
+    <div class="card">
+      <h3>Where it stands</h3>
+      <div class="grid" style="gap:20px;margin-top:14px">
+        <div class="item agent"><span class="tile sm"><i data-icon="cloud"></i></span><div><h3>Models over an API</h3><p>Gemini today; a sovereign deployment needs a local model server and a re-run of the evaluation</p></div></div>
+        <div class="item edge"><span class="tile sm"><i data-icon="sun-dim"></i></span><div><h3>Public and staged video</h3><p>Not yet the city's cameras at night, in dust or in heat haze</p></div></div>
+        <div class="item physical"><span class="tile sm"><i data-icon="drone"></i></span><div><h3>Replayed flights</h3><p>The bridge and limits are real; a live indoor test flight is next</p></div></div>
+        <div class="item data"><span class="tile sm"><i data-icon="flask-conical"></i></span><div><h3>Assumed weights</h3><p>Source reliabilities until incident history can fit them</p></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Pilot plan</h3>
+      <div class="grid" style="gap:20px;margin-top:14px">
+        <div class="item edge"><span class="tile sm"><i data-icon="cctv"></i></span><div><h3>Commission per camera</h3><p>Measure detection at night, in dust and haze; fine-tune where needed</p></div></div>
+        <div class="item agent"><span class="tile sm"><i data-icon="server"></i></span><div><h3>Local model server</h3><p>Behind the same interface; same tests, same evaluation</p></div></div>
+        <div class="item edge"><span class="tile sm"><i data-icon="git-merge"></i></span><div><h3>Intel's production edge</h3><p>DL Streamer Pipeline Server and SceneScape through the adapter</p></div></div>
+        <div class="item physical"><span class="tile sm"><i data-icon="landmark"></i></span><div><h3>An approved drone</h3><p>A docked drone of an approved type (e.g. DJI Dock 2 with a Matrice 3D), GACA registration and permit before any city flight</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package</span><span>21</span></div>
+  <aside class="notes">What is not done yet, said plainly. The language models run over Google's API; for data residency, a local model server goes behind the same interface and the evaluation is re-run. The detectors have not seen the city's own cameras in Riyadh's night, dust and haze, so commissioning measures each camera. The drone evidence is replayed through the real bridge, and the Tello is a lab unit: the city flies an approved docked drone, registered with GACA. Its DJI driver is written but tested only against a simulated dock; its first runs use DJI's simulated mission. The confidence weights are documented assumptions. The pilot plan addresses each.</aside>
+</section>
+
+<!-- 22 ============================== RESOURCES -->
+<section class="page">
+  <div class="kicker">Resources</div>
+  <h1>Where to look</h1>
+  <div class="grid g2" style="margin-top:18px;gap:30px">
+    <div>
+      <h3>In the repository</h3>
+      <table class="big" style="margin-top:8px">
+        <tr><td class="mono small">edge/</td><td>Detection, tracking, rules, outbox, drone bridge</td></tr>
+        <tr><td class="mono small">centre/cognicity/agents/</td><td>The graph, the four agents, policy check, report</td></tr>
+        <tr><td class="mono small">knowledge_base/</td><td>The five policy documents</td></tr>
+        <tr><td class="mono small">dashboard/</td><td>The duty officer's console</td></tr>
+        <tr><td class="mono small">deploy/</td><td>Docker Compose, Helm chart, GKE values</td></tr>
+        <tr><td class="mono small">experiments/</td><td>Retrieval evaluation, detector training</td></tr>
+        <tr><td class="mono small">docs/decisions/</td><td>12 decision records: options, reasons, evidence</td></tr>
+        <tr><td class="mono small">docs/evidence/</td><td>Four scenarios: reports, traces, screenshots</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>References</h3>
+      <table class="big" style="margin-top:8px">
+        <tr><td>LangGraph · OpenVINO · Ultralytics YOLO11 · pgvector</td><td class="faint small">project documentation</td></tr>
+        <tr><td>ByteTrack, Zhang et al.</td><td class="faint small">ECCV 2022</td></tr>
+        <tr><td>VisDrone, Zhu et al.</td><td class="faint small">IEEE TPAMI 2021</td></tr>
+        <tr><td>BM25, Robertson and Zaragoza</td><td class="faint small">Found. Trends IR 2009</td></tr>
+        <tr><td>Reciprocal rank fusion, Cormack et al.</td><td class="faint small">SIGIR 2009</td></tr>
+        <tr><td>cross-encoder/ms-marco-MiniLM-L6-v2</td><td class="faint small">Hugging Face</td></tr>
+        <tr><td>Intel Metro AI Suite</td><td class="faint small">open-edge-platform/edge-ai-suites</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · appendix: scenarios, mappings, knowledge base</span><span>22</span></div>
+  <aside class="notes">Where each part lives in the repository, and the work it builds on. The decision records are the best entry point for a technical reviewer: each one gives the options considered, the reason for the choice, and the evidence.</aside>
+</section>
+
+<!-- A1 ============================== SCENARIOS -->
+<section class="page">
+  <div class="kicker">Appendix A</div>
+  <h1>Four scenarios through the whole system</h1>
+  <table class="big" style="margin-top:18px">
+    <tr><th style="width:15%">Scenario</th><th style="width:25%">Input</th><th>What the platform concluded and did</th><th style="width:16%">Result</th></tr>
+    <tr><td class="k">The brief's example</td><td>Camera congestion, smoke sensor, citizen report at Intersection A</td><td>Three services dispatched at 29 s; the officer approved diversion, Level 2 escalation and the drone; its footage started run 2</td><td>Multi-vehicle collision, High, 92% → 100%</td></tr>
+    <tr><td class="k">Secondary collision</td><td>A crash, then a rear-end crash in its queue 1 km south, with a 997 call</td><td>Two incidents, linked as cause and consequence. The drone flew for the first; for the second it was busy, reported as "not flown"</td><td>High, 97% → 100%; High, 95%</td></tr>
+    <tr><td class="k">Dust storm</td><td>PM10 rising to 710 µg/m³ on the Northern Ring Road; traffic slowing</td><td>The check removed a drone flight the model proposed (KB-03 §11.1); speed-reduction signs at once; advisory and escalation approved</td><td>Dust storm, High, 90%</td></tr>
+    <tr><td class="k">Unconfirmed report</td><td>One citizen reports a car fire; sensor and camera show nothing</td><td>Responders at once; the officer approved only the drone. It saw normal traffic; the officer confirmed the false alarm and five units were stood down</td><td>High, 24% → false alarm, 88%</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:14px">Scenario files in <span class="mono">data/scenarios/</span> send timed events through the real ingest path; the officer's answers are scripted, everything else is the platform. Reports, traces, terminal output and screenshots: <span class="mono">docs/evidence/</span>.</p>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Appendix</span><span>A</span></div>
+  <aside class="notes">Beyond the brief's example, three scenarios test the hard cases: two linked incidents competing for one drone, an environmental hazard where flying is forbidden, and a single unverified report that turns out to be false. In the last one the platform still sends responders at once, because a fire report is not held, and stands them down once the officer confirms the false alarm.</aside>
+</section>
+
+<!-- A2 ============================== MAPPINGS -->
+<section class="page">
+  <div class="kicker">Appendix B</div>
+  <h1>The same design on other stacks</h1>
+  <div class="grid g2" style="margin-top:16px;gap:30px">
+    <div>
+      <h3>LangGraph → Google ADK</h3>
+      <table class="big" style="margin-top:8px">
+        <tr><th>This platform</th><th>Google ADK</th></tr>
+        <tr><td>StateGraph of nodes</td><td>Workflow agents: SequentialAgent; LoopAgent for the repair loop</td></tr>
+        <tr><td>An agent node with a schema</td><td>LlmAgent with an output schema</td></tr>
+        <tr><td>Investigation's tools</td><td>Function tools</td></tr>
+        <tr><td>Graph state; PostgresSaver</td><td>Session state; a database session service</td></tr>
+        <tr><td><span class="mono">interrupt()</span> for the officer</td><td>A long-running tool, resumed with the officer's answer</td></tr>
+        <tr><td>Policy check, audit trace</td><td>After-model and tool callbacks; events</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>NVIDIA → Intel</h3>
+      <table class="big" style="margin-top:8px">
+        <tr><th>NVIDIA</th><th>Intel, as used or proposed</th></tr>
+        <tr><td>Jetson</td><td>Core Ultra: NPU, Arc iGPU, CPU</td></tr>
+        <tr><td>TensorRT</td><td>OpenVINO</td></tr>
+        <tr><td>DeepStream</td><td>DL Streamer (GStreamer)</td></tr>
+        <tr><td>Triton Inference Server</td><td>OpenVINO Model Server</td></tr>
+        <tr><td>Metropolis</td><td>Metro AI Suite, Open Edge Platform</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:12px">The agents, policy retrieval and approval rules do not depend on the edge vendor: they consume the event contract.</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Appendix</span><span>B</span></div>
+  <aside class="notes">Two mappings reviewers often ask for. The agent design is not tied to LangGraph: in Google's Agent Development Kit the same graph becomes workflow agents around LLM agents, the tools become function tools, and the approval pause becomes a long-running tool. And for teams used to NVIDIA's edge stack, each component has an Intel counterpart; we used OpenVINO directly and propose DL Streamer for production.</aside>
+</section>
+
+<!-- A3 ============================== KNOWLEDGE BASE -->
+<section class="page policy">
+  <div class="kicker">Appendix C</div>
+  <h1>The knowledge base</h1>
+  <table class="big" style="margin-top:18px">
+    <tr><th style="width:9%">Id</th><th style="width:36%">Document</th><th style="width:9%">Words</th><th>Covers</th></tr>
+    <tr><td class="mono">KB-01</td><td>Traffic Incident Response Procedures</td><td>1,668</td><td>Detection and verification, responders by incident type, diversions and closures</td></tr>
+    <tr><td class="mono">KB-02</td><td>Emergency Escalation Guide</td><td>1,380</td><td>Notification, escalation levels and timers, approval; severity matrix and confidence</td></tr>
+    <tr><td class="mono">KB-03</td><td>Environmental Hazard and Aerial Verification Protocol</td><td>1,447</td><td>Dust, smoke and gas thresholds; drone operations and flight limits</td></tr>
+    <tr><td class="mono">KB-04</td><td>Responder and Public Messaging Standard</td><td>731</td><td>Alert formats per agency, road signs and advisories in Arabic and English, stand-downs</td></tr>
+    <tr><td class="mono">KB-05</td><td>Automated Decision Support Policy</td><td>753</td><td>What always needs a person, severity safeguards, citations, degraded operation</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:14px">About 6,000 words (13 pages) and 200 numbered clauses, written for this proposal from public emergency-management practice; a city would replace them with its own procedures. A test keeps the corpus within the brief's 3–5 documents.</p>
+  <div class="foot"><span><b>CogniCity</b> · Design package · Appendix · knowledge_base/</span><span>C</span></div>
+  <aside class="notes">The five policy documents the agents cite. They were written for this proposal; in a real deployment the city's own procedures replace them, and the ingestion, retrieval and checks stay the same.</aside>
+</section>
+
+</body>
+</html>

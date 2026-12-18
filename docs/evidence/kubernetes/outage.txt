@@ -1,0 +1,58 @@
+Database outage drill, namespace cognicity, 2026-12-17 10:58:41 UTC
+Cluster: docker-desktop, 1 node(s)
+
+Before:
+  cognicity-agents-598fcfb846-8sbkt    Running    restarts=0
+  cognicity-agents-598fcfb846-k26mz    Running    restarts=0
+  cognicity-api-9f7d75879-2977s        Running    restarts=0
+  cognicity-mqtt-56cd5559b7-kzs9j      Running    restarts=0
+  cognicity-postgres-0                 Running    restarts=0
+  cognicity-setup-1-5mm9f              Completed  restarts=0
+  cognicity-worker-75cb45c9bb-7kpvw    Running    restarts=0
+  cognicity-worker-75cb45c9bb-q4jnd    Running    restarts=0
+
+Round 1
+  t=0s   Postgres pod deleted
+  t=1s   console /readyz: no answer
+  t=5s   new Postgres pod ready
+  t=5s   console /readyz: 200
+  Errors logged by each pod since the deletion; the last one, in seconds after the deletion:
+    cognicity-agents-598fcfb846-8sbkt      3  last t=7s
+    cognicity-agents-598fcfb846-k26mz      3  last t=7s
+    cognicity-api-9f7d75879-2977s          5  last t=8s
+    cognicity-worker-75cb45c9bb-7kpvw      0  last -
+    cognicity-worker-75cb45c9bb-q4jnd      0  last -
+
+Round 2
+  t=0s   Postgres pod deleted
+  t=0s   console /readyz: no answer
+  t=4s   new Postgres pod ready
+  t=4s   console /readyz: 200
+  Errors logged by each pod since the deletion; the last one, in seconds after the deletion:
+    cognicity-agents-598fcfb846-8sbkt      3  last t=4s
+    cognicity-agents-598fcfb846-k26mz      3  last t=4s
+    cognicity-api-9f7d75879-2977s          5  last t=5s
+    cognicity-worker-75cb45c9bb-7kpvw      0  last -
+    cognicity-worker-75cb45c9bb-q4jnd      0  last -
+
+Round 3
+  t=0s   Postgres pod deleted
+  t=0s   console /readyz: no answer
+  t=4s   new Postgres pod ready
+  t=4s   console /readyz: 200
+  Errors logged by each pod since the deletion; the last one, in seconds after the deletion:
+    cognicity-agents-598fcfb846-8sbkt      3  last t=6s
+    cognicity-agents-598fcfb846-k26mz      3  last t=6s
+    cognicity-api-9f7d75879-2977s          5  last t=7s
+    cognicity-worker-75cb45c9bb-7kpvw      0  last -
+    cognicity-worker-75cb45c9bb-q4jnd      0  last -
+
+After:
+  cognicity-agents-598fcfb846-8sbkt    Running    restarts=0
+  cognicity-agents-598fcfb846-k26mz    Running    restarts=0
+  cognicity-api-9f7d75879-2977s        Running    restarts=0
+  cognicity-mqtt-56cd5559b7-kzs9j      Running    restarts=0
+  cognicity-postgres-0                 Running    restarts=0
+  cognicity-setup-1-5mm9f              Completed  restarts=0
+  cognicity-worker-75cb45c9bb-7kpvw    Running    restarts=0
+  cognicity-worker-75cb45c9bb-q4jnd    Running    restarts=0

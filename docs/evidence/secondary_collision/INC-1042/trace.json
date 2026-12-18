@@ -1,0 +1,2327 @@
+[
+  {
+    "id": 1551,
+    "run": 1,
+    "node": "perception",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "summary": "A car crashed into the back of stopped traffic on King Fahd Road northbound south of Intersection A, causing airbags to deploy.",
+        "vehicles": null,
+        "claimed_type": "multi_vehicle_collision",
+        "fire_or_smoke": false,
+        "location_text": "King Fahd Rd northbound, south of Intersection A",
+        "people_on_road": false,
+        "persons_trapped": false,
+        "casualties_count": null,
+        "casualties_suspected": false
+      },
+      "purpose": "perception:report",
+      "latency_ms": 3998,
+      "tool_calls": [],
+      "input_tokens": 742,
+      "output_tokens": 108,
+      "thinking_tokens": 465
+    },
+    "at": "2026-12-16 08:49:45.886901+00:00"
+  },
+  {
+    "id": 1552,
+    "run": 1,
+    "node": "perception",
+    "kind": "observation",
+    "payload": {
+      "method": "llm_text",
+      "reading": null,
+      "summary": "A car crashed into the back of stopped traffic on King Fahd Road northbound south of Intersection A, causing airbags to deploy.",
+      "event_id": "evt-d7f9bf672044",
+      "vehicles": null,
+      "source_id": "citizen-app",
+      "uncertain": false,
+      "vlm_reason": null,
+      "source_type": "citizen",
+      "claimed_type": "multi_vehicle_collision",
+      "fire_or_smoke": false,
+      "lanes_blocked": null,
+      "people_on_road": false,
+      "persons_trapped": false,
+      "casualties_count": null,
+      "casualties_suspected": false
+    },
+    "at": "2026-12-16 08:49:45.890226+00:00"
+  },
+  {
+    "id": 1553,
+    "run": 1,
+    "node": "perception",
+    "kind": "observation",
+    "payload": {
+      "method": "rule",
+      "reading": null,
+      "summary": "Fast vehicle stopped in contact with the last vehicle of a stationary queue",
+      "event_id": "evt-41f2681a77e6",
+      "vehicles": 2,
+      "source_id": "cam-kfr-n-07",
+      "uncertain": false,
+      "vlm_reason": null,
+      "source_type": "camera",
+      "claimed_type": "multi_vehicle_collision",
+      "fire_or_smoke": null,
+      "lanes_blocked": null,
+      "people_on_road": null,
+      "persons_trapped": null,
+      "casualties_count": null,
+      "casualties_suspected": null
+    },
+    "at": "2026-12-16 08:49:45.891390+00:00"
+  },
+  {
+    "id": 1554,
+    "run": 1,
+    "node": "perception",
+    "kind": "node_output",
+    "payload": {
+      "ms": 4005,
+      "output": {
+        "sensor": {
+          "pm10": null,
+          "smoke": null,
+          "co_ppm": null,
+          "readings": [],
+          "smoke_or_co_alert": false
+        },
+        "degraded": [],
+        "observations": [
+          {
+            "method": "llm_text",
+            "reading": null,
+            "summary": "A car crashed into the back of stopped traffic on King Fahd Road northbound south of Intersection A, causing airbags to deploy.",
+            "event_id": "evt-d7f9bf672044",
+            "vehicles": null,
+            "source_id": "citizen-app",
+            "uncertain": false,
+            "vlm_reason": null,
+            "source_type": "citizen",
+            "claimed_type": "multi_vehicle_collision",
+            "fire_or_smoke": false,
+            "lanes_blocked": null,
+            "people_on_road": false,
+            "persons_trapped": false,
+            "casualties_count": null,
+            "casualties_suspected": false
+          },
+          {
+            "method": "rule",
+            "reading": null,
+            "summary": "Fast vehicle stopped in contact with the last vehicle of a stationary queue",
+            "event_id": "evt-41f2681a77e6",
+            "vehicles": 2,
+            "source_id": "cam-kfr-n-07",
+            "uncertain": false,
+            "vlm_reason": null,
+            "source_type": "camera",
+            "claimed_type": "multi_vehicle_collision",
+            "fire_or_smoke": null,
+            "lanes_blocked": null,
+            "people_on_road": null,
+            "persons_trapped": null,
+            "casualties_count": null,
+            "casualties_suspected": null
+          }
+        ]
+      }
+    },
+    "at": "2026-12-16 08:49:45.892479+00:00"
+  },
+  {
+    "id": 1556,
+    "run": 1,
+    "node": "investigation",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": null,
+      "purpose": "investigation",
+      "latency_ms": 1533,
+      "tool_calls": [
+        {
+          "args": {
+            "minutes": 60,
+            "radius_m": 2000
+          },
+          "name": "nearby_events"
+        },
+        {
+          "args": {
+            "minutes": 15
+          },
+          "name": "traffic_flow"
+        },
+        {
+          "args": {},
+          "name": "weather"
+        }
+      ],
+      "input_tokens": 1121,
+      "output_tokens": 54,
+      "thinking_tokens": 93
+    },
+    "at": "2026-12-16 08:49:47.430093+00:00"
+  },
+  {
+    "id": 1557,
+    "run": 1,
+    "node": "investigation",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": null,
+      "purpose": "investigation",
+      "latency_ms": 6374,
+      "tool_calls": [],
+      "input_tokens": 1702,
+      "output_tokens": 523,
+      "thinking_tokens": 865
+    },
+    "at": "2026-12-16 08:49:55.708926+00:00"
+  },
+  {
+    "id": 1564,
+    "run": 1,
+    "node": "investigation",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "related": [
+          {
+            "why": "A two-car crash 1013 m north at Intersection A occurred ~7.5 minutes earlier and blocked northbound lanes, creating the stationary queue into which INC-1042 collided.",
+            "link": "cause",
+            "incident_id": "INC-1041"
+          }
+        ],
+        "summary": "Two-vehicle secondary collision on King Fahd Rd northbound south of Intersection A, where a fast-moving vehicle struck the rear of a stationary queue backed up from earlier crash INC-1041 at Intersection A; airbags deployed, with no casualties, trapped persons, or fire/smoke reported.",
+        "evidence": [
+          {
+            "why": "Citizen report directly describes a car crashing into the back of stopped traffic on King Fahd Rd northbound south of Intersection A with airbags deployed.",
+            "event_id": "evt-d7f9bf672044",
+            "relation": "direct"
+          },
+          {
+            "why": "Camera cam-kfr-n-07 directly detected a fast vehicle stopping in contact with the last vehicle of a stationary queue involving 2 vehicles.",
+            "event_id": "evt-41f2681a77e6",
+            "relation": "direct"
+          }
+        ],
+        "hypothesis": "multi_vehicle_collision",
+        "alternative": null,
+        "fire_or_smoke": false,
+        "lanes_blocked": null,
+        "tool_evidence": [],
+        "open_questions": [
+          "How many northbound lanes are blocked by the two vehicles?",
+          "Do any occupants have injuries despite initial report of no suspected casualties?"
+        ],
+        "persons_trapped": false,
+        "casualties_count": null,
+        "casualties_suspected": false
+      },
+      "purpose": "investigation:answer",
+      "latency_ms": 5845,
+      "tool_calls": [],
+      "input_tokens": 2560,
+      "output_tokens": 362,
+      "thinking_tokens": 931
+    },
+    "at": "2026-12-16 08:50:01.557564+00:00"
+  },
+  {
+    "id": 1565,
+    "run": 1,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {
+        "minutes": 60,
+        "radius_m": 2000
+      },
+      "tool": "nearby_events",
+      "result": {
+        "events": [
+          {
+            "type": "collision_suspected",
+            "source": "camera:cam-int-a-01",
+            "event_id": "evt-8e4c014f03d3",
+            "direction": "north",
+            "distance_m": 1013,
+            "description": "Two vehicles stopped in contact after one braked hard (track 14 decelerated from 1.3 to 0 box-heights/s)",
+            "incident_id": "INC-1041",
+            "seconds_before_incident": 450
+          },
+          {
+            "type": "dispatch_call",
+            "source": "dispatch:cad-997",
+            "event_id": "evt-ad140c21305f",
+            "direction": "north",
+            "distance_m": 1013,
+            "description": "Caller reports a two-car crash in the middle of the King Fahd / King Abdullah intersection. One driver says his neck hurts. Both cars are blocking the northboun",
+            "incident_id": "INC-1041",
+            "seconds_before_incident": 425
+          }
+        ],
+        "other_incidents": [
+          {
+            "type": "not yet classified",
+            "events": 2,
+            "status": "analysing",
+            "location": "Intersection A - King Fahd Rd / King Abdullah Rd",
+            "severity": null,
+            "direction": "north",
+            "distance_m": 1013,
+            "incident_id": "INC-1041",
+            "opened_seconds_before_incident": -30
+          }
+        ]
+      }
+    },
+    "at": "2026-12-16 08:50:01.560884+00:00"
+  },
+  {
+    "id": 1566,
+    "run": 1,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {
+        "minutes": 15
+      },
+      "tool": "traffic_flow",
+      "result": [
+        {
+          "result": "no camera traffic data nearby"
+        }
+      ]
+    },
+    "at": "2026-12-16 08:50:01.564673+00:00"
+  },
+  {
+    "id": 1567,
+    "run": 1,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {},
+      "tool": "weather",
+      "result": {
+        "condition": "clear",
+        "wind_from": "north-west",
+        "approach_from": "north-west",
+        "temperature_c": 23,
+        "visibility_km": 10,
+        "wind_from_deg": 315,
+        "wind_speed_kmh": 18
+      }
+    },
+    "at": "2026-12-16 08:50:01.566306+00:00"
+  },
+  {
+    "id": 1568,
+    "run": 1,
+    "node": "investigation",
+    "kind": "node_output",
+    "payload": {
+      "ms": 15671,
+      "output": {
+        "floor": {
+          "reasons": [
+            "KB-02 §10.2: multi vehicle collision is High by default"
+          ],
+          "severity": "High"
+        },
+        "signals": {
+          "pm10": null,
+          "co_ppm": null,
+          "vehicles": 2,
+          "fire_or_smoke": false,
+          "incident_type": "multi_vehicle_collision",
+          "lanes_blocked": null,
+          "drone_verified": false,
+          "persons_trapped": false,
+          "casualties_count": null,
+          "smoke_or_co_alert": false,
+          "casualties_suspected": false
+        },
+        "degraded": [],
+        "findings": {
+          "related": [
+            {
+              "why": "A two-car crash 1013 m north at Intersection A occurred ~7.5 minutes earlier and blocked northbound lanes, creating the stationary queue into which INC-1042 collided.",
+              "link": "cause",
+              "incident_id": "INC-1041"
+            }
+          ],
+          "summary": "Two-vehicle secondary collision on King Fahd Rd northbound south of Intersection A, where a fast-moving vehicle struck the rear of a stationary queue backed up from earlier crash INC-1041 at Intersection A; airbags deployed, with no casualties, trapped persons, or fire/smoke reported.",
+          "evidence": [
+            {
+              "why": "Citizen report directly describes a car crashing into the back of stopped traffic on King Fahd Rd northbound south of Intersection A with airbags deployed.",
+              "event_id": "evt-d7f9bf672044",
+              "relation": "direct"
+            },
+            {
+              "why": "Camera cam-kfr-n-07 directly detected a fast vehicle stopping in contact with the last vehicle of a stationary queue involving 2 vehicles.",
+              "event_id": "evt-41f2681a77e6",
+              "relation": "direct"
+            }
+          ],
+          "hypothesis": "multi_vehicle_collision",
+          "alternative": null,
+          "fire_or_smoke": false,
+          "lanes_blocked": null,
+          "tool_evidence": [],
+          "open_questions": [
+            "How many northbound lanes are blocked by the two vehicles?",
+            "Do any occupants have injuries despite initial report of no suspected casualties?"
+          ],
+          "persons_trapped": false,
+          "casualties_count": null,
+          "casualties_suspected": false
+        },
+        "tool_log": [
+          {
+            "args": {
+              "minutes": 60,
+              "radius_m": 2000
+            },
+            "tool": "nearby_events",
+            "result": {
+              "events": [
+                {
+                  "type": "collision_suspected",
+                  "source": "camera:cam-int-a-01",
+                  "event_id": "evt-8e4c014f03d3",
+                  "direction": "north",
+                  "distance_m": 1013,
+                  "description": "Two vehicles stopped in contact after one braked hard (track 14 decelerated from 1.3 to 0 box-heights/s)",
+                  "incident_id": "INC-1041",
+                  "seconds_before_incident": 450
+                },
+                {
+                  "type": "dispatch_call",
+                  "source": "dispatch:cad-997",
+                  "event_id": "evt-ad140c21305f",
+                  "direction": "north",
+                  "distance_m": 1013,
+                  "description": "Caller reports a two-car crash in the middle of the King Fahd / King Abdullah intersection. One driver says his neck hurts. Both cars are blocking the northboun",
+                  "incident_id": "INC-1041",
+                  "seconds_before_incident": 425
+                }
+              ],
+              "other_incidents": [
+                {
+                  "type": "not yet classified",
+                  "events": 2,
+                  "status": "analysing",
+                  "location": "Intersection A - King Fahd Rd / King Abdullah Rd",
+                  "severity": null,
+                  "direction": "north",
+                  "distance_m": 1013,
+                  "incident_id": "INC-1041",
+                  "opened_seconds_before_incident": -30
+                }
+              ]
+            }
+          },
+          {
+            "args": {
+              "minutes": 15
+            },
+            "tool": "traffic_flow",
+            "result": [
+              {
+                "result": "no camera traffic data nearby"
+              }
+            ]
+          },
+          {
+            "args": {},
+            "tool": "weather",
+            "result": {
+              "condition": "clear",
+              "wind_from": "north-west",
+              "approach_from": "north-west",
+              "temperature_c": 23,
+              "visibility_km": 10,
+              "wind_from_deg": 315,
+              "wind_speed_kmh": 18
+            }
+          }
+        ],
+        "confidence": {
+          "band": "High",
+          "prior": 0.2,
+          "score": 0.945,
+          "method": "log-odds evidence fusion with documented source reliabilities (KB-02 §12)",
+          "percent": 95,
+          "contributions": [
+            {
+              "why": "Citizen report directly describes a car crashing into the back of stopped traffic on King Fahd Rd northbound south of Intersection A with airbags deployed.",
+              "method": "llm_text",
+              "source": "citizen:citizen-app",
+              "weight": 1.0,
+              "event_id": "evt-d7f9bf672044",
+              "relation": "direct",
+              "delta_logit": 2.005,
+              "reliability": 0.65
+            },
+            {
+              "why": "Camera cam-kfr-n-07 directly detected a fast vehicle stopping in contact with the last vehicle of a stationary queue involving 2 vehicles.",
+              "method": "rule",
+              "source": "camera:cam-kfr-n-07",
+              "weight": 1.0,
+              "event_id": "evt-41f2681a77e6",
+              "relation": "direct",
+              "delta_logit": 2.234,
+              "reliability": 0.7
+            }
+          ]
+        }
+      }
+    },
+    "at": "2026-12-16 08:50:01.567589+00:00"
+  },
+  {
+    "id": 1571,
+    "run": 1,
+    "node": "retrieve",
+    "kind": "retrieval",
+    "payload": {
+      "chunks": [
+        [
+          "KB-01 §4.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §7.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §2.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §11.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §10.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §5.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §4.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §4.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §3.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §3.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §10.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §10.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §11.4",
+          [
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-03 §10.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-03 §14.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §3.4",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §7.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §10.3",
+          [
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §2.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §2.2",
+          [
+            "rule"
+          ],
+          false
+        ],
+        [
+          "KB-02 §5.1",
+          [
+            "rule"
+          ],
+          false
+        ],
+        [
+          "KB-05 §5.1",
+          [
+            "rule"
+          ],
+          false
+        ],
+        [
+          "KB-02 §3.3",
+          [
+            "rule"
+          ],
+          false
+        ]
+      ],
+      "queries": [
+        "multi-vehicle collision mandatory responders dispatch",
+        "multi-vehicle collision severity classification criteria",
+        "escalation approval duty officer high severity",
+        "responder alert message content bilingual",
+        "diversion plan lane closure multi-vehicle collision",
+        "aerial drone verification tasking",
+        "secondary incident risk queue warning"
+      ],
+      "full_text_only": false
+    },
+    "at": "2026-12-16 08:50:02.556289+00:00"
+  },
+  {
+    "id": 1572,
+    "run": 1,
+    "node": "retrieve",
+    "kind": "node_output",
+    "payload": {
+      "ms": 983,
+      "output": {
+        "degraded": [],
+        "passages": [
+          "KB-01 §4.1",
+          "KB-04 §7.1",
+          "KB-01 §2.2",
+          "KB-02 §11.1",
+          "KB-02 §10.2",
+          "KB-02 §5.2",
+          "KB-02 §4.1",
+          "KB-04 §4.2",
+          "KB-04 §3.1",
+          "KB-04 §3.2",
+          "KB-01 §10.1",
+          "KB-01 §10.2",
+          "KB-01 §11.4",
+          "KB-03 §10.1",
+          "KB-03 §14.1",
+          "KB-01 §3.4",
+          "KB-01 §7.2",
+          "KB-02 §10.3",
+          "KB-01 §2.1",
+          "KB-02 §2.2",
+          "KB-02 §5.1",
+          "KB-05 §5.1",
+          "KB-02 §3.3"
+        ]
+      }
+    },
+    "at": "2026-12-16 08:50:02.558797+00:00"
+  },
+  {
+    "id": 1579,
+    "run": 1,
+    "node": "planning",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "actions": [
+          {
+            "kind": "dispatch",
+            "action": "Dispatch Saudi Red Crescent EMS (997) from Red Crescent Station - Al Olaya to King Fahd Rd northbound south of Intersection A, approaching from the north-west, for medical triage and transport to Olaya Medical Complex if injuries are identified.",
+            "priority": "immediate",
+            "citations": [
+              "KB-01 §4.1",
+              "KB-02 §5.1",
+              "KB-04 §3.1"
+            ],
+            "responder": "red_crescent"
+          },
+          {
+            "kind": "dispatch",
+            "action": "Dispatch Traffic Police (993) from Traffic Police - North Sector to King Fahd Rd northbound south of Intersection A, approaching from the north-west, to secure the two-vehicle collision scene and coordinate traffic control with INC-1041.",
+            "priority": "immediate",
+            "citations": [
+              "KB-01 §4.1",
+              "KB-02 §5.1",
+              "KB-04 §3.1"
+            ],
+            "responder": "traffic_police"
+          },
+          {
+            "kind": "notify",
+            "action": "Notify Traffic Management Centre to adjust traffic signals along King Fahd Rd northbound south of Intersection A, manage traffic flow behind the INC-1041 queue, and keep upstream VMS warnings active until the queue has cleared.",
+            "priority": "immediate",
+            "citations": [
+              "KB-01 §4.1",
+              "KB-01 §7.2"
+            ],
+            "responder": "traffic_management"
+          },
+          {
+            "kind": "diversion",
+            "action": "Recommend duty-officer approval to activate a diversion plan for King Fahd Rd northbound upstream of the scene south of Intersection A (no pre-approved diversion on file), diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+            "priority": "high",
+            "citations": [
+              "KB-01 §10.2",
+              "KB-01 §11.4"
+            ],
+            "responder": "traffic_management"
+          },
+          {
+            "kind": "notify",
+            "action": "Notify the COC duty officer within 2 minutes of classification regarding High-severity multi-vehicle collision INC-1042 (95% High confidence) on King Fahd Rd northbound south of Intersection A with all recommended actions for review and approval.",
+            "priority": "immediate",
+            "citations": [
+              "KB-02 §2.2",
+              "KB-02 §4.1",
+              "KB-02 §5.2"
+            ],
+            "responder": "coc_duty_officer"
+          },
+          {
+            "kind": "escalation",
+            "action": "Recommend duty-officer approval to initiate Level 2 City escalation by activating a COC multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense and broadcasting the escalation notice to partner agencies.",
+            "priority": "high",
+            "citations": [
+              "KB-02 §3.3",
+              "KB-02 §5.1",
+              "KB-04 §4.2"
+            ],
+            "responder": "coc_duty_officer"
+          },
+          {
+            "kind": "drone_verification",
+            "action": "Recommend tasking the nearest available unit from the Drone Unit to King Fahd Rd northbound south of Intersection A for observe-only aerial verification at 60 metres or higher with no descent over responders to verify lane blockage and queue extent.",
+            "priority": "high",
+            "citations": [
+              "KB-03 §10.1",
+              "KB-01 §3.4",
+              "KB-03 §14.1"
+            ],
+            "responder": "drone_unit"
+          }
+        ],
+        "summary": "Secondary two-vehicle rear-end collision (INC-1042) on King Fahd Rd northbound south of Intersection A at the tail of the stationary queue from INC-1041 (1013 m north); airbags deployed with no casualties, trapped persons, or fire/smoke reported (95% High confidence).",
+        "severity": "High",
+        "incident_type": "multi_vehicle_collision",
+        "severity_reason": "Multi-vehicle collision (2 vehicles, airbags deployed) on King Fahd Rd northbound south of Intersection A is High by default under KB-02 §10.2 and KB-05 §5.1; no fire, smoke, casualties, or trapped persons are reported to warrant Critical."
+      },
+      "purpose": "planning#1",
+      "latency_ms": 15230,
+      "tool_calls": [],
+      "input_tokens": 3343,
+      "output_tokens": 1101,
+      "thinking_tokens": 3078
+    },
+    "at": "2026-12-16 08:50:17.793874+00:00"
+  },
+  {
+    "id": 1580,
+    "run": 1,
+    "node": "planning",
+    "kind": "node_output",
+    "payload": {
+      "ms": 15233,
+      "output": {
+        "plan": {
+          "actions": [
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Saudi Red Crescent EMS (997) from Red Crescent Station - Al Olaya to King Fahd Rd northbound south of Intersection A, approaching from the north-west, for medical triage and transport to Olaya Medical Complex if injuries are identified.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-02 §5.1",
+                "KB-04 §3.1"
+              ],
+              "responder": "red_crescent"
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Traffic Police (993) from Traffic Police - North Sector to King Fahd Rd northbound south of Intersection A, approaching from the north-west, to secure the two-vehicle collision scene and coordinate traffic control with INC-1041.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-02 §5.1",
+                "KB-04 §3.1"
+              ],
+              "responder": "traffic_police"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify Traffic Management Centre to adjust traffic signals along King Fahd Rd northbound south of Intersection A, manage traffic flow behind the INC-1041 queue, and keep upstream VMS warnings active until the queue has cleared.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-01 §7.2"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "diversion",
+              "action": "Recommend duty-officer approval to activate a diversion plan for King Fahd Rd northbound upstream of the scene south of Intersection A (no pre-approved diversion on file), diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+              "priority": "high",
+              "citations": [
+                "KB-01 §10.2",
+                "KB-01 §11.4"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify the COC duty officer within 2 minutes of classification regarding High-severity multi-vehicle collision INC-1042 (95% High confidence) on King Fahd Rd northbound south of Intersection A with all recommended actions for review and approval.",
+              "priority": "immediate",
+              "citations": [
+                "KB-02 §2.2",
+                "KB-02 §4.1",
+                "KB-02 §5.2"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "escalation",
+              "action": "Recommend duty-officer approval to initiate Level 2 City escalation by activating a COC multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense and broadcasting the escalation notice to partner agencies.",
+              "priority": "high",
+              "citations": [
+                "KB-02 §3.3",
+                "KB-02 §5.1",
+                "KB-04 §4.2"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "drone_verification",
+              "action": "Recommend tasking the nearest available unit from the Drone Unit to King Fahd Rd northbound south of Intersection A for observe-only aerial verification at 60 metres or higher with no descent over responders to verify lane blockage and queue extent.",
+              "priority": "high",
+              "citations": [
+                "KB-03 §10.1",
+                "KB-01 §3.4",
+                "KB-03 §14.1"
+              ],
+              "responder": "drone_unit"
+            }
+          ],
+          "summary": "Secondary two-vehicle rear-end collision (INC-1042) on King Fahd Rd northbound south of Intersection A at the tail of the stationary queue from INC-1041 (1013 m north); airbags deployed with no casualties, trapped persons, or fire/smoke reported (95% High confidence).",
+          "severity": "High",
+          "incident_type": "multi_vehicle_collision",
+          "severity_reason": "Multi-vehicle collision (2 vehicles, airbags deployed) on King Fahd Rd northbound south of Intersection A is High by default under KB-02 §10.2 and KB-05 §5.1; no fire, smoke, casualties, or trapped persons are reported to warrant Critical."
+        },
+        "attempts": 1,
+        "degraded": []
+      }
+    },
+    "at": "2026-12-16 08:50:17.796581+00:00"
+  },
+  {
+    "id": 1581,
+    "run": 1,
+    "node": "policy_check",
+    "kind": "node_output",
+    "payload": {
+      "ms": 0,
+      "output": {
+        "plan": {
+          "actions": [
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Saudi Red Crescent EMS (997) from Red Crescent Station - Al Olaya to King Fahd Rd northbound south of Intersection A, approaching from the north-west, for medical triage and transport to Olaya Medical Complex if injuries are identified.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-02 §5.1",
+                "KB-04 §3.1"
+              ],
+              "responder": "red_crescent"
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Traffic Police (993) from Traffic Police - North Sector to King Fahd Rd northbound south of Intersection A, approaching from the north-west, to secure the two-vehicle collision scene and coordinate traffic control with INC-1041.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-02 §5.1",
+                "KB-04 §3.1"
+              ],
+              "responder": "traffic_police"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify Traffic Management Centre to adjust traffic signals along King Fahd Rd northbound south of Intersection A, manage traffic flow behind the INC-1041 queue, and keep upstream VMS warnings active until the queue has cleared.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-01 §7.2"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "diversion",
+              "action": "Recommend duty-officer approval to activate a diversion plan for King Fahd Rd northbound upstream of the scene south of Intersection A (no pre-approved diversion on file), diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+              "priority": "high",
+              "citations": [
+                "KB-01 §10.2",
+                "KB-01 §11.4"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify the COC duty officer within 2 minutes of classification regarding High-severity multi-vehicle collision INC-1042 (95% High confidence) on King Fahd Rd northbound south of Intersection A with all recommended actions for review and approval.",
+              "priority": "immediate",
+              "citations": [
+                "KB-02 §2.2",
+                "KB-02 §4.1",
+                "KB-02 §5.2"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "escalation",
+              "action": "Recommend duty-officer approval to initiate Level 2 City escalation by activating a COC multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense and broadcasting the escalation notice to partner agencies.",
+              "priority": "high",
+              "citations": [
+                "KB-02 §3.3",
+                "KB-02 §5.1",
+                "KB-04 §4.2"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "drone_verification",
+              "action": "Recommend tasking the nearest available unit from the Drone Unit to King Fahd Rd northbound south of Intersection A for observe-only aerial verification at 60 metres or higher with no descent over responders to verify lane blockage and queue extent.",
+              "priority": "high",
+              "citations": [
+                "KB-03 §10.1",
+                "KB-01 §3.4",
+                "KB-03 §14.1"
+              ],
+              "responder": "drone_unit"
+            }
+          ],
+          "summary": "Secondary two-vehicle rear-end collision (INC-1042) on King Fahd Rd northbound south of Intersection A at the tail of the stationary queue from INC-1041 (1013 m north); airbags deployed with no casualties, trapped persons, or fire/smoke reported (95% High confidence).",
+          "severity": "High",
+          "incident_type": "multi_vehicle_collision",
+          "severity_reason": "Multi-vehicle collision (2 vehicles, airbags deployed) on King Fahd Rd northbound south of Intersection A is High by default under KB-02 §10.2 and KB-05 §5.1; no fire, smoke, casualties, or trapped persons are reported to warrant Critical."
+        },
+        "check": {
+          "ok": true,
+          "next": "dispatch",
+          "issues": [],
+          "attempt": 1,
+          "severity": "High",
+          "raised_by_rule": false,
+          "severity_floor": "High"
+        }
+      }
+    },
+    "at": "2026-12-16 08:50:17.800778+00:00"
+  },
+  {
+    "id": 1582,
+    "run": 1,
+    "node": "dispatch",
+    "kind": "message",
+    "payload": {
+      "mode": "immediate",
+      "channel": "dispatch",
+      "sent_at": "2026-12-16T08:50:17.804624+00:00",
+      "recipient": "red_crescent",
+      "message_ar": "INC-1042 | تصادم متعدد المركبات | الخطورة: عالية، الثقة: عالية | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | عدد المركبات: 2 | جهات مستجيبة أخرى: المرور (993) | المطلوب: الفرز الطبي ونقل المصابين",
+      "message_en": "INC-1042 | Multi-vehicle collision | HIGH, confidence High | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | 2 vehicles involved | Also responding: Traffic Police (993) | Requested: EMS triage and transport",
+      "action_index": [
+        0
+      ]
+    },
+    "at": "2026-12-16 08:50:17.804717+00:00"
+  },
+  {
+    "id": 1583,
+    "run": 1,
+    "node": "dispatch",
+    "kind": "message",
+    "payload": {
+      "mode": "immediate",
+      "channel": "dispatch",
+      "sent_at": "2026-12-16T08:50:17.805553+00:00",
+      "recipient": "traffic_police",
+      "message_ar": "INC-1042 | تصادم متعدد المركبات | الخطورة: عالية، الثقة: عالية | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | عدد المركبات: 2 | جهات مستجيبة أخرى: هيئة الهلال الأحمر السعودي (997) | المطلوب: تأمين الموقع وتنظيم حركة المرور",
+      "message_en": "INC-1042 | Multi-vehicle collision | HIGH, confidence High | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | 2 vehicles involved | Also responding: Saudi Red Crescent (997) | Requested: secure the scene and control traffic",
+      "action_index": [
+        1
+      ]
+    },
+    "at": "2026-12-16 08:50:17.805657+00:00"
+  },
+  {
+    "id": 1584,
+    "run": 1,
+    "node": "dispatch",
+    "kind": "node_output",
+    "payload": {
+      "ms": 2,
+      "output": {
+        "messages": [
+          {
+            "mode": "immediate",
+            "channel": "dispatch",
+            "sent_at": "2026-12-16T08:50:17.804624+00:00",
+            "recipient": "red_crescent",
+            "message_ar": "INC-1042 | تصادم متعدد المركبات | الخطورة: عالية، الثقة: عالية | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | عدد المركبات: 2 | جهات مستجيبة أخرى: المرور (993) | المطلوب: الفرز الطبي ونقل المصابين",
+            "message_en": "INC-1042 | Multi-vehicle collision | HIGH, confidence High | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | 2 vehicles involved | Also responding: Traffic Police (993) | Requested: EMS triage and transport",
+            "action_index": [
+              0
+            ]
+          },
+          {
+            "mode": "immediate",
+            "channel": "dispatch",
+            "sent_at": "2026-12-16T08:50:17.805553+00:00",
+            "recipient": "traffic_police",
+            "message_ar": "INC-1042 | تصادم متعدد المركبات | الخطورة: عالية، الثقة: عالية | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | عدد المركبات: 2 | جهات مستجيبة أخرى: هيئة الهلال الأحمر السعودي (997) | المطلوب: تأمين الموقع وتنظيم حركة المرور",
+            "message_en": "INC-1042 | Multi-vehicle collision | HIGH, confidence High | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | 2 vehicles involved | Also responding: Saudi Red Crescent (997) | Requested: secure the scene and control traffic",
+            "action_index": [
+              1
+            ]
+          }
+        ],
+        "action_status": {
+          "0": "sent",
+          "1": "sent"
+        }
+      }
+    },
+    "at": "2026-12-16 08:50:17.806623+00:00"
+  },
+  {
+    "id": 1598,
+    "run": 1,
+    "node": "coordination",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "vms_ar": [
+          "حادث مروري أمامكم",
+          "الملك فهد شمالا",
+          "اسلك طريقا بديلا"
+        ],
+        "vms_en": [
+          "INCIDENT AHEAD",
+          "KING FAHD RD NB",
+          "SEEK ALT ROUTE"
+        ],
+        "messages": [
+          {
+            "when": "now",
+            "responder": "traffic_management",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تعديل الإشارات المرورية على طريق الملك فهد شمالاً جنوب التقاطع أ، وإدارة التدفق خلف طابور INC-1041، وإبقاء تحذيرات اللوحات الإرشادية نشطة حتى زوال الازدحام.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Adjust signals on King Fahd Rd NB south of Intersection A, manage flow behind INC-1041 queue, and keep upstream VMS warnings active until queue clears."
+          },
+          {
+            "when": "now",
+            "responder": "coc_duty_officer",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: إشعار فوري خلال دقيقتين من التصنيف بشأن الحادث عالي الخطورة INC-1042 مع الإجراءات الموصى بها لمراجعة ضابط المناوبة.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Immediate notification within 2 minutes of classification for High-severity incident INC-1042 with recommended response actions submitted for duty-officer review."
+          },
+          {
+            "when": "after_approval",
+            "responder": "traffic_management",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل خطة تحويل مروري على طريق الملك فهد شمالاً قبل الموقع جنوب التقاطع أ، وتحويل المركبات الثقيلة فوق 3.5 طن عند التقاطع الرئيسي السابق بدلاً من المخرج الأخير.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Activate diversion plan on King Fahd Rd NB upstream south of Intersection A, diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit."
+          },
+          {
+            "when": "after_approval",
+            "responder": "coc_duty_officer",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل تصعيد المدينة للمستوى 2 (KB-04 §4.1، ثقة 95%): تشغيل خلية تنسيق مركز العمليات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، وتنفيذ التحويل والتحقق بالدرون، وبث الإشعار.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Initiate Level 2 City escalation (KB-04 §4.1, 95% confidence): activate COC cell with Traffic Police, Red Crescent, and Civil Defense liaisons, apply diversion and drone verification, and broadcast notice."
+          },
+          {
+            "when": "after_approval",
+            "responder": "drone_unit",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent."
+          }
+        ],
+        "public_advisory_ar": "تنبيه مروري: يُتوقع ازدحام شديد وإغلاق جزئي للمسارات على طريق الملك فهد باتجاه الشمال جنوب التقاطع أ بسبب حادث مروري. يُنصح السائقون بالخروج قبل التقاطع أ واستخدام الطرق البديلة الموازية، مع تحويل المركبات الثقيلة عند التقاطع الرئيسي السابق.",
+        "public_advisory_en": "Traffic advisory: Expect heavy delays and lane closures on King Fahd Rd northbound south of Intersection A due to a traffic incident. Motorists are advised to exit before Intersection A and use alternative parallel routes; heavy vehicles should divert at the previous major interchange."
+      },
+      "purpose": "coordination",
+      "latency_ms": 27091,
+      "tool_calls": [],
+      "input_tokens": 1390,
+      "output_tokens": 1987,
+      "thinking_tokens": 5650
+    },
+    "at": "2026-12-16 08:50:46.405209+00:00"
+  },
+  {
+    "id": 1599,
+    "run": 1,
+    "node": "coordination",
+    "kind": "message",
+    "payload": {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T08:50:46.406933+00:00",
+      "recipient": "traffic_management",
+      "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تعديل الإشارات المرورية على طريق الملك فهد شمالاً جنوب التقاطع أ، وإدارة التدفق خلف طابور INC-1041، وإبقاء تحذيرات اللوحات الإرشادية نشطة حتى زوال الازدحام.",
+      "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Adjust signals on King Fahd Rd NB south of Intersection A, manage flow behind INC-1041 queue, and keep upstream VMS warnings active until queue clears.",
+      "action_index": [
+        2
+      ]
+    },
+    "at": "2026-12-16 08:50:46.407105+00:00"
+  },
+  {
+    "id": 1600,
+    "run": 1,
+    "node": "coordination",
+    "kind": "message",
+    "payload": {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T08:50:46.408099+00:00",
+      "recipient": "coc_duty_officer",
+      "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: إشعار فوري خلال دقيقتين من التصنيف بشأن الحادث عالي الخطورة INC-1042 مع الإجراءات الموصى بها لمراجعة ضابط المناوبة.",
+      "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Immediate notification within 2 minutes of classification for High-severity incident INC-1042 with recommended response actions submitted for duty-officer review.",
+      "action_index": [
+        4
+      ]
+    },
+    "at": "2026-12-16 08:50:46.408265+00:00"
+  },
+  {
+    "id": 1601,
+    "run": 1,
+    "node": "coordination",
+    "kind": "node_output",
+    "payload": {
+      "ms": 28599,
+      "output": {
+        "degraded": [],
+        "messages": [
+          {
+            "mode": "automatic",
+            "channel": "notification",
+            "sent_at": "2026-12-16T08:50:46.406933+00:00",
+            "recipient": "traffic_management",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تعديل الإشارات المرورية على طريق الملك فهد شمالاً جنوب التقاطع أ، وإدارة التدفق خلف طابور INC-1041، وإبقاء تحذيرات اللوحات الإرشادية نشطة حتى زوال الازدحام.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Adjust signals on King Fahd Rd NB south of Intersection A, manage flow behind INC-1041 queue, and keep upstream VMS warnings active until queue clears.",
+            "action_index": [
+              2
+            ]
+          },
+          {
+            "mode": "automatic",
+            "channel": "notification",
+            "sent_at": "2026-12-16T08:50:46.408099+00:00",
+            "recipient": "coc_duty_officer",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: إشعار فوري خلال دقيقتين من التصنيف بشأن الحادث عالي الخطورة INC-1042 مع الإجراءات الموصى بها لمراجعة ضابط المناوبة.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Immediate notification within 2 minutes of classification for High-severity incident INC-1042 with recommended response actions submitted for duty-officer review.",
+            "action_index": [
+              4
+            ]
+          }
+        ],
+        "coordination": {
+          "vms": {
+            "ar": [
+              "حادث مروري أمامكم",
+              "الملك فهد شمالا",
+              "اسلك طريقا بديلا"
+            ],
+            "en": [
+              "INCIDENT AHEAD",
+              "KING FAHD RD NB",
+              "SEEK ALT ROUTE"
+            ]
+          },
+          "drafts": [
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "traffic_management",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل خطة تحويل مروري على طريق الملك فهد شمالاً قبل الموقع جنوب التقاطع أ، وتحويل المركبات الثقيلة فوق 3.5 طن عند التقاطع الرئيسي السابق بدلاً من المخرج الأخير.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Activate diversion plan on King Fahd Rd NB upstream south of Intersection A, diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+              "action_index": [
+                3
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "escalation broadcast",
+              "sent_at": null,
+              "recipient": "coc_duty_officer",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل تصعيد المدينة للمستوى 2 (KB-04 §4.1، ثقة 95%): تشغيل خلية تنسيق مركز العمليات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، وتنفيذ التحويل والتحقق بالدرون، وبث الإشعار.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Initiate Level 2 City escalation (KB-04 §4.1, 95% confidence): activate COC cell with Traffic Police, Red Crescent, and Civil Defense liaisons, apply diversion and drone verification, and broadcast notice.",
+              "action_index": [
+                5
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "drone_unit",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent.",
+              "action_index": [
+                6
+              ]
+            }
+          ],
+          "issues": [],
+          "advisory": {
+            "ar": "تنبيه مروري: يُتوقع ازدحام شديد وإغلاق جزئي للمسارات على طريق الملك فهد باتجاه الشمال جنوب التقاطع أ بسبب حادث مروري. يُنصح السائقون بالخروج قبل التقاطع أ واستخدام الطرق البديلة الموازية، مع تحويل المركبات الثقيلة عند التقاطع الرئيسي السابق.",
+            "en": "Traffic advisory: Expect heavy delays and lane closures on King Fahd Rd northbound south of Intersection A due to a traffic incident. Motorists are advised to exit before Intersection A and use alternative parallel routes; heavy vehicles should divert at the previous major interchange."
+          }
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "sent",
+          "2": "sent",
+          "3": "drafted",
+          "4": "sent",
+          "5": "drafted",
+          "6": "drafted"
+        }
+      }
+    },
+    "at": "2026-12-16 08:50:46.409367+00:00"
+  },
+  {
+    "id": 1602,
+    "run": 1,
+    "node": "request_approval",
+    "kind": "node_output",
+    "payload": {
+      "ms": 3,
+      "output": {
+        "approval": {
+          "request": {
+            "run": 1,
+            "vms": {
+              "ar": [
+                "حادث مروري أمامكم",
+                "الملك فهد شمالا",
+                "اسلك طريقا بديلا"
+              ],
+              "en": [
+                "INCIDENT AHEAD",
+                "KING FAHD RD NB",
+                "SEEK ALT ROUTE"
+              ]
+            },
+            "band": "High",
+            "drafts": [
+              {
+                "mode": "after_approval",
+                "channel": "notification",
+                "sent_at": null,
+                "recipient": "traffic_management",
+                "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل خطة تحويل مروري على طريق الملك فهد شمالاً قبل الموقع جنوب التقاطع أ، وتحويل المركبات الثقيلة فوق 3.5 طن عند التقاطع الرئيسي السابق بدلاً من المخرج الأخير.",
+                "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Activate diversion plan on King Fahd Rd NB upstream south of Intersection A, diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+                "action_index": [
+                  3
+                ]
+              },
+              {
+                "mode": "after_approval",
+                "channel": "escalation broadcast",
+                "sent_at": null,
+                "recipient": "coc_duty_officer",
+                "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل تصعيد المدينة للمستوى 2 (KB-04 §4.1، ثقة 95%): تشغيل خلية تنسيق مركز العمليات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، وتنفيذ التحويل والتحقق بالدرون، وبث الإشعار.",
+                "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Initiate Level 2 City escalation (KB-04 §4.1, 95% confidence): activate COC cell with Traffic Police, Red Crescent, and Civil Defense liaisons, apply diversion and drone verification, and broadcast notice.",
+                "action_index": [
+                  5
+                ]
+              },
+              {
+                "mode": "after_approval",
+                "channel": "notification",
+                "sent_at": null,
+                "recipient": "drone_unit",
+                "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.",
+                "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent.",
+                "action_index": [
+                  6
+                ]
+              }
+            ],
+            "actions": [
+              {
+                "kind": "diversion",
+                "index": 3,
+                "action": "Recommend duty-officer approval to activate a diversion plan for King Fahd Rd northbound upstream of the scene south of Intersection A (no pre-approved diversion on file), diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+                "priority": "high",
+                "citations": [
+                  "KB-01 §10.2",
+                  "KB-01 §11.4"
+                ],
+                "responder": "traffic_management"
+              },
+              {
+                "kind": "escalation",
+                "index": 5,
+                "action": "Recommend duty-officer approval to initiate Level 2 City escalation by activating a COC multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense and broadcasting the escalation notice to partner agencies.",
+                "priority": "high",
+                "citations": [
+                  "KB-02 §3.3",
+                  "KB-02 §5.1",
+                  "KB-04 §4.2"
+                ],
+                "responder": "coc_duty_officer"
+              },
+              {
+                "kind": "drone_verification",
+                "index": 6,
+                "action": "Recommend tasking the nearest available unit from the Drone Unit to King Fahd Rd northbound south of Intersection A for observe-only aerial verification at 60 metres or higher with no descent over responders to verify lane blockage and queue extent.",
+                "priority": "high",
+                "citations": [
+                  "KB-03 §10.1",
+                  "KB-01 §3.4",
+                  "KB-03 §14.1"
+                ],
+                "responder": "drone_unit"
+              }
+            ],
+            "summary": "Secondary two-vehicle rear-end collision (INC-1042) on King Fahd Rd northbound south of Intersection A at the tail of the stationary queue from INC-1041 (1013 m north); airbags deployed with no casualties, trapped persons, or fire/smoke reported (95% High confidence).",
+            "advisory": {
+              "ar": "تنبيه مروري: يُتوقع ازدحام شديد وإغلاق جزئي للمسارات على طريق الملك فهد باتجاه الشمال جنوب التقاطع أ بسبب حادث مروري. يُنصح السائقون بالخروج قبل التقاطع أ واستخدام الطرق البديلة الموازية، مع تحويل المركبات الثقيلة عند التقاطع الرئيسي السابق.",
+              "en": "Traffic advisory: Expect heavy delays and lane closures on King Fahd Rd northbound south of Intersection A due to a traffic incident. Motorists are advised to exit before Intersection A and use alternative parallel routes; heavy vehicles should divert at the previous major interchange."
+            },
+            "severity": "High",
+            "timeout_s": 180.0,
+            "confidence": 95,
+            "on_timeout": "the escalation broadcast proceeds (KB-02 §5.3); diversions, advisories and drone launch wait for a person (KB-05 §4)",
+            "incident_id": "INC-1042",
+            "requested_at": "2026-12-16T08:50:46.414315+00:00",
+            "incident_type": "multi_vehicle_collision"
+          },
+          "decision": "pending"
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "sent",
+          "2": "sent",
+          "3": "drafted",
+          "4": "sent",
+          "5": "drafted",
+          "6": "drafted"
+        }
+      }
+    },
+    "at": "2026-12-16 08:50:46.417313+00:00"
+  },
+  {
+    "id": 1603,
+    "run": 1,
+    "node": "await_approval",
+    "kind": "decision",
+    "payload": {
+      "note": "Approved; queue protection on King Fahd Rd northbound.",
+      "flight": {
+        "error": "drone-tello-01 is already on a flight"
+      },
+      "actions": null,
+      "officer": "COC duty officer (demo)",
+      "decision": "approve",
+      "severity": null
+    },
+    "at": "2026-12-16 08:50:46.931792+00:00"
+  },
+  {
+    "id": 1604,
+    "run": 1,
+    "node": "await_approval",
+    "kind": "node_output",
+    "payload": {
+      "ms": 67,
+      "output": {
+        "plan": {
+          "actions": [
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Saudi Red Crescent EMS (997) from Red Crescent Station - Al Olaya to King Fahd Rd northbound south of Intersection A, approaching from the north-west, for medical triage and transport to Olaya Medical Complex if injuries are identified.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-02 §5.1",
+                "KB-04 §3.1"
+              ],
+              "responder": "red_crescent"
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Traffic Police (993) from Traffic Police - North Sector to King Fahd Rd northbound south of Intersection A, approaching from the north-west, to secure the two-vehicle collision scene and coordinate traffic control with INC-1041.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-02 §5.1",
+                "KB-04 §3.1"
+              ],
+              "responder": "traffic_police"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify Traffic Management Centre to adjust traffic signals along King Fahd Rd northbound south of Intersection A, manage traffic flow behind the INC-1041 queue, and keep upstream VMS warnings active until the queue has cleared.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-01 §7.2"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "diversion",
+              "action": "Recommend duty-officer approval to activate a diversion plan for King Fahd Rd northbound upstream of the scene south of Intersection A (no pre-approved diversion on file), diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+              "priority": "high",
+              "citations": [
+                "KB-01 §10.2",
+                "KB-01 §11.4"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify the COC duty officer within 2 minutes of classification regarding High-severity multi-vehicle collision INC-1042 (95% High confidence) on King Fahd Rd northbound south of Intersection A with all recommended actions for review and approval.",
+              "priority": "immediate",
+              "citations": [
+                "KB-02 §2.2",
+                "KB-02 §4.1",
+                "KB-02 §5.2"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "escalation",
+              "action": "Recommend duty-officer approval to initiate Level 2 City escalation by activating a COC multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense and broadcasting the escalation notice to partner agencies.",
+              "priority": "high",
+              "citations": [
+                "KB-02 §3.3",
+                "KB-02 §5.1",
+                "KB-04 §4.2"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "drone_verification",
+              "action": "Recommend tasking the nearest available unit from the Drone Unit to King Fahd Rd northbound south of Intersection A for observe-only aerial verification at 60 metres or higher with no descent over responders to verify lane blockage and queue extent.",
+              "priority": "high",
+              "citations": [
+                "KB-03 §10.1",
+                "KB-01 §3.4",
+                "KB-03 §14.1"
+              ],
+              "responder": "drone_unit"
+            }
+          ],
+          "summary": "Secondary two-vehicle rear-end collision (INC-1042) on King Fahd Rd northbound south of Intersection A at the tail of the stationary queue from INC-1041 (1013 m north); airbags deployed with no casualties, trapped persons, or fire/smoke reported (95% High confidence).",
+          "severity": "High",
+          "incident_type": "multi_vehicle_collision",
+          "severity_reason": "Multi-vehicle collision (2 vehicles, airbags deployed) on King Fahd Rd northbound south of Intersection A is High by default under KB-02 §10.2 and KB-05 §5.1; no fire, smoke, casualties, or trapped persons are reported to warrant Critical."
+        },
+        "approval": {
+          "note": "Approved; queue protection on King Fahd Rd northbound.",
+          "flight": {
+            "error": "drone-tello-01 is already on a flight"
+          },
+          "actions": null,
+          "officer": "COC duty officer (demo)",
+          "request": {
+            "run": 1,
+            "vms": {
+              "ar": [
+                "حادث مروري أمامكم",
+                "الملك فهد شمالا",
+                "اسلك طريقا بديلا"
+              ],
+              "en": [
+                "INCIDENT AHEAD",
+                "KING FAHD RD NB",
+                "SEEK ALT ROUTE"
+              ]
+            },
+            "band": "High",
+            "drafts": [
+              {
+                "mode": "after_approval",
+                "channel": "notification",
+                "sent_at": null,
+                "recipient": "traffic_management",
+                "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل خطة تحويل مروري على طريق الملك فهد شمالاً قبل الموقع جنوب التقاطع أ، وتحويل المركبات الثقيلة فوق 3.5 طن عند التقاطع الرئيسي السابق بدلاً من المخرج الأخير.",
+                "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Activate diversion plan on King Fahd Rd NB upstream south of Intersection A, diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+                "action_index": [
+                  3
+                ]
+              },
+              {
+                "mode": "after_approval",
+                "channel": "escalation broadcast",
+                "sent_at": null,
+                "recipient": "coc_duty_officer",
+                "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل تصعيد المدينة للمستوى 2 (KB-04 §4.1، ثقة 95%): تشغيل خلية تنسيق مركز العمليات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، وتنفيذ التحويل والتحقق بالدرون، وبث الإشعار.",
+                "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Initiate Level 2 City escalation (KB-04 §4.1, 95% confidence): activate COC cell with Traffic Police, Red Crescent, and Civil Defense liaisons, apply diversion and drone verification, and broadcast notice.",
+                "action_index": [
+                  5
+                ]
+              },
+              {
+                "mode": "after_approval",
+                "channel": "notification",
+                "sent_at": null,
+                "recipient": "drone_unit",
+                "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.",
+                "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent.",
+                "action_index": [
+                  6
+                ]
+              }
+            ],
+            "actions": [
+              {
+                "kind": "diversion",
+                "index": 3,
+                "action": "Recommend duty-officer approval to activate a diversion plan for King Fahd Rd northbound upstream of the scene south of Intersection A (no pre-approved diversion on file), diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+                "priority": "high",
+                "citations": [
+                  "KB-01 §10.2",
+                  "KB-01 §11.4"
+                ],
+                "responder": "traffic_management"
+              },
+              {
+                "kind": "escalation",
+                "index": 5,
+                "action": "Recommend duty-officer approval to initiate Level 2 City escalation by activating a COC multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense and broadcasting the escalation notice to partner agencies.",
+                "priority": "high",
+                "citations": [
+                  "KB-02 §3.3",
+                  "KB-02 §5.1",
+                  "KB-04 §4.2"
+                ],
+                "responder": "coc_duty_officer"
+              },
+              {
+                "kind": "drone_verification",
+                "index": 6,
+                "action": "Recommend tasking the nearest available unit from the Drone Unit to King Fahd Rd northbound south of Intersection A for observe-only aerial verification at 60 metres or higher with no descent over responders to verify lane blockage and queue extent.",
+                "priority": "high",
+                "citations": [
+                  "KB-03 §10.1",
+                  "KB-01 §3.4",
+                  "KB-03 §14.1"
+                ],
+                "responder": "drone_unit"
+              }
+            ],
+            "summary": "Secondary two-vehicle rear-end collision (INC-1042) on King Fahd Rd northbound south of Intersection A at the tail of the stationary queue from INC-1041 (1013 m north); airbags deployed with no casualties, trapped persons, or fire/smoke reported (95% High confidence).",
+            "advisory": {
+              "ar": "تنبيه مروري: يُتوقع ازدحام شديد وإغلاق جزئي للمسارات على طريق الملك فهد باتجاه الشمال جنوب التقاطع أ بسبب حادث مروري. يُنصح السائقون بالخروج قبل التقاطع أ واستخدام الطرق البديلة الموازية، مع تحويل المركبات الثقيلة عند التقاطع الرئيسي السابق.",
+              "en": "Traffic advisory: Expect heavy delays and lane closures on King Fahd Rd northbound south of Intersection A due to a traffic incident. Motorists are advised to exit before Intersection A and use alternative parallel routes; heavy vehicles should divert at the previous major interchange."
+            },
+            "severity": "High",
+            "timeout_s": 180.0,
+            "confidence": 95,
+            "on_timeout": "the escalation broadcast proceeds (KB-02 §5.3); diversions, advisories and drone launch wait for a person (KB-05 §4)",
+            "incident_id": "INC-1042",
+            "requested_at": "2026-12-16T08:50:46.414315+00:00",
+            "incident_type": "multi_vehicle_collision"
+          },
+          "decision": "approve",
+          "severity": null,
+          "decided_at": "2026-12-16T08:50:46.998786+00:00"
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "sent",
+          "2": "sent",
+          "3": "approved",
+          "4": "sent",
+          "5": "approved",
+          "6": "approved"
+        },
+        "manual_review": false
+      }
+    },
+    "at": "2026-12-16 08:50:46.999136+00:00"
+  },
+  {
+    "id": 1605,
+    "run": 1,
+    "node": "release",
+    "kind": "message",
+    "payload": {
+      "mode": "after_approval",
+      "channel": "notification",
+      "sent_at": "2026-12-16T08:50:47.004078+00:00",
+      "recipient": "traffic_management",
+      "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل خطة تحويل مروري على طريق الملك فهد شمالاً قبل الموقع جنوب التقاطع أ، وتحويل المركبات الثقيلة فوق 3.5 طن عند التقاطع الرئيسي السابق بدلاً من المخرج الأخير.",
+      "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Activate diversion plan on King Fahd Rd NB upstream south of Intersection A, diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+      "action_index": [
+        3
+      ]
+    },
+    "at": "2026-12-16 08:50:47.004183+00:00"
+  },
+  {
+    "id": 1606,
+    "run": 1,
+    "node": "release",
+    "kind": "message",
+    "payload": {
+      "mode": "after_approval",
+      "channel": "escalation broadcast",
+      "sent_at": "2026-12-16T08:50:47.005160+00:00",
+      "recipient": "coc_duty_officer",
+      "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل تصعيد المدينة للمستوى 2 (KB-04 §4.1، ثقة 95%): تشغيل خلية تنسيق مركز العمليات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، وتنفيذ التحويل والتحقق بالدرون، وبث الإشعار.",
+      "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Initiate Level 2 City escalation (KB-04 §4.1, 95% confidence): activate COC cell with Traffic Police, Red Crescent, and Civil Defense liaisons, apply diversion and drone verification, and broadcast notice.",
+      "action_index": [
+        5
+      ]
+    },
+    "at": "2026-12-16 08:50:47.005297+00:00"
+  },
+  {
+    "id": 1607,
+    "run": 1,
+    "node": "release",
+    "kind": "message",
+    "payload": {
+      "mode": "after_approval",
+      "channel": "notification",
+      "sent_at": "2026-12-16T08:50:47.006339+00:00",
+      "recipient": "drone_unit",
+      "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.",
+      "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent.",
+      "action_index": [
+        6
+      ]
+    },
+    "at": "2026-12-16 08:50:47.006474+00:00"
+  },
+  {
+    "id": 1608,
+    "run": 1,
+    "node": "release",
+    "kind": "approved",
+    "payload": {
+      "actions": [
+        {
+          "kind": "diversion",
+          "severity": "High",
+          "responder": "traffic_management"
+        },
+        {
+          "kind": "escalation",
+          "severity": "High",
+          "responder": "coc_duty_officer"
+        }
+      ]
+    },
+    "at": "2026-12-16 08:50:47.007528+00:00"
+  },
+  {
+    "id": 1609,
+    "run": 1,
+    "node": "release",
+    "kind": "node_output",
+    "payload": {
+      "ms": 4,
+      "output": {
+        "degraded": [],
+        "messages": [
+          {
+            "mode": "after_approval",
+            "channel": "notification",
+            "sent_at": "2026-12-16T08:50:47.004078+00:00",
+            "recipient": "traffic_management",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل خطة تحويل مروري على طريق الملك فهد شمالاً قبل الموقع جنوب التقاطع أ، وتحويل المركبات الثقيلة فوق 3.5 طن عند التقاطع الرئيسي السابق بدلاً من المخرج الأخير.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Activate diversion plan on King Fahd Rd NB upstream south of Intersection A, diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+            "action_index": [
+              3
+            ]
+          },
+          {
+            "mode": "after_approval",
+            "channel": "escalation broadcast",
+            "sent_at": "2026-12-16T08:50:47.005160+00:00",
+            "recipient": "coc_duty_officer",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل تصعيد المدينة للمستوى 2 (KB-04 §4.1، ثقة 95%): تشغيل خلية تنسيق مركز العمليات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، وتنفيذ التحويل والتحقق بالدرون، وبث الإشعار.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Initiate Level 2 City escalation (KB-04 §4.1, 95% confidence): activate COC cell with Traffic Police, Red Crescent, and Civil Defense liaisons, apply diversion and drone verification, and broadcast notice.",
+            "action_index": [
+              5
+            ]
+          },
+          {
+            "mode": "after_approval",
+            "channel": "notification",
+            "sent_at": "2026-12-16T08:50:47.006339+00:00",
+            "recipient": "drone_unit",
+            "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.",
+            "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent.",
+            "action_index": [
+              6
+            ]
+          }
+        ],
+        "coordination": {
+          "vms": {
+            "ar": [
+              "حادث مروري أمامكم",
+              "الملك فهد شمالا",
+              "اسلك طريقا بديلا"
+            ],
+            "en": [
+              "INCIDENT AHEAD",
+              "KING FAHD RD NB",
+              "SEEK ALT ROUTE"
+            ]
+          },
+          "drafts": [
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "traffic_management",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل خطة تحويل مروري على طريق الملك فهد شمالاً قبل الموقع جنوب التقاطع أ، وتحويل المركبات الثقيلة فوق 3.5 طن عند التقاطع الرئيسي السابق بدلاً من المخرج الأخير.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Activate diversion plan on King Fahd Rd NB upstream south of Intersection A, diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+              "action_index": [
+                3
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "escalation broadcast",
+              "sent_at": null,
+              "recipient": "coc_duty_officer",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل تصعيد المدينة للمستوى 2 (KB-04 §4.1، ثقة 95%): تشغيل خلية تنسيق مركز العمليات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، وتنفيذ التحويل والتحقق بالدرون، وبث الإشعار.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Initiate Level 2 City escalation (KB-04 §4.1, 95% confidence): activate COC cell with Traffic Police, Red Crescent, and Civil Defense liaisons, apply diversion and drone verification, and broadcast notice.",
+              "action_index": [
+                5
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "drone_unit",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent.",
+              "action_index": [
+                6
+              ]
+            }
+          ],
+          "issues": [],
+          "advisory": {
+            "ar": "تنبيه مروري: يُتوقع ازدحام شديد وإغلاق جزئي للمسارات على طريق الملك فهد باتجاه الشمال جنوب التقاطع أ بسبب حادث مروري. يُنصح السائقون بالخروج قبل التقاطع أ واستخدام الطرق البديلة الموازية، مع تحويل المركبات الثقيلة عند التقاطع الرئيسي السابق.",
+            "en": "Traffic advisory: Expect heavy delays and lane closures on King Fahd Rd northbound south of Intersection A due to a traffic incident. Motorists are advised to exit before Intersection A and use alternative parallel routes; heavy vehicles should divert at the previous major interchange."
+          },
+          "vms_published": true,
+          "advisory_published": true
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "sent",
+          "2": "sent",
+          "3": "sent_after_approval",
+          "4": "sent",
+          "5": "sent_after_approval",
+          "6": "not_flown"
+        }
+      }
+    },
+    "at": "2026-12-16 08:50:47.008419+00:00"
+  },
+  {
+    "id": 1610,
+    "run": 1,
+    "node": "report",
+    "kind": "node_output",
+    "payload": {
+      "ms": 2,
+      "output": {
+        "report": {
+          "llm": {
+            "calls": 6,
+            "failed": 0,
+            "models": [
+              "gemini-4-hydrogen"
+            ],
+            "seconds": 60.1,
+            "input_tokens": 10858,
+            "output_tokens": 4135
+          },
+          "run": 1,
+          "vms": {
+            "ar": [
+              "حادث مروري أمامكم",
+              "الملك فهد شمالا",
+              "اسلك طريقا بديلا"
+            ],
+            "en": [
+              "INCIDENT AHEAD",
+              "KING FAHD RD NB",
+              "SEEK ALT ROUTE"
+            ]
+          },
+          "actions": [
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Saudi Red Crescent EMS (997) from Red Crescent Station - Al Olaya to King Fahd Rd northbound south of Intersection A, approaching from the north-west, for medical triage and transport to Olaya Medical Complex if injuries are identified.",
+              "status": "sent",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-02 §5.1",
+                "KB-04 §3.1"
+              ],
+              "responder": "red_crescent",
+              "needs_approval": false
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Traffic Police (993) from Traffic Police - North Sector to King Fahd Rd northbound south of Intersection A, approaching from the north-west, to secure the two-vehicle collision scene and coordinate traffic control with INC-1041.",
+              "status": "sent",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-02 §5.1",
+                "KB-04 §3.1"
+              ],
+              "responder": "traffic_police",
+              "needs_approval": false
+            },
+            {
+              "kind": "notify",
+              "action": "Notify Traffic Management Centre to adjust traffic signals along King Fahd Rd northbound south of Intersection A, manage traffic flow behind the INC-1041 queue, and keep upstream VMS warnings active until the queue has cleared.",
+              "status": "sent",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.1",
+                "KB-01 §7.2"
+              ],
+              "responder": "traffic_management",
+              "needs_approval": false
+            },
+            {
+              "kind": "diversion",
+              "action": "Recommend duty-officer approval to activate a diversion plan for King Fahd Rd northbound upstream of the scene south of Intersection A (no pre-approved diversion on file), diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+              "status": "sent_after_approval",
+              "priority": "high",
+              "citations": [
+                "KB-01 §10.2",
+                "KB-01 §11.4"
+              ],
+              "responder": "traffic_management",
+              "needs_approval": true
+            },
+            {
+              "kind": "notify",
+              "action": "Notify the COC duty officer within 2 minutes of classification regarding High-severity multi-vehicle collision INC-1042 (95% High confidence) on King Fahd Rd northbound south of Intersection A with all recommended actions for review and approval.",
+              "status": "sent",
+              "priority": "immediate",
+              "citations": [
+                "KB-02 §2.2",
+                "KB-02 §4.1",
+                "KB-02 §5.2"
+              ],
+              "responder": "coc_duty_officer",
+              "needs_approval": false
+            },
+            {
+              "kind": "escalation",
+              "action": "Recommend duty-officer approval to initiate Level 2 City escalation by activating a COC multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense and broadcasting the escalation notice to partner agencies.",
+              "status": "sent_after_approval",
+              "priority": "high",
+              "citations": [
+                "KB-02 §3.3",
+                "KB-02 §5.1",
+                "KB-04 §4.2"
+              ],
+              "responder": "coc_duty_officer",
+              "needs_approval": true
+            },
+            {
+              "kind": "drone_verification",
+              "action": "Recommend tasking the nearest available unit from the Drone Unit to King Fahd Rd northbound south of Intersection A for observe-only aerial verification at 60 metres or higher with no descent over responders to verify lane blockage and queue extent.",
+              "status": "not_flown",
+              "priority": "high",
+              "citations": [
+                "KB-03 §10.1",
+                "KB-01 §3.4",
+                "KB-03 §14.1"
+              ],
+              "responder": "drone_unit",
+              "needs_approval": true
+            }
+          ],
+          "outcome": [
+            {
+              "items": [
+                "Saudi Red Crescent (997)",
+                "Traffic Police (993)"
+              ],
+              "title": "Alerted at once"
+            },
+            {
+              "items": [
+                "Traffic Management Centre",
+                "COC duty officer"
+              ],
+              "title": "Notified"
+            },
+            {
+              "items": [
+                "diversion",
+                "escalation broadcast"
+              ],
+              "title": "Sent after the duty officer's decision"
+            },
+            {
+              "items": [
+                "drone verification"
+              ],
+              "title": "Approved, but the drone could not fly"
+            }
+          ],
+          "summary": "Secondary two-vehicle rear-end collision (INC-1042) on King Fahd Rd northbound south of Intersection A at the tail of the stationary queue from INC-1041 (1013 m north); airbags deployed with no casualties, trapped persons, or fire/smoke reported (95% High confidence). Alerted at once: Saudi Red Crescent (997), Traffic Police (993). Notified: Traffic Management Centre, COC duty officer. Sent after the duty officer's decision: diversion, escalation broadcast. Approved, but the drone could not fly: drone verification.",
+          "approval": {
+            "note": "Approved; queue protection on King Fahd Rd northbound.",
+            "flight": {
+              "error": "drone-tello-01 is already on a flight"
+            },
+            "actions": null,
+            "officer": "COC duty officer (demo)",
+            "decision": "approve",
+            "severity": null,
+            "decided_at": "2026-12-16T08:50:46.998786+00:00"
+          },
+          "degraded": [],
+          "evidence": [
+            {
+              "why": "Citizen report directly describes a car crashing into the back of stopped traffic on King Fahd Rd northbound south of Intersection A with airbags deployed.",
+              "time": "11:49:08",
+              "source": "citizen:citizen-app",
+              "read_by": "llm_text",
+              "event_id": "evt-d7f9bf672044",
+              "relation": "direct",
+              "event_type": "citizen_report",
+              "observation": "A car crashed into the back of stopped traffic on King Fahd Road northbound south of Intersection A, causing airbags to deploy."
+            },
+            {
+              "why": "Camera cam-kfr-n-07 directly detected a fast vehicle stopping in contact with the last vehicle of a stationary queue involving 2 vehicles.",
+              "time": "11:49:38",
+              "source": "camera:cam-kfr-n-07",
+              "read_by": "rule",
+              "event_id": "evt-41f2681a77e6",
+              "relation": "direct",
+              "event_type": "collision_suspected",
+              "observation": "Fast vehicle stopped in contact with the last vehicle of a stationary queue"
+            }
+          ],
+          "location": {
+            "id": null,
+            "lat": 24.7327,
+            "lon": 46.6611,
+            "name": "Citizen GPS on King Fahd Rd northbound, south of Intersection A"
+          },
+          "messages": [
+            {
+              "mode": "immediate",
+              "channel": "dispatch",
+              "sent_at": "2026-12-16T08:50:17.804624+00:00",
+              "recipient": "red_crescent",
+              "message_ar": "INC-1042 | تصادم متعدد المركبات | الخطورة: عالية، الثقة: عالية | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | عدد المركبات: 2 | جهات مستجيبة أخرى: المرور (993) | المطلوب: الفرز الطبي ونقل المصابين",
+              "message_en": "INC-1042 | Multi-vehicle collision | HIGH, confidence High | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | 2 vehicles involved | Also responding: Traffic Police (993) | Requested: EMS triage and transport",
+              "action_index": [
+                0
+              ]
+            },
+            {
+              "mode": "immediate",
+              "channel": "dispatch",
+              "sent_at": "2026-12-16T08:50:17.805553+00:00",
+              "recipient": "traffic_police",
+              "message_ar": "INC-1042 | تصادم متعدد المركبات | الخطورة: عالية، الثقة: عالية | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | عدد المركبات: 2 | جهات مستجيبة أخرى: هيئة الهلال الأحمر السعودي (997) | المطلوب: تأمين الموقع وتنظيم حركة المرور",
+              "message_en": "INC-1042 | Multi-vehicle collision | HIGH, confidence High | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | 2 vehicles involved | Also responding: Saudi Red Crescent (997) | Requested: secure the scene and control traffic",
+              "action_index": [
+                1
+              ]
+            },
+            {
+              "mode": "automatic",
+              "channel": "notification",
+              "sent_at": "2026-12-16T08:50:46.406933+00:00",
+              "recipient": "traffic_management",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تعديل الإشارات المرورية على طريق الملك فهد شمالاً جنوب التقاطع أ، وإدارة التدفق خلف طابور INC-1041، وإبقاء تحذيرات اللوحات الإرشادية نشطة حتى زوال الازدحام.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Adjust signals on King Fahd Rd NB south of Intersection A, manage flow behind INC-1041 queue, and keep upstream VMS warnings active until queue clears.",
+              "action_index": [
+                2
+              ]
+            },
+            {
+              "mode": "automatic",
+              "channel": "notification",
+              "sent_at": "2026-12-16T08:50:46.408099+00:00",
+              "recipient": "coc_duty_officer",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: إشعار فوري خلال دقيقتين من التصنيف بشأن الحادث عالي الخطورة INC-1042 مع الإجراءات الموصى بها لمراجعة ضابط المناوبة.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Immediate notification within 2 minutes of classification for High-severity incident INC-1042 with recommended response actions submitted for duty-officer review.",
+              "action_index": [
+                4
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": "2026-12-16T08:50:47.004078+00:00",
+              "recipient": "traffic_management",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل خطة تحويل مروري على طريق الملك فهد شمالاً قبل الموقع جنوب التقاطع أ، وتحويل المركبات الثقيلة فوق 3.5 طن عند التقاطع الرئيسي السابق بدلاً من المخرج الأخير.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Activate diversion plan on King Fahd Rd NB upstream south of Intersection A, diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.",
+              "action_index": [
+                3
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "escalation broadcast",
+              "sent_at": "2026-12-16T08:50:47.005160+00:00",
+              "recipient": "coc_duty_officer",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل تصعيد المدينة للمستوى 2 (KB-04 §4.1، ثقة 95%): تشغيل خلية تنسيق مركز العمليات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، وتنفيذ التحويل والتحقق بالدرون، وبث الإشعار.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Initiate Level 2 City escalation (KB-04 §4.1, 95% confidence): activate COC cell with Traffic Police, Red Crescent, and Civil Defense liaisons, apply diversion and drone verification, and broadcast notice.",
+              "action_index": [
+                5
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": "2026-12-16T08:50:47.006339+00:00",
+              "recipient": "drone_unit",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent.",
+              "action_index": [
+                6
+              ]
+            }
+          ],
+          "severity": "High",
+          "situation": "Secondary two-vehicle rear-end collision (INC-1042) on King Fahd Rd northbound south of Intersection A at the tail of the stationary queue from INC-1041 (1013 m north); airbags deployed with no casualties, trapped persons, or fire/smoke reported (95% High confidence).",
+          "confidence": {
+            "band": "High",
+            "method": "log-odds evidence fusion with documented source reliabilities (KB-02 §12)",
+            "percent": 95,
+            "contributions": [
+              {
+                "why": "Citizen report directly describes a car crashing into the back of stopped traffic on King Fahd Rd northbound south of Intersection A with airbags deployed.",
+                "method": "llm_text",
+                "source": "citizen:citizen-app",
+                "weight": 1.0,
+                "event_id": "evt-d7f9bf672044",
+                "relation": "direct",
+                "delta_logit": 2.005,
+                "reliability": 0.65
+              },
+              {
+                "why": "Camera cam-kfr-n-07 directly detected a fast vehicle stopping in contact with the last vehicle of a stationary queue involving 2 vehicles.",
+                "method": "rule",
+                "source": "camera:cam-kfr-n-07",
+                "weight": 1.0,
+                "event_id": "evt-41f2681a77e6",
+                "relation": "direct",
+                "delta_logit": 2.234,
+                "reliability": 0.7
+              }
+            ]
+          },
+          "hypothesis": {
+            "alternative": null,
+            "most_likely": "multi_vehicle_collision",
+            "open_questions": [
+              "How many northbound lanes are blocked by the two vehicles?",
+              "Do any occupants have injuries despite initial report of no suspected casualties?"
+            ]
+          },
+          "held_drafts": [
+            {
+              "mode": "after_approval",
+              "reason": "not approved",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "drone_unit",
+              "message_ar": "بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.",
+              "message_en": "INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent.",
+              "action_index": [
+                6
+              ]
+            }
+          ],
+          "incident_id": "INC-1042",
+          "generated_at": "2026-12-16T08:50:47.013352+00:00",
+          "policy_check": {
+            "issues": [],
+            "attempts": 1,
+            "severity_raised_to_minimum": false
+          },
+          "incident_type": "multi_vehicle_collision",
+          "manual_review": false,
+          "incident_label": "Multi-vehicle collision",
+          "public_advisory": {
+            "ar": "تنبيه مروري: يُتوقع ازدحام شديد وإغلاق جزئي للمسارات على طريق الملك فهد باتجاه الشمال جنوب التقاطع أ بسبب حادث مروري. يُنصح السائقون بالخروج قبل التقاطع أ واستخدام الطرق البديلة الموازية، مع تحويل المركبات الثقيلة عند التقاطع الرئيسي السابق.",
+            "en": "Traffic advisory: Expect heavy delays and lane closures on King Fahd Rd northbound south of Intersection A due to a traffic incident. Motorists are advised to exit before Intersection A and use alternative parallel routes; heavy vehicles should divert at the previous major interchange."
+          },
+          "severity_minimum": "High",
+          "severity_reasons": [
+            "KB-02 §10.2: multi vehicle collision is High by default",
+            "Planner: Multi-vehicle collision (2 vehicles, airbags deployed) on King Fahd Rd northbound south of Intersection A is High by default under KB-02 §10.2 and KB-05 §5.1; no fire, smoke, casualties, or trapped persons are reported to warrant Critical."
+          ],
+          "related_incidents": [
+            {
+              "why": "A two-car crash 1013 m north at Intersection A occurred ~7.5 minutes earlier and blocked northbound lanes, creating the stationary queue into which INC-1042 collided.",
+              "link": "cause",
+              "incident_id": "INC-1041"
+            }
+          ],
+          "supporting_sources": [
+            {
+              "excerpt": "**Multi-vehicle collision**: dispatch Saudi Red Crescent Authority (emergency medical services, 997), Traffic Police (993) and notify the Traffic Management Centre to manage signals and traffic flow. Red Crescent is dispatched for every MVC",
+              "section": "KB-01 Traffic Incident Response Procedures > 4. Mandatory responders by incident type",
+              "chunk_id": "KB-01 §4.1",
+              "document": "KB-01 Traffic Incident Response Procedures"
+            },
+            {
+              "excerpt": "Escalations at High severity or above require confirmation by the COC duty officer before the escalation notification is broadcast to partner agencies. Life-saving dispatch under KB-01 section 4 is never delayed by this approval: the Red Cr",
+              "section": "KB-02 Emergency Escalation Guide > 5. Duty-officer approval",
+              "chunk_id": "KB-02 §5.1",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "A responder alert contains, in this order:\n- incident identifier and type;\n- severity and confidence band;\n- location: name, road and direction, and coordinates;\n- what is known: number of vehicles, persons, hazards (fire, smoke, fuel, CO);",
+              "section": "KB-04 Responder and Public Messaging Standard > 3. Responder alerts",
+              "chunk_id": "KB-04 §3.1",
+              "document": "KB-04 Responder and Public Messaging Standard"
+            },
+            {
+              "excerpt": "Secondary incident risk is highest within 30 minutes after the primary incident; VMS warnings shall remain active until the queue has cleared.",
+              "section": "KB-01 Traffic Incident Response Procedures > 7. Clearance and recovery",
+              "chunk_id": "KB-01 §7.2",
+              "document": "KB-01 Traffic Incident Response Procedures"
+            },
+            {
+              "excerpt": "A diversion plan shall be activated for any collision, vehicle fire or road obstruction classified High or Critical under KB-02.",
+              "section": "KB-01 Traffic Incident Response Procedures > 10. When diversion is required",
+              "chunk_id": "KB-01 §10.2",
+              "document": "KB-01 Traffic Incident Response Procedures"
+            },
+            {
+              "excerpt": "Heavy vehicles (more than 3.5 tonnes) shall be diverted at the previous major interchange, not at the last exit before the scene.",
+              "section": "KB-01 Traffic Incident Response Procedures > 11. Choosing the diversion route",
+              "chunk_id": "KB-01 §11.4",
+              "document": "KB-01 Traffic Incident Response Procedures"
+            },
+            {
+              "excerpt": "**High severity and above**: the COC duty officer must always be notified, regardless of the incident type. The notification shall include the recommended actions and the confidence of the incident classification.",
+              "section": "KB-02 Emergency Escalation Guide > 2. Notification rules",
+              "chunk_id": "KB-02 §2.2",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "Notification of the COC duty officer for High severity: within 2 minutes of classification.",
+              "section": "KB-02 Emergency Escalation Guide > 4. Timelines",
+              "chunk_id": "KB-02 §4.1",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "The duty officer may approve, modify (for example change severity) or reject the recommended escalation. The decision, the officer's identity and a short justification are recorded in the incident report.",
+              "section": "KB-02 Emergency Escalation Guide > 5. Duty-officer approval",
+              "chunk_id": "KB-02 §5.2",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "**Level 2 - City**: the COC activates a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent and Civil Defense. Applies to High severity.",
+              "section": "KB-02 Emergency Escalation Guide > 3. Escalation levels",
+              "chunk_id": "KB-02 §3.3",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "An escalation notice at High severity or above is broadcast to partner agencies only after duty-officer approval (KB-02 section 5.1). The notice records the approving officer.",
+              "section": "KB-04 Responder and Public Messaging Standard > 4. Escalation notices",
+              "chunk_id": "KB-04 §4.2",
+              "document": "KB-04 Responder and Public Messaging Standard"
+            },
+            {
+              "excerpt": "Every newly opened incident of Medium severity or above is recommended for aerial verification. The recommendation appears on the operator console with the incident location and the nearest available drone.",
+              "section": "KB-03 Environmental Hazard and Aerial Verification Protocol > 10. Tasking and authorisation",
+              "chunk_id": "KB-03 §10.1",
+              "document": "KB-03 Environmental Hazard and Aerial Verification Protocol"
+            },
+            {
+              "excerpt": "The city drone unit flies a continuous patrol of traffic hotspots and streams video at all times. Every newly opened incident of Medium severity or above is recommended for aerial verification; the operator confirms the tasking with one act",
+              "section": "KB-01 Traffic Incident Response Procedures > 3. Detection and verification",
+              "chunk_id": "KB-01 §3.4",
+              "document": "KB-01 Traffic Incident Response Procedures"
+            },
+            {
+              "excerpt": "Drone video is used only for incident verification. It is not used for identification of individuals or for enforcement.",
+              "section": "KB-03 Environmental Hazard and Aerial Verification Protocol > 14. Drone privacy and data handling",
+              "chunk_id": "KB-03 §14.1",
+              "document": "KB-03 Environmental Hazard and Aerial Verification Protocol"
+            },
+            {
+              "excerpt": "An incident is High, unless it is Critical, when any of the following holds:\n- The incident type is a multi-vehicle collision, a vehicle fire, or a pedestrian struck by a vehicle. These types are High by default.\n- Any collision with fire o",
+              "section": "KB-02 Emergency Escalation Guide > 10. Severity criteria > 10.2 High",
+              "chunk_id": "KB-02 §10.2",
+              "document": "KB-02 Emergency Escalation Guide"
+            }
+          ],
+          "unpublished_advisory": null,
+          "investigation_tool_calls": [
+            {
+              "args": {
+                "minutes": 60,
+                "radius_m": 2000
+              },
+              "tool": "nearby_events"
+            },
+            {
+              "args": {
+                "minutes": 15
+              },
+              "tool": "traffic_flow"
+            },
+            {
+              "args": {},
+              "tool": "weather"
+            }
+          ]
+        }
+      }
+    },
+    "at": "2026-12-16 08:50:47.015243+00:00"
+  }
+]

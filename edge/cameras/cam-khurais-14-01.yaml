@@ -1,0 +1,8 @@
+# Second camera at the same interchange (user-supplied Riyadh clip, data/videos/khurais_exit14_fixed.mp4).
+# No road zone yet: the whole frame counts as road until the zone is drawn.
+camera_id: cam-khurais-14-01
+location_id: ERR-14
+location_name: Eastern Ring Rd / Khurais Rd interchange (Exit 14)
+lat: 24.7293
+lon: 46.7795
+source_type: camera

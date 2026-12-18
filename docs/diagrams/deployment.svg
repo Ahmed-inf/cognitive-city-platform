@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470"><defs></defs><rect width="100%" height="100%" fill="#FFFFFF"/><rect x="8" y="8" width="318" height="452" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.25"/>
+<text x="20" y="27" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="10.5" font-weight="700" fill="#78716C" text-anchor="start">DEMO · THIS LAPTOP</text>
+<rect x="341" y="8" width="318" height="452" rx="12" fill="#FDF4FF" stroke="#A21CAF" stroke-width="1.25"/>
+<text x="353" y="27" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="10.5" font-weight="700" fill="#A21CAF" text-anchor="start">CITY DATA CENTRE · SOVEREIGN</text>
+<rect x="674" y="8" width="318" height="452" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.25"/>
+<text x="686" y="27" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="10.5" font-weight="700" fill="#C2410C" text-anchor="start">CLOUD PILOT · GKE</text>
+<rect x="22" y="40" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+<g transform="translate(33,55) scale(0.8333333333333334)" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" />
+</g>
+<text x="60" y="62" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Edge node on Windows</text>
+<text x="60" y="78" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">Core Ultra NPU, OpenVINO</text>
+<rect x="22" y="98" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(33,113) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" />
+</g>
+<text x="60" y="120" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Docker Desktop (WSL2)</text>
+<text x="60" y="136" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">compose: api, worker, agents</text>
+<rect x="22" y="156" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(33,171) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" />
+</g>
+<text x="60" y="178" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Postgres 17 + pgvector</text>
+<text x="60" y="194" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">container, local volume</text>
+<rect x="22" y="214" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(33,229) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" />
+  <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" />
+  <circle cx="12" cy="9" r="2" />
+  <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" />
+  <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" />
+  <path d="M9.5 18h5" />
+  <path d="m8 22 4-11 4 11" />
+</g>
+<text x="60" y="236" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Mosquitto</text>
+<text x="60" y="252" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">container</text>
+<rect x="22" y="272" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#A21CAF" stroke-width="1.4"/>
+<g transform="translate(33,287) scale(0.8333333333333334)" fill="none" stroke="#A21CAF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 18V5" />
+  <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
+  <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
+  <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
+  <path d="M18 18a4 4 0 0 0 2-7.464" />
+  <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" />
+  <path d="M6 18a4 4 0 0 1-2-7.464" />
+  <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" />
+</g>
+<text x="60" y="294" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Gemini API</text>
+<text x="60" y="310" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">agents, embeddings</text>
+<rect x="22" y="330" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(33,345) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</g>
+<text x="60" y="352" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Docker Desktop Kubernetes</text>
+<text x="60" y="368" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">same Helm chart, tested</text>
+<rect x="22" y="388" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="1.4"/>
+<g transform="translate(33,403) scale(0.8333333333333334)" fill="none" stroke="#4D7C0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 10 7 7" />
+  <path d="m10 14-3 3" />
+  <path d="m14 10 3-3" />
+  <path d="m14 14 3 3" />
+  <path d="M14.205 4.139a4 4 0 1 1 5.439 5.863" />
+  <path d="M19.637 14a4 4 0 1 1-5.432 5.868" />
+  <path d="M4.367 10a4 4 0 1 1 5.438-5.862" />
+  <path d="M9.795 19.862a4 4 0 1 1-5.429-5.873" />
+  <rect x="10" y="8" width="4" height="8" rx="1" />
+</g>
+<text x="60" y="410" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Tello EDU lab unit or replay</text>
+<text x="60" y="426" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">indoors only, not the city's drone</text>
+<rect x="355" y="40" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+<g transform="translate(366,55) scale(0.8333333333333334)" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" />
+</g>
+<text x="393" y="62" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Edge boxes per junction</text>
+<text x="393" y="78" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">Core Ultra; DL Streamer later</text>
+<rect x="355" y="98" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(366,113) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</g>
+<text x="393" y="120" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Kubernetes on Xeon</text>
+<text x="393" y="136" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">same images, Helm values</text>
+<rect x="355" y="156" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(366,171) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" />
+</g>
+<text x="393" y="178" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Postgres HA</text>
+<text x="393" y="194" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">Patroni / operator, backups</text>
+<rect x="355" y="214" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(366,229) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" />
+  <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" />
+  <circle cx="12" cy="9" r="2" />
+  <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" />
+  <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" />
+  <path d="M9.5 18h5" />
+  <path d="m8 22 4-11 4 11" />
+</g>
+<text x="393" y="236" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">MQTT cluster</text>
+<text x="393" y="252" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">EMQX or HiveMQ, TLS, ACLs</text>
+<rect x="355" y="272" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#A21CAF" stroke-width="1.4"/>
+<g transform="translate(366,287) scale(0.8333333333333334)" fill="none" stroke="#A21CAF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 18V5" />
+  <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
+  <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
+  <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
+  <path d="M18 18a4 4 0 0 0 2-7.464" />
+  <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" />
+  <path d="M6 18a4 4 0 0 1-2-7.464" />
+  <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" />
+</g>
+<text x="393" y="294" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Local model server</text>
+<text x="393" y="310" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">OVMS or vLLM on Xeon / Arc</text>
+<rect x="355" y="330" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="1.4"/>
+<g transform="translate(366,345) scale(0.8333333333333334)" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</g>
+<text x="393" y="352" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Inside the city network</text>
+<text x="393" y="368" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">no data leaves the country</text>
+<rect x="355" y="388" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="1.4"/>
+<g transform="translate(366,403) scale(0.8333333333333334)" fill="none" stroke="#4D7C0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 10 7 7" />
+  <path d="m10 14-3 3" />
+  <path d="m14 10 3-3" />
+  <path d="m14 14 3 3" />
+  <path d="M14.205 4.139a4 4 0 1 1 5.439 5.863" />
+  <path d="M19.637 14a4 4 0 1 1-5.432 5.868" />
+  <path d="M4.367 10a4 4 0 1 1 5.438-5.862" />
+  <path d="M9.795 19.862a4 4 0 1 1-5.429-5.873" />
+  <rect x="10" y="8" width="4" height="8" rx="1" />
+</g>
+<text x="393" y="410" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Docked drones, GACA-registered</text>
+<text x="393" y="426" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">e.g. DJI Dock 2 + Matrice 3D</text>
+<rect x="688" y="40" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+<g transform="translate(699,55) scale(0.8333333333333334)" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" />
+</g>
+<text x="726" y="62" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Same edge boxes</text>
+<text x="726" y="78" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">outbound TLS only</text>
+<rect x="688" y="98" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.4"/>
+<g transform="translate(699,113) scale(0.8333333333333334)" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+</g>
+<text x="726" y="120" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">GKE Autopilot</text>
+<text x="726" y="136" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">same Helm chart</text>
+<rect x="688" y="156" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(699,171) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" />
+</g>
+<text x="726" y="178" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Cloud SQL for Postgres</text>
+<text x="726" y="194" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">pgvector, HA, PITR</text>
+<rect x="688" y="214" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(699,229) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" />
+  <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" />
+  <circle cx="12" cy="9" r="2" />
+  <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" />
+  <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" />
+  <path d="M9.5 18h5" />
+  <path d="m8 22 4-11 4 11" />
+</g>
+<text x="726" y="236" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">MQTT broker on GKE</text>
+<text x="726" y="252" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">EMQX, TLS, ACLs</text>
+<rect x="688" y="272" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#A21CAF" stroke-width="1.4"/>
+<g transform="translate(699,287) scale(0.8333333333333334)" fill="none" stroke="#A21CAF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 18V5" />
+  <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
+  <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
+  <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
+  <path d="M18 18a4 4 0 0 0 2-7.464" />
+  <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" />
+  <path d="M6 18a4 4 0 0 1-2-7.464" />
+  <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" />
+</g>
+<text x="726" y="294" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Gemini on Vertex AI</text>
+<text x="726" y="310" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">region per residency rules</text>
+<rect x="688" y="330" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.4"/>
+<g transform="translate(699,345) scale(0.8333333333333334)" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+</g>
+<text x="726" y="352" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">Cloud Logging, Monitoring</text>
+<text x="726" y="368" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">trace already in Postgres</text>
+<rect x="688" y="388" width="290" height="50" rx="8" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="1.4"/>
+<g transform="translate(699,403) scale(0.8333333333333334)" fill="none" stroke="#4D7C0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 10 7 7" />
+  <path d="m10 14-3 3" />
+  <path d="m14 10 3-3" />
+  <path d="m14 14 3 3" />
+  <path d="M14.205 4.139a4 4 0 1 1 5.439 5.863" />
+  <path d="M19.637 14a4 4 0 1 1-5.432 5.868" />
+  <path d="M4.367 10a4 4 0 1 1 5.438-5.862" />
+  <path d="M9.795 19.862a4 4 0 1 1-5.429-5.873" />
+  <rect x="10" y="8" width="4" height="8" rx="1" />
+</g>
+<text x="726" y="410" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#1C1917" text-anchor="start">The same drones and bridge</text>
+<text x="726" y="426" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#57534E" text-anchor="start">flight limits stay on the edge</text></svg>

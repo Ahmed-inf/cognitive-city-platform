@@ -1,0 +1,13 @@
+{
+  "name": "cognicity-evidence",
+  "private": true,
+  "type": "module",
+  "description": "Drives the operator console in the installed Microsoft Edge and saves full-resolution screenshots for the demo evidence.",
+  "scripts": {
+    "journey": "node capture.mjs journey",
+    "view": "node capture.mjs view"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0"
+  }
+}

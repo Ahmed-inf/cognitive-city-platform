@@ -1,0 +1,299 @@
+{
+  "llm": {
+    "calls": 5,
+    "failed": 0,
+    "models": [
+      "gemini-4-hydrogen"
+    ],
+    "seconds": 49.1,
+    "input_tokens": 12094,
+    "output_tokens": 3751
+  },
+  "run": 1,
+  "vms": null,
+  "actions": [
+    {
+      "kind": "notify",
+      "action": "Notify the COC duty officer within 2 minutes of High-severity classification for INC-1049 at Northern Ring Rd - Exit 5 (Othman bin Affan Rd) (NRR-E), including recommended actions and 90% (High) classification confidence.",
+      "status": "sent",
+      "priority": "immediate",
+      "citations": [
+        "KB-02 §2.2",
+        "KB-02 §4.1"
+      ],
+      "responder": "coc_duty_officer",
+      "needs_approval": false
+    },
+    {
+      "kind": "escalation",
+      "action": "Recommend Level 2 City escalation broadcast to activate a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense for Northern Ring Rd - Exit 5 (Othman bin Affan Rd) (NRR-E), subject to COC duty-officer confirmation prior to broadcast.",
+      "status": "sent_after_approval",
+      "priority": "high",
+      "citations": [
+        "KB-02 §3.3",
+        "KB-02 §5.1",
+        "KB-04 §4.2"
+      ],
+      "responder": "coc_duty_officer",
+      "needs_approval": true
+    },
+    {
+      "kind": "public_advisory",
+      "action": "Recommend the Environment Authority issue a public advisory for a localized dust storm and visibility hazard at Northern Ring Rd - Exit 5 (Othman bin Affan Rd) (NRR-E) eastbound and nearby approaches due to PM10 levels at 710 ug/m3 (above the 600 ug/m3 visibility hazard threshold), subject to duty-officer approval.",
+      "status": "sent_after_approval",
+      "priority": "high",
+      "citations": [
+        "KB-03 §4.3",
+        "KB-03 §3.4"
+      ],
+      "responder": "environment_authority",
+      "needs_approval": true
+    },
+    {
+      "kind": "other",
+      "action": "Direct the Traffic Management Centre to post speed-reduction messages on variable message signs along Northern Ring Rd eastbound approaching Exit 4 (King Abdulaziz Rd) and Exit 5 (Othman bin Affan Rd) (NRR-E).",
+      "status": "sent",
+      "priority": "high",
+      "citations": [
+        "KB-03 §4.3"
+      ],
+      "responder": "traffic_management",
+      "needs_approval": false
+    }
+  ],
+  "outcome": [
+    {
+      "items": [
+        "COC duty officer",
+        "Traffic Management Centre"
+      ],
+      "title": "Notified"
+    },
+    {
+      "items": [
+        "escalation broadcast",
+        "public advisory"
+      ],
+      "title": "Sent after the duty officer's decision"
+    }
+  ],
+  "summary": "Localized High-severity dust storm (90% confidence) at Northern Ring Rd - Exit 5 (Othman bin Affan Rd) (NRR-E) with PM10 at 710 ug/m3 (peak 740 ug/m3), reduced visibility, and 6 stopped vehicles on cam-nrr-e-01 while regional weather remains clear with 18 km/h north-west winds. Recommend immediate COC duty-officer notification, Level 2 escalation pending duty-officer approval, Environment Authority public advisory, and Traffic Management Centre VMS speed-reduction messaging. Notified: COC duty officer, Traffic Management Centre. Sent after the duty officer's decision: escalation broadcast, public advisory.",
+  "approval": {
+    "note": "Advisory and escalation approved; the speed reduction already went to the TMC.",
+    "flight": null,
+    "actions": null,
+    "officer": "COC duty officer (demo)",
+    "decision": "approve",
+    "severity": null,
+    "decided_at": "2026-12-16T09:14:42.619933+00:00"
+  },
+  "degraded": [],
+  "evidence": [
+    {
+      "why": "Sensor env-nrr-e-01 directly reports a dust_storm with PM10 at 710 ug/m3 (above the 600 ug/m3 visibility-hazard threshold), supported by sensor_history showing 19 of 23 readings above 300 ug/m3 and a peak of 740 ug/m3.",
+      "time": "12:09:45",
+      "source": "sensor:env-nrr-e-01",
+      "read_by": "rule",
+      "event_id": "evt-acf062346d2a",
+      "relation": "direct",
+      "event_type": "sensor_threshold",
+      "observation": "PM10 710 µg/m³, above the 600 µg/m³ visibility-hazard level"
+    },
+    {
+      "why": "Camera cam-nrr-e-01 reports visibly reduced visibility alongside heavy congestion (25 vehicles, mean speed 0.19 box-heights/s), and traffic_flow shows speeds dropping from 0.71 to 0.19 with stopped vehicles rising from 0 to 6, consistent with traffic slowing due to dust-reduced visibility.",
+      "time": "12:13:45",
+      "source": "camera:cam-nrr-e-01",
+      "read_by": "rule",
+      "event_id": "evt-c202cfea0dce",
+      "relation": "consistent",
+      "event_type": "congestion",
+      "observation": "Heavy congestion: 25 vehicles, mean speed 0.19 box-heights/s, visibility visibly reduced"
+    }
+  ],
+  "location": {
+    "id": "NRR-E",
+    "lat": 24.7905,
+    "lon": 46.687,
+    "name": "Northern Ring Rd - Exit 5 (Othman bin Affan Rd)"
+  },
+  "messages": [
+    {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T09:14:41.675819+00:00",
+      "recipient": "coc_duty_officer",
+      "message_ar": "INC-1049 عاصفة ترابية. الخطورة عالية، الثقة عالية (90%). الموقع: الطريق الدائري الشمالي - مخرج 5 (طريق عثمان بن عفان) (24.7905, 46.6870). المعروف: عاصفة ترابية محلية، PM10 عند 710 ميكروغرام/م3 (ذروة 740)، تدني الرؤية، 6 مركبات متوقفة. المسار: عبر مخرج 4 أو طريق الخدمة. الجهات الأخرى المستجيبة: لا يوجد. الإجراء: إخطار ضابط مناوبة مركز العمليات خلال دقيقتين بتصنيف الخطورة العالية وثقة 90% والتوصية بالتصعيد للمستوى 2 وبيان هيئة البيئة ورسائل خفض السرعة.",
+      "message_en": "INC-1049 Dust storm. Severity High, confidence High (90%). Location: Northern Ring Rd - Exit 5 (Othman bin Affan Rd) (24.7905, 46.6870). Known: Localized dust storm, PM10 710 ug/m3 (peak 740), reduced visibility, 6 stopped vehicles. Approach: via Exit 4 or service road. Other agencies responding: none. Action: Notify COC duty officer within 2 minutes of High-severity classification with 90% confidence and recommended Level 2 escalation, Environment Authority advisory, and TMC VMS speed-reduction messaging.",
+      "action_index": [
+        0
+      ]
+    },
+    {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T09:14:41.677057+00:00",
+      "recipient": "traffic_management",
+      "message_ar": "INC-1049 عاصفة ترابية. الخطورة عالية، الثقة عالية (90%). الموقع: الطريق الدائري الشمالي - مخرج 5 (طريق عثمان بن عفان) (24.7905, 46.6870). المعروف: عاصفة ترابية محلية، PM10 عند 710 ميكروغرام/م3، تدني الرؤية، 6 مركبات متوقفة شرقاً. المسار: عبر مخرج 4 أو طريق الخدمة الموازي. الجهات الأخرى المستجيبة: لا يوجد. الإجراء: عرض رسائل خفض السرعة على اللوحات الإرشادية بالطريق الدائري الشمالي شرقاً قبل مخرج 4 (طريق الملك عبدالعزيز) ومخرج 5 (طريق عثمان بن عفان).",
+      "message_en": "INC-1049 Dust storm. Severity High, confidence High (90%). Location: Northern Ring Rd - Exit 5 (Othman bin Affan Rd) (24.7905, 46.6870). Known: Localized dust storm, PM10 710 ug/m3, reduced visibility, 6 stopped vehicles eastbound. Approach: via Exit 4 or parallel service road. Other agencies responding: none. Action: Post speed-reduction messages on VMS along Northern Ring Rd eastbound approaching Exit 4 (King Abdulaziz Rd) and Exit 5 (Othman bin Affan Rd).",
+      "action_index": [
+        3
+      ]
+    },
+    {
+      "mode": "after_approval",
+      "channel": "escalation broadcast",
+      "sent_at": "2026-12-16T09:14:42.624392+00:00",
+      "recipient": "coc_duty_officer",
+      "message_ar": "INC-1049 عاصفة ترابية. الخطورة عالية، الثقة عالية (90%). الموقع: الطريق الدائري الشمالي - مخرج 5 (طريق عثمان بن عفان) (24.7905, 46.6870). المعروف: عاصفة ترابية محلية، PM10 عند 710 ميكروغرام/م3، تدني الرؤية، 6 مركبات متوقفة. المسار: عبر مخرج 4 أو طريق الخدمة. الجهات الأخرى المستجيبة: لا يوجد. الإجراء: بث تصعيد المدينة للمستوى 2 (KB-04 §4.1، الثقة عالية 90%) لتفعيل خلية تنسيق متعددة الجهات مع ضباط ارتباط المرور والهلال الأحمر والدفاع المدني وبيان هيئة البيئة ورسائل اللوحات الإرشادية.",
+      "message_en": "INC-1049 Dust storm. Severity High, confidence High (90%). Location: Northern Ring Rd - Exit 5 (Othman bin Affan Rd) (24.7905, 46.6870). Known: Localized dust storm, PM10 710 ug/m3, reduced visibility, 6 stopped vehicles. Approach: via Exit 4 or service road. Other agencies responding: none. Action: Escalation Level 2 City broadcast (KB-04 §4.1, confidence High 90%) to activate multi-agency coordination cell with Traffic Police, Red Crescent, and Civil Defense liaison officers, plus Environment Authority advisory and TMC VMS messaging.",
+      "action_index": [
+        1
+      ]
+    },
+    {
+      "mode": "after_approval",
+      "channel": "notification",
+      "sent_at": "2026-12-16T09:14:42.625581+00:00",
+      "recipient": "environment_authority",
+      "message_ar": "INC-1049 عاصفة ترابية. الخطورة عالية، الثقة عالية (90%). الموقع: الطريق الدائري الشمالي - مخرج 5 (طريق عثمان بن عفان) (24.7905, 46.6870). المعروف: عاصفة ترابية محلية شرقاً، PM10 عند 710 ميكروغرام/م3 (فوق عتبة خطر الرؤية 600)، تدني الرؤية، 6 مركبات متوقفة. المسار: عبر مخرج 4 أو طريق الخدمة. الجهات الأخرى المستجيبة: لا يوجد. الإجراء: إصدار تنبيه عام حول العاصفة الترابية المحلية وخطر تدني الرؤية في الطريق الدائري الشمالي - مخرج 5 شرقاً والطرق المؤدية إليه.",
+      "message_en": "INC-1049 Dust storm. Severity High, confidence High (90%). Location: Northern Ring Rd - Exit 5 (Othman bin Affan Rd) (24.7905, 46.6870). Known: Localized dust storm eastbound, PM10 at 710 ug/m3 (above 600 ug/m3 visibility hazard threshold), reduced visibility, 6 stopped vehicles. Approach: via Exit 4 or service road. Other agencies responding: none. Action: Issue a public advisory for the localized dust storm and visibility hazard at Northern Ring Rd - Exit 5 eastbound and nearby approaches.",
+      "action_index": [
+        2
+      ]
+    }
+  ],
+  "severity": "High",
+  "situation": "Localized High-severity dust storm (90% confidence) at Northern Ring Rd - Exit 5 (Othman bin Affan Rd) (NRR-E) with PM10 at 710 ug/m3 (peak 740 ug/m3), reduced visibility, and 6 stopped vehicles on cam-nrr-e-01 while regional weather remains clear with 18 km/h north-west winds. Recommend immediate COC duty-officer notification, Level 2 escalation pending duty-officer approval, Environment Authority public advisory, and Traffic Management Centre VMS speed-reduction messaging.",
+  "confidence": {
+    "band": "High",
+    "method": "log-odds evidence fusion with documented source reliabilities (KB-02 §12)",
+    "percent": 90,
+    "contributions": [
+      {
+        "why": "Sensor env-nrr-e-01 directly reports a dust_storm with PM10 at 710 ug/m3 (above the 600 ug/m3 visibility-hazard threshold), supported by sensor_history showing 19 of 23 readings above 300 ug/m3 and a peak of 740 ug/m3.",
+        "method": "rule",
+        "source": "sensor:env-nrr-e-01",
+        "weight": 1.0,
+        "event_id": "evt-acf062346d2a",
+        "relation": "direct",
+        "delta_logit": 2.773,
+        "reliability": 0.8
+      },
+      {
+        "why": "Camera cam-nrr-e-01 reports visibly reduced visibility alongside heavy congestion (25 vehicles, mean speed 0.19 box-heights/s), and traffic_flow shows speeds dropping from 0.71 to 0.19 with stopped vehicles rising from 0 to 6, consistent with traffic slowing due to dust-reduced visibility.",
+        "method": "rule",
+        "source": "camera:cam-nrr-e-01",
+        "weight": 1.0,
+        "event_id": "evt-c202cfea0dce",
+        "relation": "consistent",
+        "delta_logit": 0.782,
+        "reliability": 0.7
+      }
+    ]
+  },
+  "hypothesis": {
+    "alternative": "hazardous_smoke",
+    "most_likely": "dust_storm",
+    "open_questions": [
+      "Regional weather reports clear conditions with 10 km visibility and 18 km/h north-west wind; visual verification is needed to confirm a localized dust plume versus smoke.",
+      "Whether any collision or stalled vehicle has occurred inside the slowed traffic queue."
+    ]
+  },
+  "held_drafts": [],
+  "incident_id": "INC-1049",
+  "generated_at": "2026-12-16T09:14:42.631938+00:00",
+  "policy_check": {
+    "issues": [],
+    "attempts": 2,
+    "severity_raised_to_minimum": false
+  },
+  "incident_type": "dust_storm",
+  "manual_review": false,
+  "incident_label": "Dust storm",
+  "public_advisory": {
+    "ar": "تنبيه مروري: تدني الرؤية وتباطؤ الحركة المرورية على الطريق الدائري الشمالي باتجاه الشرق عند مخرج 5 (طريق عثمان بن عفان). يُرجى من قائدي المركبات المتجهين شرقاً الخروج عند مخرج 4 (طريق الملك عبدالعزيز) والعودة عند مخرج 7، أو استخدام طريق الخدمة الموازي بين مخرج 4 ومخرج 6.",
+    "en": "Traffic advisory: Reduced visibility and slowed traffic on Northern Ring Rd eastbound at Exit 5 (Othman bin Affan Rd). Motorists heading eastbound should exit at Exit 4 (King Abdulaziz Rd) and rejoin at Exit 7, or use the parallel service road between Exit 4 and Exit 6."
+  },
+  "severity_minimum": "High",
+  "severity_reasons": [
+    "KB-02 §10.2: PM10 710 µg/m³ (≥ 600)",
+    "Planner: Rule-based minimum severity is High per KB-05 §5.1 and KB-02 §10.2 because sensor env-nrr-e-01 recorded two consecutive PM10 readings over 600 ug/m3 (710 ug/m3, peaking at 740 ug/m3), reducing visibility and slowing traffic on Northern Ring Rd - Exit 5 (NRR-E)."
+  ],
+  "related_incidents": [],
+  "supporting_sources": [
+    {
+      "excerpt": "**High severity and above**: the COC duty officer must always be notified, regardless of the incident type. The notification shall include the recommended actions and the confidence of the incident classification.",
+      "section": "KB-02 Emergency Escalation Guide > 2. Notification rules",
+      "chunk_id": "KB-02 §2.2",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "Notification of the COC duty officer for High severity: within 2 minutes of classification.",
+      "section": "KB-02 Emergency Escalation Guide > 4. Timelines",
+      "chunk_id": "KB-02 §4.1",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "**Level 2 - City**: the COC activates a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent and Civil Defense. Applies to High severity.",
+      "section": "KB-02 Emergency Escalation Guide > 3. Escalation levels",
+      "chunk_id": "KB-02 §3.3",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "Escalations at High severity or above require confirmation by the COC duty officer before the escalation notification is broadcast to partner agencies. Life-saving dispatch under KB-01 section 4 is never delayed by this approval: the Red Cr",
+      "section": "KB-02 Emergency Escalation Guide > 5. Duty-officer approval",
+      "chunk_id": "KB-02 §5.1",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "An escalation notice at High severity or above is broadcast to partner agencies only after duty-officer approval (KB-02 section 5.1). The notice records the approving officer.",
+      "section": "KB-04 Responder and Public Messaging Standard > 4. Escalation notices",
+      "chunk_id": "KB-04 §4.2",
+      "document": "KB-04 Responder and Public Messaging Standard"
+    },
+    {
+      "excerpt": "**Dust events**: the environment authority issues the public advisory; the Traffic Management Centre posts speed-reduction messages on variable message signs; High-severity dust events notify the City Operations Centre.",
+      "section": "KB-03 Environmental Hazard and Aerial Verification Protocol > 4. Responders",
+      "chunk_id": "KB-03 §4.3",
+      "document": "KB-03 Environmental Hazard and Aerial Verification Protocol"
+    },
+    {
+      "excerpt": "**PM10 (dust)**: advisory at 300 micrograms per cubic metre; visibility hazard at 600 micrograms per cubic metre or more. Dust events are common in spring and summer; a city-wide dust event usually affects several sensors within 30 minutes.",
+      "section": "KB-03 Environmental Hazard and Aerial Verification Protocol > 3. Thresholds",
+      "chunk_id": "KB-03 §3.4",
+      "document": "KB-03 Environmental Hazard and Aerial Verification Protocol"
+    },
+    {
+      "excerpt": "An incident is High, unless it is Critical, when any of the following holds:\n- The incident type is a multi-vehicle collision, a vehicle fire, or a pedestrian struck by a vehicle. These types are High by default.\n- Any collision with fire o",
+      "section": "KB-02 Emergency Escalation Guide > 10. Severity criteria > 10.2 High",
+      "chunk_id": "KB-02 §10.2",
+      "document": "KB-02 Emergency Escalation Guide"
+    }
+  ],
+  "unpublished_advisory": null,
+  "investigation_tool_calls": [
+    {
+      "args": {},
+      "tool": "weather"
+    },
+    {
+      "args": {
+        "minutes": 30
+      },
+      "tool": "sensor_history"
+    },
+    {
+      "args": {
+        "minutes": 10
+      },
+      "tool": "traffic_flow"
+    },
+    {
+      "args": {
+        "minutes": 30,
+        "radius_m": 1500
+      },
+      "tool": "nearby_events"
+    }
+  ]
+}

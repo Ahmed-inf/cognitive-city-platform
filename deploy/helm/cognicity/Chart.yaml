@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cognicity
+description: CogniCity operations centre - API and console, MQTT worker, agent runner, Postgres and MQTT
+type: application
+version: 0.1.0
+appVersion: "0.2.0"

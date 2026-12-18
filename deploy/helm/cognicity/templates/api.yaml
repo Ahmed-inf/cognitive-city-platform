@@ -1,0 +1,53 @@
+{{- $name := printf "%s-api" (include "cognicity.name" .) }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.api.service.type }}
+  selector: {{- include "cognicity.selector" (dict "root" . "component" "api") | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.api.service.port }}
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels: {{- include "cognicity.selector" (dict "root" . "component" "api") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "cognicity.labels" . | nindent 8 }}
+        app.kubernetes.io/component: api
+      annotations:
+        checksum/settings: {{ .Values.env | toJson | sha256sum | trunc 12 }}
+    spec:
+      securityContext: {{- include "cognicity.podSecurity" . | nindent 8 }}
+      initContainers: {{- include "cognicity.waitForDb" (dict "root" . "kb" false) | nindent 8 }}
+      containers:
+        - name: api  # the REST API, the WebSocket and the duty officer's console
+          image: {{ include "cognicity.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["uvicorn", "cognicity.api:app", "--host", "0.0.0.0", "--port", "8000"]
+          {{- include "cognicity.env" . | nindent 10 }}
+          ports:
+            - { name: http, containerPort: 8000 }
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources: {{- toYaml .Values.api.resources | nindent 12 }}
+          securityContext: {{- include "cognicity.securityContext" . | nindent 12 }}
+          volumeMounts:
+            - { name: media, mountPath: /data/media }
+      volumes: {{- include "cognicity.mediaVolume" . | nindent 8 }}

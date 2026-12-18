@@ -1,0 +1,43 @@
+Kubernetes deployment of the centre, 2026-12-17 11:03 UTC
+Docker Desktop 29.10.1 Kubernetes (kind provisioner), Server Version: v1.36.1, Helm v4.3.3 in a container
+
+$ helm list -n cognicity
+NAME     	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART          	APP VERSION
+cognicity	cognicity	1       	2026-12-17 10:38:05.119920581 +0000 UTC	deployed	cognicity-0.1.0	0.2.0      
+
+$ kubectl -n cognicity get pods,svc,pvc
+NAME                                    READY   STATUS      RESTARTS   AGE
+pod/cognicity-agents-598fcfb846-8sbkt   1/1     Running     0          15m
+pod/cognicity-agents-598fcfb846-k26mz   1/1     Running     0          15m
+pod/cognicity-api-9f7d75879-2977s       1/1     Running     0          15m
+pod/cognicity-mqtt-56cd5559b7-kzs9j     1/1     Running     0          25m
+pod/cognicity-postgres-0                1/1     Running     0          2m55s
+pod/cognicity-setup-1-5mm9f             0/1     Completed   0          25m
+pod/cognicity-worker-75cb45c9bb-7kpvw   1/1     Running     0          15m
+pod/cognicity-worker-75cb45c9bb-q4jnd   1/1     Running     0          15m
+
+NAME                         TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/cognicity-api        LoadBalancer   10.96.4.137     172.19.0.5    8080:32709/TCP   25m
+service/cognicity-mqtt       LoadBalancer   10.96.92.138    172.19.0.6    1884:30555/TCP   25m
+service/cognicity-postgres   ClusterIP      10.96.217.204   <none>        5432/TCP         25m
+
+NAME                                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/cognicity-media             Bound    pvc-91fb8610-5de5-4790-877f-15eeffdfa995   5Gi        RWO            standard       <unset>                 25m
+persistentvolumeclaim/cognicity-mqtt              Bound    pvc-9d1694a3-8446-4644-ae52-8271bbfbdfb0   1Gi        RWO            standard       <unset>                 25m
+persistentvolumeclaim/data-cognicity-postgres-0   Bound    pvc-9d3c53d8-1aa1-452b-b2ce-b8563e758eb7   5Gi        RWO            standard       <unset>                 25m
+
+$ kubectl -n cognicity get job
+NAME                STATUS     COMPLETIONS   DURATION   AGE
+cognicity-setup-1   Complete   1/1           26s        25m
+
+MQTT for the edge through the LoadBalancer (localhost:1884):
+  connect: ok
+
+Console and API through the LoadBalancer (localhost:8080):
+  /readyz: {"ok":true}
+
+$ helm upgrade cognicity ./cognicity -n cognicity        (same chart: the upgrade path)
+REVISION: 2, STATUS: deployed. Job cognicity-setup-2 completed:
+  migrations applied: none (up to date)
+  knowledge base: {'ingested': [], 'unchanged': ['KB-01', 'KB-02', 'KB-03', 'KB-04', 'KB-05'], 'chunks': 0}
+  (no embedding calls); the running pods were not restarted; Helm removed cognicity-setup-1.

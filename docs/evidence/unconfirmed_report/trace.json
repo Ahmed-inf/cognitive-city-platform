@@ -1,0 +1,3993 @@
+[
+  {
+    "id": 1894,
+    "run": 1,
+    "node": "perception",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "summary": "A car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running.",
+        "vehicles": 1,
+        "claimed_type": "vehicle_fire",
+        "fire_or_smoke": true,
+        "location_text": "Tahlia and Olaya junction",
+        "people_on_road": false,
+        "persons_trapped": false,
+        "casualties_count": null,
+        "casualties_suspected": false
+      },
+      "purpose": "perception:report",
+      "latency_ms": 3402,
+      "tool_calls": [],
+      "input_tokens": 726,
+      "output_tokens": 132,
+      "thinking_tokens": 367
+    },
+    "at": "2026-12-16 09:11:42.874725+00:00"
+  },
+  {
+    "id": 1895,
+    "run": 1,
+    "node": "perception",
+    "kind": "observation",
+    "payload": {
+      "method": "llm_text",
+      "reading": null,
+      "summary": "A car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running.",
+      "event_id": "evt-afe188fa59c9",
+      "vehicles": 1,
+      "source_id": "citizen-app",
+      "uncertain": false,
+      "vlm_reason": null,
+      "source_type": "citizen",
+      "claimed_type": "vehicle_fire",
+      "fire_or_smoke": true,
+      "lanes_blocked": null,
+      "people_on_road": false,
+      "persons_trapped": false,
+      "casualties_count": null,
+      "casualties_suspected": false
+    },
+    "at": "2026-12-16 09:11:42.878050+00:00"
+  },
+  {
+    "id": 1896,
+    "run": 1,
+    "node": "perception",
+    "kind": "node_output",
+    "payload": {
+      "ms": 3415,
+      "output": {
+        "sensor": {
+          "pm10": null,
+          "smoke": null,
+          "co_ppm": null,
+          "readings": [],
+          "smoke_or_co_alert": false
+        },
+        "degraded": [],
+        "observations": [
+          {
+            "method": "llm_text",
+            "reading": null,
+            "summary": "A car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running.",
+            "event_id": "evt-afe188fa59c9",
+            "vehicles": 1,
+            "source_id": "citizen-app",
+            "uncertain": false,
+            "vlm_reason": null,
+            "source_type": "citizen",
+            "claimed_type": "vehicle_fire",
+            "fire_or_smoke": true,
+            "lanes_blocked": null,
+            "people_on_road": false,
+            "persons_trapped": false,
+            "casualties_count": null,
+            "casualties_suspected": false
+          }
+        ]
+      }
+    },
+    "at": "2026-12-16 09:11:42.879899+00:00"
+  },
+  {
+    "id": 1897,
+    "run": 1,
+    "node": "investigation",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": null,
+      "purpose": "investigation",
+      "latency_ms": 1886,
+      "tool_calls": [
+        {
+          "args": {
+            "minutes": 30
+          },
+          "name": "sensor_history"
+        },
+        {
+          "args": {
+            "minutes": 10
+          },
+          "name": "traffic_flow"
+        },
+        {
+          "args": {
+            "minutes": 30,
+            "radius_m": 1500
+          },
+          "name": "nearby_events"
+        },
+        {
+          "args": {},
+          "name": "weather"
+        }
+      ],
+      "input_tokens": 1063,
+      "output_tokens": 71,
+      "thinking_tokens": 115
+    },
+    "at": "2026-12-16 09:11:44.775329+00:00"
+  },
+  {
+    "id": 1898,
+    "run": 1,
+    "node": "investigation",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "related": [],
+        "summary": "A single citizen report claims a vehicle fire with heavy black smoke and people running at Intersection B (Olaya St / Tahlia), with no casualties or trapped persons reported. However, the local smoke sensor shows clean air and traffic flow telemetry shows normal movement without stopped vehicles at incident time; without visual verification, vehicle_fire remains the primary hypothesis with false_alarm as a strong alternative.",
+        "evidence": [
+          {
+            "why": "Citizen app report states a car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running.",
+            "event_id": "evt-afe188fa59c9",
+            "relation": "direct"
+          }
+        ],
+        "hypothesis": "vehicle_fire",
+        "alternative": "false_alarm",
+        "fire_or_smoke": true,
+        "lanes_blocked": null,
+        "tool_evidence": [
+          {
+            "why": "Smoke obscuration at INT-B peaked at 0.4 %/m across 28 readings (threshold 4 %/m, 0 readings over threshold), indicating clean air despite the reported heavy black smoke.",
+            "source": "env-int-b-01",
+            "relation": "not_observed"
+          },
+          {
+            "why": "Traffic flow metrics at INT-B show steady movement up to incident time (mean speed 0.67, 14 vehicles, 0 stopped) rather than the slowdown or stopped traffic expected from a vehicle fire.",
+            "source": "cam-int-b-01",
+            "relation": "not_observed"
+          }
+        ],
+        "open_questions": [
+          "Visual confirmation from a camera feed or drone is needed to verify whether a vehicle fire is occurring or if the report is a false alarm, given normal traffic flow and baseline smoke readings."
+        ],
+        "persons_trapped": false,
+        "casualties_count": null,
+        "casualties_suspected": false
+      },
+      "purpose": "investigation:answer",
+      "latency_ms": 5073,
+      "tool_calls": [],
+      "input_tokens": 2620,
+      "output_tokens": 476,
+      "thinking_tokens": 734
+    },
+    "at": "2026-12-16 09:11:51.342638+00:00"
+  },
+  {
+    "id": 1899,
+    "run": 1,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {
+        "minutes": 30
+      },
+      "tool": "sensor_history",
+      "result": [
+        {
+          "over": 0,
+          "peak": 0.4,
+          "unit": "%/m",
+          "metric": "smoke_obscuration",
+          "sensor": "env-int-b-01",
+          "readings": 28,
+          "threshold": 4.0
+        }
+      ]
+    },
+    "at": "2026-12-16 09:11:51.345039+00:00"
+  },
+  {
+    "id": 1900,
+    "run": 1,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {
+        "minutes": 10
+      },
+      "tool": "traffic_flow",
+      "result": [
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 15,
+          "mean_speed": 0.64,
+          "seconds_before_incident": 396
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 14,
+          "mean_speed": 0.67,
+          "seconds_before_incident": 336
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 14,
+          "mean_speed": 0.66,
+          "seconds_before_incident": 300
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 1,
+          "vehicles": 15,
+          "mean_speed": 0.63,
+          "seconds_before_incident": 240
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 13,
+          "mean_speed": 0.68,
+          "seconds_before_incident": 180
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 14,
+          "mean_speed": 0.65,
+          "seconds_before_incident": 120
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 15,
+          "mean_speed": 0.64,
+          "seconds_before_incident": 60
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 14,
+          "mean_speed": 0.67,
+          "seconds_before_incident": 0
+        }
+      ]
+    },
+    "at": "2026-12-16 09:11:51.346100+00:00"
+  },
+  {
+    "id": 1901,
+    "run": 1,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {
+        "minutes": 30,
+        "radius_m": 1500
+      },
+      "tool": "nearby_events",
+      "result": {
+        "result": "nothing else within 1500 m in the last 30 minutes"
+      }
+    },
+    "at": "2026-12-16 09:11:51.347142+00:00"
+  },
+  {
+    "id": 1902,
+    "run": 1,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {},
+      "tool": "weather",
+      "result": {
+        "condition": "clear",
+        "wind_from": "north-west",
+        "approach_from": "north-west",
+        "temperature_c": 23,
+        "visibility_km": 10,
+        "wind_from_deg": 315,
+        "wind_speed_kmh": 18
+      }
+    },
+    "at": "2026-12-16 09:11:51.348032+00:00"
+  },
+  {
+    "id": 1903,
+    "run": 1,
+    "node": "investigation",
+    "kind": "node_output",
+    "payload": {
+      "ms": 8464,
+      "output": {
+        "floor": {
+          "reasons": [
+            "KB-02 §10.2: vehicle fire is High by default"
+          ],
+          "severity": "High"
+        },
+        "signals": {
+          "pm10": null,
+          "co_ppm": null,
+          "vehicles": 1,
+          "fire_or_smoke": true,
+          "incident_type": "vehicle_fire",
+          "lanes_blocked": null,
+          "drone_verified": false,
+          "persons_trapped": false,
+          "casualties_count": null,
+          "smoke_or_co_alert": false,
+          "casualties_suspected": false
+        },
+        "degraded": [],
+        "findings": {
+          "related": [],
+          "summary": "A single citizen report claims a vehicle fire with heavy black smoke and people running at Intersection B (Olaya St / Tahlia), with no casualties or trapped persons reported. However, the local smoke sensor shows clean air and traffic flow telemetry shows normal movement without stopped vehicles at incident time; without visual verification, vehicle_fire remains the primary hypothesis with false_alarm as a strong alternative.",
+          "evidence": [
+            {
+              "why": "Citizen app report states a car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running.",
+              "event_id": "evt-afe188fa59c9",
+              "relation": "direct"
+            }
+          ],
+          "hypothesis": "vehicle_fire",
+          "alternative": "false_alarm",
+          "fire_or_smoke": true,
+          "lanes_blocked": null,
+          "tool_evidence": [
+            {
+              "why": "Smoke obscuration at INT-B peaked at 0.4 %/m across 28 readings (threshold 4 %/m, 0 readings over threshold), indicating clean air despite the reported heavy black smoke.",
+              "source": "env-int-b-01",
+              "relation": "not_observed",
+              "source_type": "sensor"
+            },
+            {
+              "why": "Traffic flow metrics at INT-B show steady movement up to incident time (mean speed 0.67, 14 vehicles, 0 stopped) rather than the slowdown or stopped traffic expected from a vehicle fire.",
+              "source": "cam-int-b-01",
+              "relation": "not_observed",
+              "source_type": "camera"
+            }
+          ],
+          "open_questions": [
+            "Visual confirmation from a camera feed or drone is needed to verify whether a vehicle fire is occurring or if the report is a false alarm, given normal traffic flow and baseline smoke readings."
+          ],
+          "persons_trapped": false,
+          "casualties_count": null,
+          "casualties_suspected": false
+        },
+        "tool_log": [
+          {
+            "args": {
+              "minutes": 30
+            },
+            "tool": "sensor_history",
+            "result": [
+              {
+                "over": 0,
+                "peak": 0.4,
+                "unit": "%/m",
+                "metric": "smoke_obscuration",
+                "sensor": "env-int-b-01",
+                "readings": 28,
+                "threshold": 4.0
+              }
+            ]
+          },
+          {
+            "args": {
+              "minutes": 10
+            },
+            "tool": "traffic_flow",
+            "result": [
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 15,
+                "mean_speed": 0.64,
+                "seconds_before_incident": 396
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 14,
+                "mean_speed": 0.67,
+                "seconds_before_incident": 336
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 14,
+                "mean_speed": 0.66,
+                "seconds_before_incident": 300
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 1,
+                "vehicles": 15,
+                "mean_speed": 0.63,
+                "seconds_before_incident": 240
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 13,
+                "mean_speed": 0.68,
+                "seconds_before_incident": 180
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 14,
+                "mean_speed": 0.65,
+                "seconds_before_incident": 120
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 15,
+                "mean_speed": 0.64,
+                "seconds_before_incident": 60
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 14,
+                "mean_speed": 0.67,
+                "seconds_before_incident": 0
+              }
+            ]
+          },
+          {
+            "args": {
+              "minutes": 30,
+              "radius_m": 1500
+            },
+            "tool": "nearby_events",
+            "result": {
+              "result": "nothing else within 1500 m in the last 30 minutes"
+            }
+          },
+          {
+            "args": {},
+            "tool": "weather",
+            "result": {
+              "condition": "clear",
+              "wind_from": "north-west",
+              "approach_from": "north-west",
+              "temperature_c": 23,
+              "visibility_km": 10,
+              "wind_from_deg": 315,
+              "wind_speed_kmh": 18
+            }
+          }
+        ],
+        "confidence": {
+          "band": "Low",
+          "prior": 0.2,
+          "score": 0.244,
+          "method": "log-odds evidence fusion with documented source reliabilities (KB-02 §12)",
+          "percent": 24,
+          "contributions": [
+            {
+              "why": "Citizen app report states a car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running.",
+              "method": "llm_text",
+              "source": "citizen:citizen-app",
+              "weight": 1.0,
+              "event_id": "evt-afe188fa59c9",
+              "relation": "direct",
+              "delta_logit": 2.005,
+              "reliability": 0.65
+            },
+            {
+              "why": "Smoke obscuration at INT-B peaked at 0.4 %/m across 28 readings (threshold 4 %/m, 0 readings over threshold), indicating clean air despite the reported heavy black smoke.",
+              "method": "reading",
+              "source": "sensor:env-int-b-01",
+              "weight": 1.0,
+              "event_id": null,
+              "relation": "not_observed",
+              "delta_logit": -0.97,
+              "reliability": 0.8
+            },
+            {
+              "why": "Traffic flow metrics at INT-B show steady movement up to incident time (mean speed 0.67, 14 vehicles, 0 stopped) rather than the slowdown or stopped traffic expected from a vehicle fire.",
+              "method": "reading",
+              "source": "camera:cam-int-b-01",
+              "weight": 1.0,
+              "event_id": null,
+              "relation": "not_observed",
+              "delta_logit": -0.782,
+              "reliability": 0.7
+            }
+          ]
+        }
+      }
+    },
+    "at": "2026-12-16 09:11:51.349152+00:00"
+  },
+  {
+    "id": 1904,
+    "run": 1,
+    "node": "retrieve",
+    "kind": "retrieval",
+    "payload": {
+      "chunks": [
+        [
+          "KB-01 §4.4",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §4.3",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §5.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §10.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §10.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §5.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §4.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §4.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §3.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §7.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §3.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §10.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §10.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §16.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-03 §5.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-03 §4.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-03 §4.4",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-03 §10.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-03 §14.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §3.4",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §2.2",
+          [
+            "rule"
+          ],
+          false
+        ],
+        [
+          "KB-02 §5.1",
+          [
+            "rule"
+          ],
+          false
+        ],
+        [
+          "KB-05 §5.1",
+          [
+            "rule"
+          ],
+          false
+        ],
+        [
+          "KB-02 §3.3",
+          [
+            "rule"
+          ],
+          false
+        ]
+      ],
+      "queries": [
+        "vehicle fire mandatory responders dispatch",
+        "vehicle fire severity classification criteria",
+        "escalation approval duty officer high severity",
+        "responder alert message content bilingual",
+        "diversion plan lane closure vehicle fire",
+        "smoke fire hazard responders approach upwind",
+        "aerial drone verification tasking"
+      ],
+      "full_text_only": false
+    },
+    "at": "2026-12-16 09:11:52.699501+00:00"
+  },
+  {
+    "id": 1905,
+    "run": 1,
+    "node": "retrieve",
+    "kind": "node_output",
+    "payload": {
+      "ms": 1348,
+      "output": {
+        "degraded": [],
+        "passages": [
+          "KB-01 §4.4",
+          "KB-01 §4.3",
+          "KB-01 §5.1",
+          "KB-02 §10.2",
+          "KB-02 §10.1",
+          "KB-02 §5.2",
+          "KB-02 §4.1",
+          "KB-04 §4.2",
+          "KB-04 §3.1",
+          "KB-04 §7.1",
+          "KB-04 §3.2",
+          "KB-01 §10.2",
+          "KB-01 §10.1",
+          "KB-01 §16.1",
+          "KB-03 §5.1",
+          "KB-03 §4.2",
+          "KB-03 §4.4",
+          "KB-03 §10.1",
+          "KB-03 §14.1",
+          "KB-01 §3.4",
+          "KB-02 §2.2",
+          "KB-02 §5.1",
+          "KB-05 §5.1",
+          "KB-02 §3.3"
+        ]
+      }
+    },
+    "at": "2026-12-16 09:11:52.701811+00:00"
+  },
+  {
+    "id": 1906,
+    "run": 1,
+    "node": "planning",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "actions": [
+          {
+            "kind": "dispatch",
+            "action": "Dispatch Civil Defense from Civil Defense Station 7 - Al Malaz (5.5 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with full incident package for reported vehicle fire.",
+            "priority": "immediate",
+            "citations": [
+              "KB-01 §4.4",
+              "KB-01 §5.1",
+              "KB-03 §5.1",
+              "KB-04 §3.1",
+              "KB-02 §5.1"
+            ],
+            "responder": "civil_defense"
+          },
+          {
+            "kind": "dispatch",
+            "action": "Dispatch Red Crescent EMS from Red Crescent Station - Al Olaya (0.9 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with transport readiness to King Fahad Medical City (2.3 km).",
+            "priority": "immediate",
+            "citations": [
+              "KB-01 §4.4",
+              "KB-01 §5.1",
+              "KB-03 §5.1",
+              "KB-04 §3.1",
+              "KB-02 §5.1"
+            ],
+            "responder": "red_crescent"
+          },
+          {
+            "kind": "dispatch",
+            "action": "Dispatch Traffic Police from Traffic Police - North Sector (7.4 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) for scene perimeter and lane control.",
+            "priority": "immediate",
+            "citations": [
+              "KB-01 §4.4",
+              "KB-01 §5.1",
+              "KB-03 §5.1",
+              "KB-04 §3.1",
+              "KB-02 §5.1"
+            ],
+            "responder": "traffic_police"
+          },
+          {
+            "kind": "notify",
+            "action": "Notify Traffic Management Centre with the full incident package for High-severity suspected vehicle fire (confidence 24%, Low) at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B).",
+            "priority": "immediate",
+            "citations": [
+              "KB-01 §4.4",
+              "KB-01 §5.1"
+            ],
+            "responder": "traffic_management"
+          },
+          {
+            "kind": "notify",
+            "action": "Notify the COC duty officer within 2 minutes of High-severity classification for INC-1048 at Intersection B (Olaya St / Tahlia, INT-B), detailing recommended actions, Low confidence (24%), and conflicting smoke sensor and traffic telemetry.",
+            "priority": "immediate",
+            "citations": [
+              "KB-02 §2.2",
+              "KB-02 §4.1"
+            ],
+            "responder": "coc_duty_officer"
+          },
+          {
+            "kind": "escalation",
+            "action": "Recommend Level 2 (City) escalation broadcast to activate a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense for Intersection B (INT-B), pending COC duty officer approval.",
+            "priority": "high",
+            "citations": [
+              "KB-02 §3.3",
+              "KB-02 §5.1",
+              "KB-04 §4.2"
+            ],
+            "responder": "coc_duty_officer"
+          },
+          {
+            "kind": "diversion",
+            "action": "Recommend activating pre-approved diversions at Intersection B (INT-B) pending duty officer approval: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and divert Tahlia eastbound via Al Takhassusi St.",
+            "priority": "high",
+            "citations": [
+              "KB-01 §10.2"
+            ],
+            "responder": "traffic_management"
+          },
+          {
+            "kind": "drone_verification",
+            "action": "Recommend tasking the nearest drone unit to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) for observe-only aerial verification at 60 metres or higher with no descent over responders to resolve conflicting evidence between citizen report and sensors, pending duty officer approval.",
+            "priority": "high",
+            "citations": [
+              "KB-03 §10.1",
+              "KB-01 §3.4"
+            ],
+            "responder": "drone_unit"
+          }
+        ],
+        "summary": "Suspected vehicle fire at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) from a single citizen report claiming heavy black smoke and people running, with Low confidence (24%) due to clean local smoke sensor readings and normal traffic flow telemetry. Immediate dispatch of Civil Defense, Red Crescent, and Traffic Police from upwind (north-west) proceeds without delay alongside Traffic Management notification, COC duty officer notification, and recommendations for Level 2 escalation, pre-approved diversions, and aerial drone verification.",
+        "severity": "High",
+        "incident_type": "vehicle_fire",
+        "severity_reason": "Vehicle fire is classified as High severity by default under KB-02 §10.2 and KB-05 §5.1; Critical criteria under KB-02 §10.1 are not met as no casualties or trapped persons are reported."
+      },
+      "purpose": "planning#1",
+      "latency_ms": 14153,
+      "tool_calls": [],
+      "input_tokens": 3284,
+      "output_tokens": 1259,
+      "thinking_tokens": 2545
+    },
+    "at": "2026-12-16 09:12:06.860685+00:00"
+  },
+  {
+    "id": 1907,
+    "run": 1,
+    "node": "planning",
+    "kind": "node_output",
+    "payload": {
+      "ms": 14156,
+      "output": {
+        "plan": {
+          "actions": [
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Civil Defense from Civil Defense Station 7 - Al Malaz (5.5 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with full incident package for reported vehicle fire.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "civil_defense"
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Red Crescent EMS from Red Crescent Station - Al Olaya (0.9 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with transport readiness to King Fahad Medical City (2.3 km).",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "red_crescent"
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Traffic Police from Traffic Police - North Sector (7.4 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) for scene perimeter and lane control.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "traffic_police"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify Traffic Management Centre with the full incident package for High-severity suspected vehicle fire (confidence 24%, Low) at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B).",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify the COC duty officer within 2 minutes of High-severity classification for INC-1048 at Intersection B (Olaya St / Tahlia, INT-B), detailing recommended actions, Low confidence (24%), and conflicting smoke sensor and traffic telemetry.",
+              "priority": "immediate",
+              "citations": [
+                "KB-02 §2.2",
+                "KB-02 §4.1"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "escalation",
+              "action": "Recommend Level 2 (City) escalation broadcast to activate a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense for Intersection B (INT-B), pending COC duty officer approval.",
+              "priority": "high",
+              "citations": [
+                "KB-02 §3.3",
+                "KB-02 §5.1",
+                "KB-04 §4.2"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "diversion",
+              "action": "Recommend activating pre-approved diversions at Intersection B (INT-B) pending duty officer approval: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and divert Tahlia eastbound via Al Takhassusi St.",
+              "priority": "high",
+              "citations": [
+                "KB-01 §10.2"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "drone_verification",
+              "action": "Recommend tasking the nearest drone unit to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) for observe-only aerial verification at 60 metres or higher with no descent over responders to resolve conflicting evidence between citizen report and sensors, pending duty officer approval.",
+              "priority": "high",
+              "citations": [
+                "KB-03 §10.1",
+                "KB-01 §3.4"
+              ],
+              "responder": "drone_unit"
+            }
+          ],
+          "summary": "Suspected vehicle fire at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) from a single citizen report claiming heavy black smoke and people running, with Low confidence (24%) due to clean local smoke sensor readings and normal traffic flow telemetry. Immediate dispatch of Civil Defense, Red Crescent, and Traffic Police from upwind (north-west) proceeds without delay alongside Traffic Management notification, COC duty officer notification, and recommendations for Level 2 escalation, pre-approved diversions, and aerial drone verification.",
+          "severity": "High",
+          "incident_type": "vehicle_fire",
+          "severity_reason": "Vehicle fire is classified as High severity by default under KB-02 §10.2 and KB-05 §5.1; Critical criteria under KB-02 §10.1 are not met as no casualties or trapped persons are reported."
+        },
+        "attempts": 1,
+        "degraded": []
+      }
+    },
+    "at": "2026-12-16 09:12:06.863288+00:00"
+  },
+  {
+    "id": 1908,
+    "run": 1,
+    "node": "policy_check",
+    "kind": "node_output",
+    "payload": {
+      "ms": 0,
+      "output": {
+        "plan": {
+          "actions": [
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Civil Defense from Civil Defense Station 7 - Al Malaz (5.5 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with full incident package for reported vehicle fire.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "civil_defense"
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Red Crescent EMS from Red Crescent Station - Al Olaya (0.9 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with transport readiness to King Fahad Medical City (2.3 km).",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "red_crescent"
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Traffic Police from Traffic Police - North Sector (7.4 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) for scene perimeter and lane control.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "traffic_police"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify Traffic Management Centre with the full incident package for High-severity suspected vehicle fire (confidence 24%, Low) at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B).",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify the COC duty officer within 2 minutes of High-severity classification for INC-1048 at Intersection B (Olaya St / Tahlia, INT-B), detailing recommended actions, Low confidence (24%), and conflicting smoke sensor and traffic telemetry.",
+              "priority": "immediate",
+              "citations": [
+                "KB-02 §2.2",
+                "KB-02 §4.1"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "escalation",
+              "action": "Recommend Level 2 (City) escalation broadcast to activate a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense for Intersection B (INT-B), pending COC duty officer approval.",
+              "priority": "high",
+              "citations": [
+                "KB-02 §3.3",
+                "KB-02 §5.1",
+                "KB-04 §4.2"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "diversion",
+              "action": "Recommend activating pre-approved diversions at Intersection B (INT-B) pending duty officer approval: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and divert Tahlia eastbound via Al Takhassusi St.",
+              "priority": "high",
+              "citations": [
+                "KB-01 §10.2"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "drone_verification",
+              "action": "Recommend tasking the nearest drone unit to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) for observe-only aerial verification at 60 metres or higher with no descent over responders to resolve conflicting evidence between citizen report and sensors, pending duty officer approval.",
+              "priority": "high",
+              "citations": [
+                "KB-03 §10.1",
+                "KB-01 §3.4"
+              ],
+              "responder": "drone_unit"
+            }
+          ],
+          "summary": "Suspected vehicle fire at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) from a single citizen report claiming heavy black smoke and people running, with Low confidence (24%) due to clean local smoke sensor readings and normal traffic flow telemetry. Immediate dispatch of Civil Defense, Red Crescent, and Traffic Police from upwind (north-west) proceeds without delay alongside Traffic Management notification, COC duty officer notification, and recommendations for Level 2 escalation, pre-approved diversions, and aerial drone verification.",
+          "severity": "High",
+          "incident_type": "vehicle_fire",
+          "severity_reason": "Vehicle fire is classified as High severity by default under KB-02 §10.2 and KB-05 §5.1; Critical criteria under KB-02 §10.1 are not met as no casualties or trapped persons are reported."
+        },
+        "check": {
+          "ok": true,
+          "next": "dispatch",
+          "issues": [],
+          "attempt": 1,
+          "severity": "High",
+          "raised_by_rule": false,
+          "severity_floor": "High"
+        }
+      }
+    },
+    "at": "2026-12-16 09:12:06.867392+00:00"
+  },
+  {
+    "id": 1909,
+    "run": 1,
+    "node": "dispatch",
+    "kind": "message",
+    "payload": {
+      "mode": "immediate",
+      "channel": "dispatch",
+      "sent_at": "2026-12-16T09:12:06.872377+00:00",
+      "recipient": "civil_defense",
+      "message_ar": "INC-1048 | حريق مركبة | الخطورة: عالية، الثقة: منخفضة (بانتظار التحقق) | التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849) | عدد المركبات: 1، بلاغ عن دخان | الاقتراب من جهة الشمال الغربي (عكس اتجاه الريح) | جهات مستجيبة أخرى: هيئة الهلال الأحمر السعودي (997)، المرور (993) | المطلوب: الإطفاء والإنقاذ: تحديد مصدر الدخان والسيطرة عليه",
+      "message_en": "INC-1048 | Vehicle fire | HIGH, confidence Low (verification pending) | Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849) | 1 vehicles involved, smoke reported | Approach from the north-west (upwind) | Also responding: Saudi Red Crescent (997), Traffic Police (993) | Requested: fire and rescue: find and control the smoke source",
+      "action_index": [
+        0
+      ]
+    },
+    "at": "2026-12-16 09:12:06.872621+00:00"
+  },
+  {
+    "id": 1910,
+    "run": 1,
+    "node": "dispatch",
+    "kind": "message",
+    "payload": {
+      "mode": "immediate",
+      "channel": "dispatch",
+      "sent_at": "2026-12-16T09:12:06.873488+00:00",
+      "recipient": "red_crescent",
+      "message_ar": "INC-1048 | حريق مركبة | الخطورة: عالية، الثقة: منخفضة (بانتظار التحقق) | التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849) | عدد المركبات: 1، بلاغ عن دخان | الاقتراب من جهة الشمال الغربي (عكس اتجاه الريح) | جهات مستجيبة أخرى: الدفاع المدني (998)، المرور (993) | المطلوب: الفرز الطبي ونقل المصابين",
+      "message_en": "INC-1048 | Vehicle fire | HIGH, confidence Low (verification pending) | Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849) | 1 vehicles involved, smoke reported | Approach from the north-west (upwind) | Also responding: Civil Defense (998), Traffic Police (993) | Requested: EMS triage and transport",
+      "action_index": [
+        1
+      ]
+    },
+    "at": "2026-12-16 09:12:06.873593+00:00"
+  },
+  {
+    "id": 1911,
+    "run": 1,
+    "node": "dispatch",
+    "kind": "message",
+    "payload": {
+      "mode": "immediate",
+      "channel": "dispatch",
+      "sent_at": "2026-12-16T09:12:06.874815+00:00",
+      "recipient": "traffic_police",
+      "message_ar": "INC-1048 | حريق مركبة | الخطورة: عالية، الثقة: منخفضة (بانتظار التحقق) | التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849) | عدد المركبات: 1، بلاغ عن دخان | الاقتراب من جهة الشمال الغربي (عكس اتجاه الريح) | جهات مستجيبة أخرى: الدفاع المدني (998)، هيئة الهلال الأحمر السعودي (997) | المطلوب: تأمين الموقع وتنظيم حركة المرور",
+      "message_en": "INC-1048 | Vehicle fire | HIGH, confidence Low (verification pending) | Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849) | 1 vehicles involved, smoke reported | Approach from the north-west (upwind) | Also responding: Civil Defense (998), Saudi Red Crescent (997) | Requested: secure the scene and control traffic",
+      "action_index": [
+        2
+      ]
+    },
+    "at": "2026-12-16 09:12:06.875169+00:00"
+  },
+  {
+    "id": 1912,
+    "run": 1,
+    "node": "dispatch",
+    "kind": "node_output",
+    "payload": {
+      "ms": 4,
+      "output": {
+        "messages": [
+          {
+            "mode": "immediate",
+            "channel": "dispatch",
+            "sent_at": "2026-12-16T09:12:06.872377+00:00",
+            "recipient": "civil_defense",
+            "message_ar": "INC-1048 | حريق مركبة | الخطورة: عالية، الثقة: منخفضة (بانتظار التحقق) | التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849) | عدد المركبات: 1، بلاغ عن دخان | الاقتراب من جهة الشمال الغربي (عكس اتجاه الريح) | جهات مستجيبة أخرى: هيئة الهلال الأحمر السعودي (997)، المرور (993) | المطلوب: الإطفاء والإنقاذ: تحديد مصدر الدخان والسيطرة عليه",
+            "message_en": "INC-1048 | Vehicle fire | HIGH, confidence Low (verification pending) | Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849) | 1 vehicles involved, smoke reported | Approach from the north-west (upwind) | Also responding: Saudi Red Crescent (997), Traffic Police (993) | Requested: fire and rescue: find and control the smoke source",
+            "action_index": [
+              0
+            ]
+          },
+          {
+            "mode": "immediate",
+            "channel": "dispatch",
+            "sent_at": "2026-12-16T09:12:06.873488+00:00",
+            "recipient": "red_crescent",
+            "message_ar": "INC-1048 | حريق مركبة | الخطورة: عالية، الثقة: منخفضة (بانتظار التحقق) | التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849) | عدد المركبات: 1، بلاغ عن دخان | الاقتراب من جهة الشمال الغربي (عكس اتجاه الريح) | جهات مستجيبة أخرى: الدفاع المدني (998)، المرور (993) | المطلوب: الفرز الطبي ونقل المصابين",
+            "message_en": "INC-1048 | Vehicle fire | HIGH, confidence Low (verification pending) | Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849) | 1 vehicles involved, smoke reported | Approach from the north-west (upwind) | Also responding: Civil Defense (998), Traffic Police (993) | Requested: EMS triage and transport",
+            "action_index": [
+              1
+            ]
+          },
+          {
+            "mode": "immediate",
+            "channel": "dispatch",
+            "sent_at": "2026-12-16T09:12:06.874815+00:00",
+            "recipient": "traffic_police",
+            "message_ar": "INC-1048 | حريق مركبة | الخطورة: عالية، الثقة: منخفضة (بانتظار التحقق) | التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849) | عدد المركبات: 1، بلاغ عن دخان | الاقتراب من جهة الشمال الغربي (عكس اتجاه الريح) | جهات مستجيبة أخرى: الدفاع المدني (998)، هيئة الهلال الأحمر السعودي (997) | المطلوب: تأمين الموقع وتنظيم حركة المرور",
+            "message_en": "INC-1048 | Vehicle fire | HIGH, confidence Low (verification pending) | Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849) | 1 vehicles involved, smoke reported | Approach from the north-west (upwind) | Also responding: Civil Defense (998), Saudi Red Crescent (997) | Requested: secure the scene and control traffic",
+            "action_index": [
+              2
+            ]
+          }
+        ],
+        "action_status": {
+          "0": "sent",
+          "1": "sent",
+          "2": "sent"
+        }
+      }
+    },
+    "at": "2026-12-16 09:12:06.876884+00:00"
+  },
+  {
+    "id": 1913,
+    "run": 1,
+    "node": "coordination",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "vms_ar": [
+          "حريق مركبة",
+          "العليا / التحلية",
+          "اتبع التحويلات"
+        ],
+        "vms_en": [
+          "VEHICLE FIRE",
+          "OLAYA / TAHLIA",
+          "FOLLOW DIVERSION"
+        ],
+        "messages": [
+          {
+            "when": "now",
+            "responder": "traffic_management",
+            "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان أسود كثيف وأشخاص يركضون؛ أجهزة استشعار الدخان سليمة وحركة المرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: استلام ملف الحادث الكامل للمتابعة والاستعداد المروري.",
+            "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen report of heavy black smoke and people running; local smoke sensors clean and traffic flow normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Receive full incident package for traffic monitoring and readiness."
+          },
+          {
+            "when": "now",
+            "responder": "coc_duty_officer",
+            "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ فردي عن دخان مع قراءات استشعار دخان وحركة مرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إشعار ضابط المناوبة خلال دقيقتين بتصنيف الخطورة العالية وتعارض البيانات والتوصية بالتصعيد والتحويلات والتحقق الجوي.",
+            "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, single citizen report of smoke; local smoke sensors clean and traffic telemetry normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Immediate duty officer notification within 2 minutes of High-severity classification with conflicting evidence and recommended escalation, diversions, and drone verification."
+          },
+          {
+            "when": "after_approval",
+            "responder": "coc_duty_officer",
+            "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تصعيد للمستوى 2 (المدينة) وفق KB-04 §4.1؛ تفعيل خلية تنسيق متعددة الجهات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، والتحويلات المعتمدة مسبقاً، والتحقق بالطائرة المسيرة.",
+            "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Level 2 (City) escalation per KB-04 §4.1; activate multi-agency coordination cell with Traffic Police, Red Crescent, and Civil Defense liaisons, pre-approved diversions, and drone verification."
+          },
+          {
+            "when": "after_approval",
+            "responder": "traffic_management",
+            "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تفعيل التحويلات المعتمدة مسبقاً: تحويل شارع العليا المتجه جنوباً عبر طريق العروبة إلى طريق الملك فهد، وتحويل التحلية المتجه شرقاً عبر شارع التخصصي.",
+            "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; local sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Activate pre-approved diversions: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and Tahlia eastbound via Al Takhassusi St."
+          },
+          {
+            "when": "after_approval",
+            "responder": "drone_unit",
+            "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ دخان يتعارض مع قراءات الاستشعار والمرور الطبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إرسال أقرب طائرة مسيرة للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين.",
+            "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen smoke report conflicting with normal sensors and traffic. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Deploy nearest drone for observe-only aerial verification at 60 m or higher with no descent over responders."
+          }
+        ],
+        "public_advisory_ar": "تنويه مروري للتقاطع ب (شارع العليا / طريق الأمير محمد بن عبدالعزيز - التحلية): يرجى توقع ازدحام وإغلاقات مرورية بسبب استجابة ميدانية طارئة. يرجى من المتجهين جنوباً على شارع العليا التحويل عبر طريق العروبة إلى طريق الملك فهد، ومن المتجهين شرقاً على طريق التحلية التحويل عبر شارع التخصصي.",
+        "public_advisory_en": "Traffic advisory for Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd - Tahlia): Expect traffic disruptions and lane closures due to an active emergency response. Motorists on Olaya St southbound should divert via Al Urubah Rd to King Fahd Rd, and Tahlia eastbound traffic should divert via Al Takhassusi St."
+      },
+      "purpose": "coordination",
+      "latency_ms": 19974,
+      "tool_calls": [],
+      "input_tokens": 1521,
+      "output_tokens": 1918,
+      "thinking_tokens": 3542
+    },
+    "at": "2026-12-16 09:12:28.326074+00:00"
+  },
+  {
+    "id": 1914,
+    "run": 1,
+    "node": "coordination",
+    "kind": "message",
+    "payload": {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T09:12:28.327593+00:00",
+      "recipient": "traffic_management",
+      "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان أسود كثيف وأشخاص يركضون؛ أجهزة استشعار الدخان سليمة وحركة المرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: استلام ملف الحادث الكامل للمتابعة والاستعداد المروري.",
+      "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen report of heavy black smoke and people running; local smoke sensors clean and traffic flow normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Receive full incident package for traffic monitoring and readiness.",
+      "action_index": [
+        3
+      ]
+    },
+    "at": "2026-12-16 09:12:28.327754+00:00"
+  },
+  {
+    "id": 1915,
+    "run": 1,
+    "node": "coordination",
+    "kind": "message",
+    "payload": {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T09:12:28.328622+00:00",
+      "recipient": "coc_duty_officer",
+      "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ فردي عن دخان مع قراءات استشعار دخان وحركة مرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إشعار ضابط المناوبة خلال دقيقتين بتصنيف الخطورة العالية وتعارض البيانات والتوصية بالتصعيد والتحويلات والتحقق الجوي.",
+      "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, single citizen report of smoke; local smoke sensors clean and traffic telemetry normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Immediate duty officer notification within 2 minutes of High-severity classification with conflicting evidence and recommended escalation, diversions, and drone verification.",
+      "action_index": [
+        4
+      ]
+    },
+    "at": "2026-12-16 09:12:28.328741+00:00"
+  },
+  {
+    "id": 1916,
+    "run": 1,
+    "node": "coordination",
+    "kind": "node_output",
+    "payload": {
+      "ms": 21447,
+      "output": {
+        "degraded": [],
+        "messages": [
+          {
+            "mode": "automatic",
+            "channel": "notification",
+            "sent_at": "2026-12-16T09:12:28.327593+00:00",
+            "recipient": "traffic_management",
+            "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان أسود كثيف وأشخاص يركضون؛ أجهزة استشعار الدخان سليمة وحركة المرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: استلام ملف الحادث الكامل للمتابعة والاستعداد المروري.",
+            "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen report of heavy black smoke and people running; local smoke sensors clean and traffic flow normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Receive full incident package for traffic monitoring and readiness.",
+            "action_index": [
+              3
+            ]
+          },
+          {
+            "mode": "automatic",
+            "channel": "notification",
+            "sent_at": "2026-12-16T09:12:28.328622+00:00",
+            "recipient": "coc_duty_officer",
+            "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ فردي عن دخان مع قراءات استشعار دخان وحركة مرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إشعار ضابط المناوبة خلال دقيقتين بتصنيف الخطورة العالية وتعارض البيانات والتوصية بالتصعيد والتحويلات والتحقق الجوي.",
+            "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, single citizen report of smoke; local smoke sensors clean and traffic telemetry normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Immediate duty officer notification within 2 minutes of High-severity classification with conflicting evidence and recommended escalation, diversions, and drone verification.",
+            "action_index": [
+              4
+            ]
+          }
+        ],
+        "coordination": {
+          "vms": {
+            "ar": [
+              "حريق مركبة",
+              "العليا / التحلية",
+              "اتبع التحويلات"
+            ],
+            "en": [
+              "VEHICLE FIRE",
+              "OLAYA / TAHLIA",
+              "FOLLOW DIVERSION"
+            ]
+          },
+          "drafts": [
+            {
+              "mode": "after_approval",
+              "channel": "escalation broadcast",
+              "sent_at": null,
+              "recipient": "coc_duty_officer",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تصعيد للمستوى 2 (المدينة) وفق KB-04 §4.1؛ تفعيل خلية تنسيق متعددة الجهات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، والتحويلات المعتمدة مسبقاً، والتحقق بالطائرة المسيرة.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Level 2 (City) escalation per KB-04 §4.1; activate multi-agency coordination cell with Traffic Police, Red Crescent, and Civil Defense liaisons, pre-approved diversions, and drone verification.",
+              "action_index": [
+                5
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "traffic_management",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تفعيل التحويلات المعتمدة مسبقاً: تحويل شارع العليا المتجه جنوباً عبر طريق العروبة إلى طريق الملك فهد، وتحويل التحلية المتجه شرقاً عبر شارع التخصصي.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; local sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Activate pre-approved diversions: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and Tahlia eastbound via Al Takhassusi St.",
+              "action_index": [
+                6
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "drone_unit",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ دخان يتعارض مع قراءات الاستشعار والمرور الطبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إرسال أقرب طائرة مسيرة للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen smoke report conflicting with normal sensors and traffic. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Deploy nearest drone for observe-only aerial verification at 60 m or higher with no descent over responders.",
+              "action_index": [
+                7
+              ]
+            }
+          ],
+          "issues": [],
+          "advisory": {
+            "ar": "تنويه مروري للتقاطع ب (شارع العليا / طريق الأمير محمد بن عبدالعزيز - التحلية): يرجى توقع ازدحام وإغلاقات مرورية بسبب استجابة ميدانية طارئة. يرجى من المتجهين جنوباً على شارع العليا التحويل عبر طريق العروبة إلى طريق الملك فهد، ومن المتجهين شرقاً على طريق التحلية التحويل عبر شارع التخصصي.",
+            "en": "Traffic advisory for Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd - Tahlia): Expect traffic disruptions and lane closures due to an active emergency response. Motorists on Olaya St southbound should divert via Al Urubah Rd to King Fahd Rd, and Tahlia eastbound traffic should divert via Al Takhassusi St."
+          }
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "sent",
+          "2": "sent",
+          "3": "sent",
+          "4": "sent",
+          "5": "drafted",
+          "6": "drafted",
+          "7": "drafted"
+        }
+      }
+    },
+    "at": "2026-12-16 09:12:28.329866+00:00"
+  },
+  {
+    "id": 1917,
+    "run": 1,
+    "node": "request_approval",
+    "kind": "node_output",
+    "payload": {
+      "ms": 3,
+      "output": {
+        "approval": {
+          "request": {
+            "run": 1,
+            "vms": {
+              "ar": [
+                "حريق مركبة",
+                "العليا / التحلية",
+                "اتبع التحويلات"
+              ],
+              "en": [
+                "VEHICLE FIRE",
+                "OLAYA / TAHLIA",
+                "FOLLOW DIVERSION"
+              ]
+            },
+            "band": "Low",
+            "drafts": [
+              {
+                "mode": "after_approval",
+                "channel": "escalation broadcast",
+                "sent_at": null,
+                "recipient": "coc_duty_officer",
+                "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تصعيد للمستوى 2 (المدينة) وفق KB-04 §4.1؛ تفعيل خلية تنسيق متعددة الجهات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، والتحويلات المعتمدة مسبقاً، والتحقق بالطائرة المسيرة.",
+                "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Level 2 (City) escalation per KB-04 §4.1; activate multi-agency coordination cell with Traffic Police, Red Crescent, and Civil Defense liaisons, pre-approved diversions, and drone verification.",
+                "action_index": [
+                  5
+                ]
+              },
+              {
+                "mode": "after_approval",
+                "channel": "notification",
+                "sent_at": null,
+                "recipient": "traffic_management",
+                "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تفعيل التحويلات المعتمدة مسبقاً: تحويل شارع العليا المتجه جنوباً عبر طريق العروبة إلى طريق الملك فهد، وتحويل التحلية المتجه شرقاً عبر شارع التخصصي.",
+                "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; local sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Activate pre-approved diversions: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and Tahlia eastbound via Al Takhassusi St.",
+                "action_index": [
+                  6
+                ]
+              },
+              {
+                "mode": "after_approval",
+                "channel": "notification",
+                "sent_at": null,
+                "recipient": "drone_unit",
+                "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ دخان يتعارض مع قراءات الاستشعار والمرور الطبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إرسال أقرب طائرة مسيرة للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين.",
+                "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen smoke report conflicting with normal sensors and traffic. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Deploy nearest drone for observe-only aerial verification at 60 m or higher with no descent over responders.",
+                "action_index": [
+                  7
+                ]
+              }
+            ],
+            "actions": [
+              {
+                "kind": "escalation",
+                "index": 5,
+                "action": "Recommend Level 2 (City) escalation broadcast to activate a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense for Intersection B (INT-B), pending COC duty officer approval.",
+                "priority": "high",
+                "citations": [
+                  "KB-02 §3.3",
+                  "KB-02 §5.1",
+                  "KB-04 §4.2"
+                ],
+                "responder": "coc_duty_officer"
+              },
+              {
+                "kind": "diversion",
+                "index": 6,
+                "action": "Recommend activating pre-approved diversions at Intersection B (INT-B) pending duty officer approval: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and divert Tahlia eastbound via Al Takhassusi St.",
+                "priority": "high",
+                "citations": [
+                  "KB-01 §10.2"
+                ],
+                "responder": "traffic_management"
+              },
+              {
+                "kind": "drone_verification",
+                "index": 7,
+                "action": "Recommend tasking the nearest drone unit to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) for observe-only aerial verification at 60 metres or higher with no descent over responders to resolve conflicting evidence between citizen report and sensors, pending duty officer approval.",
+                "priority": "high",
+                "citations": [
+                  "KB-03 §10.1",
+                  "KB-01 §3.4"
+                ],
+                "responder": "drone_unit"
+              }
+            ],
+            "summary": "Suspected vehicle fire at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) from a single citizen report claiming heavy black smoke and people running, with Low confidence (24%) due to clean local smoke sensor readings and normal traffic flow telemetry. Immediate dispatch of Civil Defense, Red Crescent, and Traffic Police from upwind (north-west) proceeds without delay alongside Traffic Management notification, COC duty officer notification, and recommendations for Level 2 escalation, pre-approved diversions, and aerial drone verification.",
+            "advisory": {
+              "ar": "تنويه مروري للتقاطع ب (شارع العليا / طريق الأمير محمد بن عبدالعزيز - التحلية): يرجى توقع ازدحام وإغلاقات مرورية بسبب استجابة ميدانية طارئة. يرجى من المتجهين جنوباً على شارع العليا التحويل عبر طريق العروبة إلى طريق الملك فهد، ومن المتجهين شرقاً على طريق التحلية التحويل عبر شارع التخصصي.",
+              "en": "Traffic advisory for Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd - Tahlia): Expect traffic disruptions and lane closures due to an active emergency response. Motorists on Olaya St southbound should divert via Al Urubah Rd to King Fahd Rd, and Tahlia eastbound traffic should divert via Al Takhassusi St."
+            },
+            "severity": "High",
+            "timeout_s": 180.0,
+            "confidence": 24,
+            "on_timeout": "the escalation broadcast proceeds (KB-02 §5.3); diversions, advisories and drone launch wait for a person (KB-05 §4)",
+            "incident_id": "INC-1048",
+            "requested_at": "2026-12-16T09:12:28.334667+00:00",
+            "incident_type": "vehicle_fire"
+          },
+          "decision": "pending"
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "sent",
+          "2": "sent",
+          "3": "sent",
+          "4": "sent",
+          "5": "drafted",
+          "6": "drafted",
+          "7": "drafted"
+        }
+      }
+    },
+    "at": "2026-12-16 09:12:28.337765+00:00"
+  },
+  {
+    "id": 1918,
+    "run": 1,
+    "node": "await_approval",
+    "kind": "decision",
+    "payload": {
+      "note": "Verify first. Fly the drone; diversion and escalation wait for what it sees.",
+      "flight": {
+        "mission_id": "M-85b588df"
+      },
+      "actions": [
+        7
+      ],
+      "officer": "COC duty officer (demo)",
+      "decision": "approve",
+      "severity": null
+    },
+    "at": "2026-12-16 09:12:29.353199+00:00"
+  },
+  {
+    "id": 1919,
+    "run": 1,
+    "node": "await_approval",
+    "kind": "node_output",
+    "payload": {
+      "ms": 1,
+      "output": {
+        "plan": {
+          "actions": [
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Civil Defense from Civil Defense Station 7 - Al Malaz (5.5 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with full incident package for reported vehicle fire.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "civil_defense"
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Red Crescent EMS from Red Crescent Station - Al Olaya (0.9 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with transport readiness to King Fahad Medical City (2.3 km).",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "red_crescent"
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Traffic Police from Traffic Police - North Sector (7.4 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) for scene perimeter and lane control.",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "traffic_police"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify Traffic Management Centre with the full incident package for High-severity suspected vehicle fire (confidence 24%, Low) at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B).",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "notify",
+              "action": "Notify the COC duty officer within 2 minutes of High-severity classification for INC-1048 at Intersection B (Olaya St / Tahlia, INT-B), detailing recommended actions, Low confidence (24%), and conflicting smoke sensor and traffic telemetry.",
+              "priority": "immediate",
+              "citations": [
+                "KB-02 §2.2",
+                "KB-02 §4.1"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "escalation",
+              "action": "Recommend Level 2 (City) escalation broadcast to activate a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense for Intersection B (INT-B), pending COC duty officer approval.",
+              "priority": "high",
+              "citations": [
+                "KB-02 §3.3",
+                "KB-02 §5.1",
+                "KB-04 §4.2"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "diversion",
+              "action": "Recommend activating pre-approved diversions at Intersection B (INT-B) pending duty officer approval: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and divert Tahlia eastbound via Al Takhassusi St.",
+              "priority": "high",
+              "citations": [
+                "KB-01 §10.2"
+              ],
+              "responder": "traffic_management"
+            },
+            {
+              "kind": "drone_verification",
+              "action": "Recommend tasking the nearest drone unit to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) for observe-only aerial verification at 60 metres or higher with no descent over responders to resolve conflicting evidence between citizen report and sensors, pending duty officer approval.",
+              "priority": "high",
+              "citations": [
+                "KB-03 §10.1",
+                "KB-01 §3.4"
+              ],
+              "responder": "drone_unit"
+            }
+          ],
+          "summary": "Suspected vehicle fire at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) from a single citizen report claiming heavy black smoke and people running, with Low confidence (24%) due to clean local smoke sensor readings and normal traffic flow telemetry. Immediate dispatch of Civil Defense, Red Crescent, and Traffic Police from upwind (north-west) proceeds without delay alongside Traffic Management notification, COC duty officer notification, and recommendations for Level 2 escalation, pre-approved diversions, and aerial drone verification.",
+          "severity": "High",
+          "incident_type": "vehicle_fire",
+          "severity_reason": "Vehicle fire is classified as High severity by default under KB-02 §10.2 and KB-05 §5.1; Critical criteria under KB-02 §10.1 are not met as no casualties or trapped persons are reported."
+        },
+        "approval": {
+          "note": "Verify first. Fly the drone; diversion and escalation wait for what it sees.",
+          "flight": {
+            "mission_id": "M-85b588df"
+          },
+          "actions": [
+            7
+          ],
+          "officer": "COC duty officer (demo)",
+          "request": {
+            "run": 1,
+            "vms": {
+              "ar": [
+                "حريق مركبة",
+                "العليا / التحلية",
+                "اتبع التحويلات"
+              ],
+              "en": [
+                "VEHICLE FIRE",
+                "OLAYA / TAHLIA",
+                "FOLLOW DIVERSION"
+              ]
+            },
+            "band": "Low",
+            "drafts": [
+              {
+                "mode": "after_approval",
+                "channel": "escalation broadcast",
+                "sent_at": null,
+                "recipient": "coc_duty_officer",
+                "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تصعيد للمستوى 2 (المدينة) وفق KB-04 §4.1؛ تفعيل خلية تنسيق متعددة الجهات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، والتحويلات المعتمدة مسبقاً، والتحقق بالطائرة المسيرة.",
+                "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Level 2 (City) escalation per KB-04 §4.1; activate multi-agency coordination cell with Traffic Police, Red Crescent, and Civil Defense liaisons, pre-approved diversions, and drone verification.",
+                "action_index": [
+                  5
+                ]
+              },
+              {
+                "mode": "after_approval",
+                "channel": "notification",
+                "sent_at": null,
+                "recipient": "traffic_management",
+                "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تفعيل التحويلات المعتمدة مسبقاً: تحويل شارع العليا المتجه جنوباً عبر طريق العروبة إلى طريق الملك فهد، وتحويل التحلية المتجه شرقاً عبر شارع التخصصي.",
+                "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; local sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Activate pre-approved diversions: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and Tahlia eastbound via Al Takhassusi St.",
+                "action_index": [
+                  6
+                ]
+              },
+              {
+                "mode": "after_approval",
+                "channel": "notification",
+                "sent_at": null,
+                "recipient": "drone_unit",
+                "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ دخان يتعارض مع قراءات الاستشعار والمرور الطبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إرسال أقرب طائرة مسيرة للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين.",
+                "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen smoke report conflicting with normal sensors and traffic. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Deploy nearest drone for observe-only aerial verification at 60 m or higher with no descent over responders.",
+                "action_index": [
+                  7
+                ]
+              }
+            ],
+            "actions": [
+              {
+                "kind": "escalation",
+                "index": 5,
+                "action": "Recommend Level 2 (City) escalation broadcast to activate a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense for Intersection B (INT-B), pending COC duty officer approval.",
+                "priority": "high",
+                "citations": [
+                  "KB-02 §3.3",
+                  "KB-02 §5.1",
+                  "KB-04 §4.2"
+                ],
+                "responder": "coc_duty_officer"
+              },
+              {
+                "kind": "diversion",
+                "index": 6,
+                "action": "Recommend activating pre-approved diversions at Intersection B (INT-B) pending duty officer approval: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and divert Tahlia eastbound via Al Takhassusi St.",
+                "priority": "high",
+                "citations": [
+                  "KB-01 §10.2"
+                ],
+                "responder": "traffic_management"
+              },
+              {
+                "kind": "drone_verification",
+                "index": 7,
+                "action": "Recommend tasking the nearest drone unit to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) for observe-only aerial verification at 60 metres or higher with no descent over responders to resolve conflicting evidence between citizen report and sensors, pending duty officer approval.",
+                "priority": "high",
+                "citations": [
+                  "KB-03 §10.1",
+                  "KB-01 §3.4"
+                ],
+                "responder": "drone_unit"
+              }
+            ],
+            "summary": "Suspected vehicle fire at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) from a single citizen report claiming heavy black smoke and people running, with Low confidence (24%) due to clean local smoke sensor readings and normal traffic flow telemetry. Immediate dispatch of Civil Defense, Red Crescent, and Traffic Police from upwind (north-west) proceeds without delay alongside Traffic Management notification, COC duty officer notification, and recommendations for Level 2 escalation, pre-approved diversions, and aerial drone verification.",
+            "advisory": {
+              "ar": "تنويه مروري للتقاطع ب (شارع العليا / طريق الأمير محمد بن عبدالعزيز - التحلية): يرجى توقع ازدحام وإغلاقات مرورية بسبب استجابة ميدانية طارئة. يرجى من المتجهين جنوباً على شارع العليا التحويل عبر طريق العروبة إلى طريق الملك فهد، ومن المتجهين شرقاً على طريق التحلية التحويل عبر شارع التخصصي.",
+              "en": "Traffic advisory for Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd - Tahlia): Expect traffic disruptions and lane closures due to an active emergency response. Motorists on Olaya St southbound should divert via Al Urubah Rd to King Fahd Rd, and Tahlia eastbound traffic should divert via Al Takhassusi St."
+            },
+            "severity": "High",
+            "timeout_s": 180.0,
+            "confidence": 24,
+            "on_timeout": "the escalation broadcast proceeds (KB-02 §5.3); diversions, advisories and drone launch wait for a person (KB-05 §4)",
+            "incident_id": "INC-1048",
+            "requested_at": "2026-12-16T09:12:28.334667+00:00",
+            "incident_type": "vehicle_fire"
+          },
+          "decision": "approve",
+          "severity": null,
+          "decided_at": "2026-12-16T09:12:29.353960+00:00"
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "sent",
+          "2": "sent",
+          "3": "sent",
+          "4": "sent",
+          "5": "rejected",
+          "6": "rejected",
+          "7": "approved"
+        },
+        "manual_review": false
+      }
+    },
+    "at": "2026-12-16 09:12:29.354229+00:00"
+  },
+  {
+    "id": 1920,
+    "run": 1,
+    "node": "release",
+    "kind": "message",
+    "payload": {
+      "mode": "after_approval",
+      "channel": "notification",
+      "sent_at": "2026-12-16T09:12:29.358156+00:00",
+      "recipient": "drone_unit",
+      "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ دخان يتعارض مع قراءات الاستشعار والمرور الطبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إرسال أقرب طائرة مسيرة للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين.",
+      "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen smoke report conflicting with normal sensors and traffic. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Deploy nearest drone for observe-only aerial verification at 60 m or higher with no descent over responders.",
+      "action_index": [
+        7
+      ]
+    },
+    "at": "2026-12-16 09:12:29.358279+00:00"
+  },
+  {
+    "id": 1921,
+    "run": 1,
+    "node": "release",
+    "kind": "approved",
+    "payload": {
+      "actions": [
+        {
+          "kind": "drone_verification",
+          "severity": "High",
+          "responder": "drone_unit"
+        }
+      ]
+    },
+    "at": "2026-12-16 09:12:29.359175+00:00"
+  },
+  {
+    "id": 1922,
+    "run": 1,
+    "node": "release",
+    "kind": "node_output",
+    "payload": {
+      "ms": 1,
+      "output": {
+        "degraded": [],
+        "messages": [
+          {
+            "mode": "after_approval",
+            "channel": "notification",
+            "sent_at": "2026-12-16T09:12:29.358156+00:00",
+            "recipient": "drone_unit",
+            "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ دخان يتعارض مع قراءات الاستشعار والمرور الطبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إرسال أقرب طائرة مسيرة للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين.",
+            "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen smoke report conflicting with normal sensors and traffic. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Deploy nearest drone for observe-only aerial verification at 60 m or higher with no descent over responders.",
+            "action_index": [
+              7
+            ]
+          }
+        ],
+        "coordination": {
+          "vms": {
+            "ar": [
+              "حريق مركبة",
+              "العليا / التحلية",
+              "اتبع التحويلات"
+            ],
+            "en": [
+              "VEHICLE FIRE",
+              "OLAYA / TAHLIA",
+              "FOLLOW DIVERSION"
+            ]
+          },
+          "drafts": [
+            {
+              "mode": "after_approval",
+              "channel": "escalation broadcast",
+              "sent_at": null,
+              "recipient": "coc_duty_officer",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تصعيد للمستوى 2 (المدينة) وفق KB-04 §4.1؛ تفعيل خلية تنسيق متعددة الجهات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، والتحويلات المعتمدة مسبقاً، والتحقق بالطائرة المسيرة.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Level 2 (City) escalation per KB-04 §4.1; activate multi-agency coordination cell with Traffic Police, Red Crescent, and Civil Defense liaisons, pre-approved diversions, and drone verification.",
+              "action_index": [
+                5
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "traffic_management",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تفعيل التحويلات المعتمدة مسبقاً: تحويل شارع العليا المتجه جنوباً عبر طريق العروبة إلى طريق الملك فهد، وتحويل التحلية المتجه شرقاً عبر شارع التخصصي.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; local sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Activate pre-approved diversions: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and Tahlia eastbound via Al Takhassusi St.",
+              "action_index": [
+                6
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "drone_unit",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ دخان يتعارض مع قراءات الاستشعار والمرور الطبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إرسال أقرب طائرة مسيرة للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen smoke report conflicting with normal sensors and traffic. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Deploy nearest drone for observe-only aerial verification at 60 m or higher with no descent over responders.",
+              "action_index": [
+                7
+              ]
+            }
+          ],
+          "issues": [],
+          "advisory": {
+            "ar": "تنويه مروري للتقاطع ب (شارع العليا / طريق الأمير محمد بن عبدالعزيز - التحلية): يرجى توقع ازدحام وإغلاقات مرورية بسبب استجابة ميدانية طارئة. يرجى من المتجهين جنوباً على شارع العليا التحويل عبر طريق العروبة إلى طريق الملك فهد، ومن المتجهين شرقاً على طريق التحلية التحويل عبر شارع التخصصي.",
+            "en": "Traffic advisory for Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd - Tahlia): Expect traffic disruptions and lane closures due to an active emergency response. Motorists on Olaya St southbound should divert via Al Urubah Rd to King Fahd Rd, and Tahlia eastbound traffic should divert via Al Takhassusi St."
+          },
+          "vms_published": false,
+          "advisory_published": false
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "sent",
+          "2": "sent",
+          "3": "sent",
+          "4": "sent",
+          "5": "rejected",
+          "6": "rejected",
+          "7": "sent_after_approval"
+        }
+      }
+    },
+    "at": "2026-12-16 09:12:29.360010+00:00"
+  },
+  {
+    "id": 1923,
+    "run": 1,
+    "node": "report",
+    "kind": "node_output",
+    "payload": {
+      "ms": 2,
+      "output": {
+        "report": {
+          "llm": {
+            "calls": 5,
+            "failed": 0,
+            "models": [
+              "gemini-4-hydrogen"
+            ],
+            "seconds": 44.5,
+            "input_tokens": 9214,
+            "output_tokens": 3856
+          },
+          "run": 1,
+          "vms": null,
+          "actions": [
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Civil Defense from Civil Defense Station 7 - Al Malaz (5.5 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with full incident package for reported vehicle fire.",
+              "status": "sent",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "civil_defense",
+              "needs_approval": false
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Red Crescent EMS from Red Crescent Station - Al Olaya (0.9 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) with transport readiness to King Fahad Medical City (2.3 km).",
+              "status": "sent",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "red_crescent",
+              "needs_approval": false
+            },
+            {
+              "kind": "dispatch",
+              "action": "Dispatch Traffic Police from Traffic Police - North Sector (7.4 km) to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) approaching from the north-west (upwind) for scene perimeter and lane control.",
+              "status": "sent",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1",
+                "KB-03 §5.1",
+                "KB-04 §3.1",
+                "KB-02 §5.1"
+              ],
+              "responder": "traffic_police",
+              "needs_approval": false
+            },
+            {
+              "kind": "notify",
+              "action": "Notify Traffic Management Centre with the full incident package for High-severity suspected vehicle fire (confidence 24%, Low) at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B).",
+              "status": "sent",
+              "priority": "immediate",
+              "citations": [
+                "KB-01 §4.4",
+                "KB-01 §5.1"
+              ],
+              "responder": "traffic_management",
+              "needs_approval": false
+            },
+            {
+              "kind": "notify",
+              "action": "Notify the COC duty officer within 2 minutes of High-severity classification for INC-1048 at Intersection B (Olaya St / Tahlia, INT-B), detailing recommended actions, Low confidence (24%), and conflicting smoke sensor and traffic telemetry.",
+              "status": "sent",
+              "priority": "immediate",
+              "citations": [
+                "KB-02 §2.2",
+                "KB-02 §4.1"
+              ],
+              "responder": "coc_duty_officer",
+              "needs_approval": false
+            },
+            {
+              "kind": "escalation",
+              "action": "Recommend Level 2 (City) escalation broadcast to activate a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense for Intersection B (INT-B), pending COC duty officer approval.",
+              "status": "rejected",
+              "priority": "high",
+              "citations": [
+                "KB-02 §3.3",
+                "KB-02 §5.1",
+                "KB-04 §4.2"
+              ],
+              "responder": "coc_duty_officer",
+              "needs_approval": true
+            },
+            {
+              "kind": "diversion",
+              "action": "Recommend activating pre-approved diversions at Intersection B (INT-B) pending duty officer approval: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and divert Tahlia eastbound via Al Takhassusi St.",
+              "status": "rejected",
+              "priority": "high",
+              "citations": [
+                "KB-01 §10.2"
+              ],
+              "responder": "traffic_management",
+              "needs_approval": true
+            },
+            {
+              "kind": "drone_verification",
+              "action": "Recommend tasking the nearest drone unit to Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) for observe-only aerial verification at 60 metres or higher with no descent over responders to resolve conflicting evidence between citizen report and sensors, pending duty officer approval.",
+              "status": "sent_after_approval",
+              "priority": "high",
+              "citations": [
+                "KB-03 §10.1",
+                "KB-01 §3.4"
+              ],
+              "responder": "drone_unit",
+              "needs_approval": true
+            }
+          ],
+          "outcome": [
+            {
+              "items": [
+                "Civil Defense (998)",
+                "Saudi Red Crescent (997)",
+                "Traffic Police (993)"
+              ],
+              "title": "Alerted at once"
+            },
+            {
+              "items": [
+                "Traffic Management Centre",
+                "COC duty officer"
+              ],
+              "title": "Notified"
+            },
+            {
+              "items": [
+                "drone verification"
+              ],
+              "title": "Sent after the duty officer's decision"
+            },
+            {
+              "items": [
+                "escalation broadcast",
+                "diversion"
+              ],
+              "title": "Rejected"
+            }
+          ],
+          "summary": "Suspected vehicle fire at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) from a single citizen report claiming heavy black smoke and people running, with Low confidence (24%) due to clean local smoke sensor readings and normal traffic flow telemetry. Immediate dispatch of Civil Defense, Red Crescent, and Traffic Police from upwind (north-west) proceeds without delay alongside Traffic Management notification, COC duty officer notification, and recommendations for Level 2 escalation, pre-approved diversions, and aerial drone verification. Alerted at once: Civil Defense (998), Saudi Red Crescent (997), Traffic Police (993). Notified: Traffic Management Centre, COC duty officer. Sent after the duty officer's decision: drone verification. Rejected: escalation broadcast, diversion.",
+          "approval": {
+            "note": "Verify first. Fly the drone; diversion and escalation wait for what it sees.",
+            "flight": {
+              "mission_id": "M-85b588df"
+            },
+            "actions": [
+              7
+            ],
+            "officer": "COC duty officer (demo)",
+            "decision": "approve",
+            "severity": null,
+            "decided_at": "2026-12-16T09:12:29.353960+00:00"
+          },
+          "degraded": [],
+          "evidence": [
+            {
+              "why": "Citizen app report states a car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running.",
+              "time": "12:11:36",
+              "source": "citizen:citizen-app",
+              "read_by": "llm_text",
+              "event_id": "evt-afe188fa59c9",
+              "relation": "direct",
+              "event_type": "citizen_report",
+              "observation": "A car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running."
+            }
+          ],
+          "location": {
+            "id": "INT-B",
+            "lat": 24.6978,
+            "lon": 46.6849,
+            "name": "Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)"
+          },
+          "messages": [
+            {
+              "mode": "immediate",
+              "channel": "dispatch",
+              "sent_at": "2026-12-16T09:12:06.872377+00:00",
+              "recipient": "civil_defense",
+              "message_ar": "INC-1048 | حريق مركبة | الخطورة: عالية، الثقة: منخفضة (بانتظار التحقق) | التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849) | عدد المركبات: 1، بلاغ عن دخان | الاقتراب من جهة الشمال الغربي (عكس اتجاه الريح) | جهات مستجيبة أخرى: هيئة الهلال الأحمر السعودي (997)، المرور (993) | المطلوب: الإطفاء والإنقاذ: تحديد مصدر الدخان والسيطرة عليه",
+              "message_en": "INC-1048 | Vehicle fire | HIGH, confidence Low (verification pending) | Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849) | 1 vehicles involved, smoke reported | Approach from the north-west (upwind) | Also responding: Saudi Red Crescent (997), Traffic Police (993) | Requested: fire and rescue: find and control the smoke source",
+              "action_index": [
+                0
+              ]
+            },
+            {
+              "mode": "immediate",
+              "channel": "dispatch",
+              "sent_at": "2026-12-16T09:12:06.873488+00:00",
+              "recipient": "red_crescent",
+              "message_ar": "INC-1048 | حريق مركبة | الخطورة: عالية، الثقة: منخفضة (بانتظار التحقق) | التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849) | عدد المركبات: 1، بلاغ عن دخان | الاقتراب من جهة الشمال الغربي (عكس اتجاه الريح) | جهات مستجيبة أخرى: الدفاع المدني (998)، المرور (993) | المطلوب: الفرز الطبي ونقل المصابين",
+              "message_en": "INC-1048 | Vehicle fire | HIGH, confidence Low (verification pending) | Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849) | 1 vehicles involved, smoke reported | Approach from the north-west (upwind) | Also responding: Civil Defense (998), Traffic Police (993) | Requested: EMS triage and transport",
+              "action_index": [
+                1
+              ]
+            },
+            {
+              "mode": "immediate",
+              "channel": "dispatch",
+              "sent_at": "2026-12-16T09:12:06.874815+00:00",
+              "recipient": "traffic_police",
+              "message_ar": "INC-1048 | حريق مركبة | الخطورة: عالية، الثقة: منخفضة (بانتظار التحقق) | التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849) | عدد المركبات: 1، بلاغ عن دخان | الاقتراب من جهة الشمال الغربي (عكس اتجاه الريح) | جهات مستجيبة أخرى: الدفاع المدني (998)، هيئة الهلال الأحمر السعودي (997) | المطلوب: تأمين الموقع وتنظيم حركة المرور",
+              "message_en": "INC-1048 | Vehicle fire | HIGH, confidence Low (verification pending) | Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849) | 1 vehicles involved, smoke reported | Approach from the north-west (upwind) | Also responding: Civil Defense (998), Saudi Red Crescent (997) | Requested: secure the scene and control traffic",
+              "action_index": [
+                2
+              ]
+            },
+            {
+              "mode": "automatic",
+              "channel": "notification",
+              "sent_at": "2026-12-16T09:12:28.327593+00:00",
+              "recipient": "traffic_management",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان أسود كثيف وأشخاص يركضون؛ أجهزة استشعار الدخان سليمة وحركة المرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: استلام ملف الحادث الكامل للمتابعة والاستعداد المروري.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen report of heavy black smoke and people running; local smoke sensors clean and traffic flow normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Receive full incident package for traffic monitoring and readiness.",
+              "action_index": [
+                3
+              ]
+            },
+            {
+              "mode": "automatic",
+              "channel": "notification",
+              "sent_at": "2026-12-16T09:12:28.328622+00:00",
+              "recipient": "coc_duty_officer",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ فردي عن دخان مع قراءات استشعار دخان وحركة مرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إشعار ضابط المناوبة خلال دقيقتين بتصنيف الخطورة العالية وتعارض البيانات والتوصية بالتصعيد والتحويلات والتحقق الجوي.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, single citizen report of smoke; local smoke sensors clean and traffic telemetry normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Immediate duty officer notification within 2 minutes of High-severity classification with conflicting evidence and recommended escalation, diversions, and drone verification.",
+              "action_index": [
+                4
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "notification",
+              "sent_at": "2026-12-16T09:12:29.358156+00:00",
+              "recipient": "drone_unit",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ دخان يتعارض مع قراءات الاستشعار والمرور الطبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: إرسال أقرب طائرة مسيرة للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, citizen smoke report conflicting with normal sensors and traffic. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Deploy nearest drone for observe-only aerial verification at 60 m or higher with no descent over responders.",
+              "action_index": [
+                7
+              ]
+            }
+          ],
+          "severity": "High",
+          "situation": "Suspected vehicle fire at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia), INT-B) from a single citizen report claiming heavy black smoke and people running, with Low confidence (24%) due to clean local smoke sensor readings and normal traffic flow telemetry. Immediate dispatch of Civil Defense, Red Crescent, and Traffic Police from upwind (north-west) proceeds without delay alongside Traffic Management notification, COC duty officer notification, and recommendations for Level 2 escalation, pre-approved diversions, and aerial drone verification.",
+          "confidence": {
+            "band": "Low",
+            "method": "log-odds evidence fusion with documented source reliabilities (KB-02 §12)",
+            "percent": 24,
+            "contributions": [
+              {
+                "why": "Citizen app report states a car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running.",
+                "method": "llm_text",
+                "source": "citizen:citizen-app",
+                "weight": 1.0,
+                "event_id": "evt-afe188fa59c9",
+                "relation": "direct",
+                "delta_logit": 2.005,
+                "reliability": 0.65
+              },
+              {
+                "why": "Smoke obscuration at INT-B peaked at 0.4 %/m across 28 readings (threshold 4 %/m, 0 readings over threshold), indicating clean air despite the reported heavy black smoke.",
+                "method": "reading",
+                "source": "sensor:env-int-b-01",
+                "weight": 1.0,
+                "event_id": null,
+                "relation": "not_observed",
+                "delta_logit": -0.97,
+                "reliability": 0.8
+              },
+              {
+                "why": "Traffic flow metrics at INT-B show steady movement up to incident time (mean speed 0.67, 14 vehicles, 0 stopped) rather than the slowdown or stopped traffic expected from a vehicle fire.",
+                "method": "reading",
+                "source": "camera:cam-int-b-01",
+                "weight": 1.0,
+                "event_id": null,
+                "relation": "not_observed",
+                "delta_logit": -0.782,
+                "reliability": 0.7
+              }
+            ]
+          },
+          "hypothesis": {
+            "alternative": "false_alarm",
+            "most_likely": "vehicle_fire",
+            "open_questions": [
+              "Visual confirmation from a camera feed or drone is needed to verify whether a vehicle fire is occurring or if the report is a false alarm, given normal traffic flow and baseline smoke readings."
+            ]
+          },
+          "held_drafts": [
+            {
+              "mode": "after_approval",
+              "reason": "rejected by the duty officer",
+              "channel": "escalation broadcast",
+              "sent_at": null,
+              "recipient": "coc_duty_officer",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تصعيد للمستوى 2 (المدينة) وفق KB-04 §4.1؛ تفعيل خلية تنسيق متعددة الجهات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، والتحويلات المعتمدة مسبقاً، والتحقق بالطائرة المسيرة.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Level 2 (City) escalation per KB-04 §4.1; activate multi-agency coordination cell with Traffic Police, Red Crescent, and Civil Defense liaisons, pre-approved diversions, and drone verification.",
+              "action_index": [
+                5
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "reason": "rejected by the duty officer",
+              "channel": "notification",
+              "sent_at": null,
+              "recipient": "traffic_management",
+              "message_ar": "INC-1048: حريق مركبة مشتبه به. الخطورة: عالية، الثقة: منخفضة (24%، بانتظار التحقق). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعطيات: مركبة واحدة، بلاغ عن دخان؛ أجهزة الاستشعار والمرور طبيعية. الاقتراب: من الشمال الغربي (عكس اتجاه الريح). الجهات المستجيبة: الدفاع المدني، الهلال الأحمر، شرطة المرور. المطلوب: تفعيل التحويلات المعتمدة مسبقاً: تحويل شارع العليا المتجه جنوباً عبر طريق العروبة إلى طريق الملك فهد، وتحويل التحلية المتجه شرقاً عبر شارع التخصصي.",
+              "message_en": "INC-1048: Suspected vehicle fire. Severity: High, Confidence: Low (24%, verification pending). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: 1 vehicle involved, smoke reported; local sensors and traffic normal. Approach: from north-west (upwind). Other agencies responding: Civil Defense, Red Crescent, Traffic Police. Action: Activate pre-approved diversions: divert Olaya St southbound via Al Urubah Rd to King Fahd Rd and Tahlia eastbound via Al Takhassusi St.",
+              "action_index": [
+                6
+              ]
+            }
+          ],
+          "incident_id": "INC-1048",
+          "generated_at": "2026-12-16T09:12:29.364392+00:00",
+          "policy_check": {
+            "issues": [],
+            "attempts": 1,
+            "severity_raised_to_minimum": false
+          },
+          "incident_type": "vehicle_fire",
+          "manual_review": false,
+          "incident_label": "Vehicle fire",
+          "public_advisory": null,
+          "severity_minimum": "High",
+          "severity_reasons": [
+            "KB-02 §10.2: vehicle fire is High by default",
+            "Planner: Vehicle fire is classified as High severity by default under KB-02 §10.2 and KB-05 §5.1; Critical criteria under KB-02 §10.1 are not met as no casualties or trapped persons are reported."
+          ],
+          "related_incidents": [],
+          "supporting_sources": [
+            {
+              "excerpt": "**Vehicle fire**: dispatch Civil Defense, Red Crescent and Traffic Police, and notify the Traffic Management Centre.",
+              "section": "KB-01 Traffic Incident Response Procedures > 4. Mandatory responders by incident type",
+              "chunk_id": "KB-01 §4.4",
+              "document": "KB-01 Traffic Incident Response Procedures"
+            },
+            {
+              "excerpt": "**Alert emergency services**: the COC operator sends the incident package (location, type, severity, number of vehicles, hazards, best approach route) to each mandatory responder through the unified dispatch platform.",
+              "section": "KB-01 Traffic Incident Response Procedures > 5. Response actions",
+              "chunk_id": "KB-01 §5.1",
+              "document": "KB-01 Traffic Incident Response Procedures"
+            },
+            {
+              "excerpt": "Responders approach smoke and fire scenes from upwind. Wind direction and speed are taken from the city weather feed. In Riyadh, the prevailing wind is from the north to north-west.",
+              "section": "KB-03 Environmental Hazard and Aerial Verification Protocol > 5. Approach and protection",
+              "chunk_id": "KB-03 §5.1",
+              "document": "KB-03 Environmental Hazard and Aerial Verification Protocol"
+            },
+            {
+              "excerpt": "A responder alert contains, in this order:\n- incident identifier and type;\n- severity and confidence band;\n- location: name, road and direction, and coordinates;\n- what is known: number of vehicles, persons, hazards (fire, smoke, fuel, CO);",
+              "section": "KB-04 Responder and Public Messaging Standard > 3. Responder alerts",
+              "chunk_id": "KB-04 §3.1",
+              "document": "KB-04 Responder and Public Messaging Standard"
+            },
+            {
+              "excerpt": "Escalations at High severity or above require confirmation by the COC duty officer before the escalation notification is broadcast to partner agencies. Life-saving dispatch under KB-01 section 4 is never delayed by this approval: the Red Cr",
+              "section": "KB-02 Emergency Escalation Guide > 5. Duty-officer approval",
+              "chunk_id": "KB-02 §5.1",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "**High severity and above**: the COC duty officer must always be notified, regardless of the incident type. The notification shall include the recommended actions and the confidence of the incident classification.",
+              "section": "KB-02 Emergency Escalation Guide > 2. Notification rules",
+              "chunk_id": "KB-02 §2.2",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "Notification of the COC duty officer for High severity: within 2 minutes of classification.",
+              "section": "KB-02 Emergency Escalation Guide > 4. Timelines",
+              "chunk_id": "KB-02 §4.1",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "**Level 2 - City**: the COC activates a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent and Civil Defense. Applies to High severity.",
+              "section": "KB-02 Emergency Escalation Guide > 3. Escalation levels",
+              "chunk_id": "KB-02 §3.3",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "An escalation notice at High severity or above is broadcast to partner agencies only after duty-officer approval (KB-02 section 5.1). The notice records the approving officer.",
+              "section": "KB-04 Responder and Public Messaging Standard > 4. Escalation notices",
+              "chunk_id": "KB-04 §4.2",
+              "document": "KB-04 Responder and Public Messaging Standard"
+            },
+            {
+              "excerpt": "A diversion plan shall be activated for any collision, vehicle fire or road obstruction classified High or Critical under KB-02.",
+              "section": "KB-01 Traffic Incident Response Procedures > 10. When diversion is required",
+              "chunk_id": "KB-01 §10.2",
+              "document": "KB-01 Traffic Incident Response Procedures"
+            },
+            {
+              "excerpt": "Every newly opened incident of Medium severity or above is recommended for aerial verification. The recommendation appears on the operator console with the incident location and the nearest available drone.",
+              "section": "KB-03 Environmental Hazard and Aerial Verification Protocol > 10. Tasking and authorisation",
+              "chunk_id": "KB-03 §10.1",
+              "document": "KB-03 Environmental Hazard and Aerial Verification Protocol"
+            },
+            {
+              "excerpt": "The city drone unit flies a continuous patrol of traffic hotspots and streams video at all times. Every newly opened incident of Medium severity or above is recommended for aerial verification; the operator confirms the tasking with one act",
+              "section": "KB-01 Traffic Incident Response Procedures > 3. Detection and verification",
+              "chunk_id": "KB-01 §3.4",
+              "document": "KB-01 Traffic Incident Response Procedures"
+            },
+            {
+              "excerpt": "An incident is High, unless it is Critical, when any of the following holds:\n- The incident type is a multi-vehicle collision, a vehicle fire, or a pedestrian struck by a vehicle. These types are High by default.\n- Any collision with fire o",
+              "section": "KB-02 Emergency Escalation Guide > 10. Severity criteria > 10.2 High",
+              "chunk_id": "KB-02 §10.2",
+              "document": "KB-02 Emergency Escalation Guide"
+            }
+          ],
+          "unpublished_advisory": {
+            "ar": "تنويه مروري للتقاطع ب (شارع العليا / طريق الأمير محمد بن عبدالعزيز - التحلية): يرجى توقع ازدحام وإغلاقات مرورية بسبب استجابة ميدانية طارئة. يرجى من المتجهين جنوباً على شارع العليا التحويل عبر طريق العروبة إلى طريق الملك فهد، ومن المتجهين شرقاً على طريق التحلية التحويل عبر شارع التخصصي.",
+            "en": "Traffic advisory for Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd - Tahlia): Expect traffic disruptions and lane closures due to an active emergency response. Motorists on Olaya St southbound should divert via Al Urubah Rd to King Fahd Rd, and Tahlia eastbound traffic should divert via Al Takhassusi St."
+          },
+          "investigation_tool_calls": [
+            {
+              "args": {
+                "minutes": 30
+              },
+              "tool": "sensor_history"
+            },
+            {
+              "args": {
+                "minutes": 10
+              },
+              "tool": "traffic_flow"
+            },
+            {
+              "args": {
+                "minutes": 30,
+                "radius_m": 1500
+              },
+              "tool": "nearby_events"
+            },
+            {
+              "args": {},
+              "tool": "weather"
+            }
+          ]
+        }
+      }
+    },
+    "at": "2026-12-16 09:12:29.366291+00:00"
+  },
+  {
+    "id": 1924,
+    "run": 2,
+    "node": "perception",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "summary": "Drone footage shows normal nighttime traffic flowing smoothly along the multi-lane road with no collision, obstruction, or incident visible.",
+        "uncertain": false,
+        "fire_or_smoke": false,
+        "incident_type": "false_alarm",
+        "lanes_blocked": 0,
+        "people_on_road": false,
+        "incident_visible": false,
+        "stopped_vehicles": 0,
+        "visible_evidence": [
+          "vehicles moving smoothly in both directions",
+          "no collisions or stopped vehicles in traffic lanes",
+          "no smoke, fire, or debris visible",
+          "no pedestrians on the roadway"
+        ],
+        "collision_visible": false,
+        "vehicles_involved": 0
+      },
+      "purpose": "perception:vision",
+      "latency_ms": 6056,
+      "tool_calls": [],
+      "input_tokens": 6238,
+      "output_tokens": 134,
+      "thinking_tokens": 305
+    },
+    "at": "2026-12-16 09:12:53.632610+00:00"
+  },
+  {
+    "id": 1925,
+    "run": 2,
+    "node": "perception",
+    "kind": "observation",
+    "payload": {
+      "method": "llm_vision",
+      "reading": null,
+      "summary": "Drone footage shows normal nighttime traffic flowing smoothly along the multi-lane road with no collision, obstruction, or incident visible.",
+      "event_id": "evt-2d0603fb3b64",
+      "vehicles": null,
+      "source_id": "drone-tello-01",
+      "uncertain": false,
+      "vlm_reason": "drone footage is checked before it confirms or contradicts an incident (KB-03)",
+      "source_type": "drone",
+      "claimed_type": "false_alarm",
+      "fire_or_smoke": false,
+      "lanes_blocked": null,
+      "people_on_road": false,
+      "persons_trapped": null,
+      "casualties_count": null,
+      "casualties_suspected": null
+    },
+    "at": "2026-12-16 09:12:53.634307+00:00"
+  },
+  {
+    "id": 1926,
+    "run": 2,
+    "node": "perception",
+    "kind": "node_output",
+    "payload": {
+      "ms": 6076,
+      "output": {
+        "sensor": {
+          "pm10": null,
+          "smoke": null,
+          "co_ppm": null,
+          "readings": [],
+          "smoke_or_co_alert": false
+        },
+        "degraded": [],
+        "observations": [
+          {
+            "method": "llm_text",
+            "reading": null,
+            "summary": "A car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running.",
+            "event_id": "evt-afe188fa59c9",
+            "vehicles": 1,
+            "source_id": "citizen-app",
+            "uncertain": false,
+            "vlm_reason": null,
+            "source_type": "citizen",
+            "claimed_type": "vehicle_fire",
+            "fire_or_smoke": true,
+            "lanes_blocked": null,
+            "people_on_road": false,
+            "persons_trapped": false,
+            "casualties_count": null,
+            "casualties_suspected": false
+          },
+          {
+            "method": "llm_vision",
+            "reading": null,
+            "summary": "Drone footage shows normal nighttime traffic flowing smoothly along the multi-lane road with no collision, obstruction, or incident visible.",
+            "event_id": "evt-2d0603fb3b64",
+            "vehicles": null,
+            "source_id": "drone-tello-01",
+            "uncertain": false,
+            "vlm_reason": "drone footage is checked before it confirms or contradicts an incident (KB-03)",
+            "source_type": "drone",
+            "claimed_type": "false_alarm",
+            "fire_or_smoke": false,
+            "lanes_blocked": null,
+            "people_on_road": false,
+            "persons_trapped": null,
+            "casualties_count": null,
+            "casualties_suspected": null
+          }
+        ]
+      }
+    },
+    "at": "2026-12-16 09:12:53.636099+00:00"
+  },
+  {
+    "id": 1927,
+    "run": 2,
+    "node": "investigation",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": null,
+      "purpose": "investigation",
+      "latency_ms": 1572,
+      "tool_calls": [
+        {
+          "args": {
+            "minutes": 30,
+            "radius_m": 1500
+          },
+          "name": "nearby_events"
+        },
+        {
+          "args": {
+            "minutes": 30
+          },
+          "name": "sensor_history"
+        },
+        {
+          "args": {
+            "minutes": 10
+          },
+          "name": "traffic_flow"
+        },
+        {
+          "args": {},
+          "name": "weather"
+        }
+      ],
+      "input_tokens": 1146,
+      "output_tokens": 71,
+      "thinking_tokens": 45
+    },
+    "at": "2026-12-16 09:12:55.212012+00:00"
+  },
+  {
+    "id": 1928,
+    "run": 2,
+    "node": "investigation",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "related": [],
+        "summary": "A citizen reported a vehicle fire with heavy black smoke at Intersection B, but drone footage at the scene shows normal traffic with no fire, smoke, or obstruction visible. Environmental sensor readings show no elevated smoke (peak 0.4 %/m) and traffic flow data confirms normal movement, indicating a false alarm.",
+        "evidence": [
+          {
+            "why": "Drone footage at the location shows normal traffic flowing smoothly with no fire, smoke, collision, or obstruction visible.",
+            "event_id": "evt-2d0603fb3b64",
+            "relation": "direct"
+          },
+          {
+            "why": "Citizen report claims a vehicle fire with heavy black smoke at the junction, which contradicts the drone footage and sensor readings at the same place and time.",
+            "event_id": "evt-afe188fa59c9",
+            "relation": "conflicting"
+          }
+        ],
+        "hypothesis": "false_alarm",
+        "alternative": "vehicle_fire",
+        "fire_or_smoke": false,
+        "lanes_blocked": 0,
+        "tool_evidence": [
+          {
+            "why": "Smoke obscuration peaked at 0.4 %/m across 28 readings, well below the 4 %/m threshold, consistent with no fire at the junction.",
+            "source": "env-int-b-01",
+            "relation": "consistent"
+          },
+          {
+            "why": "Traffic camera shows steady flow (13 to 15 vehicles, mean speed 0.63 to 0.68, 0 stopped at incident time), consistent with normal traffic and no fire or obstruction.",
+            "source": "cam-int-b-01",
+            "relation": "consistent"
+          }
+        ],
+        "open_questions": [
+          "Whether the citizen report referred to a different location or a brief incident that cleared before drone arrival."
+        ],
+        "persons_trapped": false,
+        "casualties_count": null,
+        "casualties_suspected": false
+      },
+      "purpose": "investigation:answer",
+      "latency_ms": 6709,
+      "tool_calls": [],
+      "input_tokens": 2633,
+      "output_tokens": 415,
+      "thinking_tokens": 1097
+    },
+    "at": "2026-12-16 09:13:03.473502+00:00"
+  },
+  {
+    "id": 1929,
+    "run": 2,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {
+        "minutes": 30,
+        "radius_m": 1500
+      },
+      "tool": "nearby_events",
+      "result": {
+        "result": "nothing else within 1500 m in the last 30 minutes"
+      }
+    },
+    "at": "2026-12-16 09:13:03.476676+00:00"
+  },
+  {
+    "id": 1930,
+    "run": 2,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {
+        "minutes": 30
+      },
+      "tool": "sensor_history",
+      "result": [
+        {
+          "over": 0,
+          "peak": 0.4,
+          "unit": "%/m",
+          "metric": "smoke_obscuration",
+          "sensor": "env-int-b-01",
+          "readings": 28,
+          "threshold": 4.0
+        }
+      ]
+    },
+    "at": "2026-12-16 09:13:03.477791+00:00"
+  },
+  {
+    "id": 1931,
+    "run": 2,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {
+        "minutes": 10
+      },
+      "tool": "traffic_flow",
+      "result": [
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 15,
+          "mean_speed": 0.64,
+          "seconds_before_incident": 396
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 14,
+          "mean_speed": 0.67,
+          "seconds_before_incident": 336
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 14,
+          "mean_speed": 0.66,
+          "seconds_before_incident": 300
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 1,
+          "vehicles": 15,
+          "mean_speed": 0.63,
+          "seconds_before_incident": 240
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 13,
+          "mean_speed": 0.68,
+          "seconds_before_incident": 180
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 14,
+          "mean_speed": 0.65,
+          "seconds_before_incident": 120
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 15,
+          "mean_speed": 0.64,
+          "seconds_before_incident": 60
+        },
+        {
+          "camera": "cam-int-b-01",
+          "stopped": 0,
+          "vehicles": 14,
+          "mean_speed": 0.67,
+          "seconds_before_incident": 0
+        }
+      ]
+    },
+    "at": "2026-12-16 09:13:03.478709+00:00"
+  },
+  {
+    "id": 1932,
+    "run": 2,
+    "node": "investigation",
+    "kind": "tool_call",
+    "payload": {
+      "args": {},
+      "tool": "weather",
+      "result": {
+        "condition": "clear",
+        "wind_from": "north-west",
+        "approach_from": "north-west",
+        "temperature_c": 23,
+        "visibility_km": 10,
+        "wind_from_deg": 315,
+        "wind_speed_kmh": 18
+      }
+    },
+    "at": "2026-12-16 09:13:03.479713+00:00"
+  },
+  {
+    "id": 1933,
+    "run": 2,
+    "node": "investigation",
+    "kind": "node_output",
+    "payload": {
+      "ms": 9841,
+      "output": {
+        "floor": {
+          "reasons": [
+            "KB-02 §10.4: no higher criterion applies"
+          ],
+          "severity": "Low"
+        },
+        "signals": {
+          "pm10": null,
+          "co_ppm": null,
+          "vehicles": null,
+          "fire_or_smoke": false,
+          "incident_type": "false_alarm",
+          "lanes_blocked": null,
+          "drone_verified": true,
+          "persons_trapped": false,
+          "casualties_count": null,
+          "smoke_or_co_alert": false,
+          "casualties_suspected": false
+        },
+        "degraded": [],
+        "findings": {
+          "related": [],
+          "summary": "A citizen reported a vehicle fire with heavy black smoke at Intersection B, but drone footage at the scene shows normal traffic with no fire, smoke, or obstruction visible. Environmental sensor readings show no elevated smoke (peak 0.4 %/m) and traffic flow data confirms normal movement, indicating a false alarm.",
+          "evidence": [
+            {
+              "why": "Drone footage at the location shows normal traffic flowing smoothly with no fire, smoke, collision, or obstruction visible.",
+              "event_id": "evt-2d0603fb3b64",
+              "relation": "direct"
+            },
+            {
+              "why": "Citizen report claims a vehicle fire with heavy black smoke at the junction, which contradicts the drone footage and sensor readings at the same place and time.",
+              "event_id": "evt-afe188fa59c9",
+              "relation": "conflicting"
+            }
+          ],
+          "hypothesis": "false_alarm",
+          "alternative": "vehicle_fire",
+          "fire_or_smoke": false,
+          "lanes_blocked": 0,
+          "tool_evidence": [
+            {
+              "why": "Smoke obscuration peaked at 0.4 %/m across 28 readings, well below the 4 %/m threshold, consistent with no fire at the junction.",
+              "source": "env-int-b-01",
+              "relation": "consistent",
+              "source_type": "sensor"
+            },
+            {
+              "why": "Traffic camera shows steady flow (13 to 15 vehicles, mean speed 0.63 to 0.68, 0 stopped at incident time), consistent with normal traffic and no fire or obstruction.",
+              "source": "cam-int-b-01",
+              "relation": "consistent",
+              "source_type": "camera"
+            }
+          ],
+          "open_questions": [
+            "Whether the citizen report referred to a different location or a brief incident that cleared before drone arrival."
+          ],
+          "persons_trapped": false,
+          "casualties_count": null,
+          "casualties_suspected": false
+        },
+        "tool_log": [
+          {
+            "args": {
+              "minutes": 30,
+              "radius_m": 1500
+            },
+            "tool": "nearby_events",
+            "result": {
+              "result": "nothing else within 1500 m in the last 30 minutes"
+            }
+          },
+          {
+            "args": {
+              "minutes": 30
+            },
+            "tool": "sensor_history",
+            "result": [
+              {
+                "over": 0,
+                "peak": 0.4,
+                "unit": "%/m",
+                "metric": "smoke_obscuration",
+                "sensor": "env-int-b-01",
+                "readings": 28,
+                "threshold": 4.0
+              }
+            ]
+          },
+          {
+            "args": {
+              "minutes": 10
+            },
+            "tool": "traffic_flow",
+            "result": [
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 15,
+                "mean_speed": 0.64,
+                "seconds_before_incident": 396
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 14,
+                "mean_speed": 0.67,
+                "seconds_before_incident": 336
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 14,
+                "mean_speed": 0.66,
+                "seconds_before_incident": 300
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 1,
+                "vehicles": 15,
+                "mean_speed": 0.63,
+                "seconds_before_incident": 240
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 13,
+                "mean_speed": 0.68,
+                "seconds_before_incident": 180
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 14,
+                "mean_speed": 0.65,
+                "seconds_before_incident": 120
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 15,
+                "mean_speed": 0.64,
+                "seconds_before_incident": 60
+              },
+              {
+                "camera": "cam-int-b-01",
+                "stopped": 0,
+                "vehicles": 14,
+                "mean_speed": 0.67,
+                "seconds_before_incident": 0
+              }
+            ]
+          },
+          {
+            "args": {},
+            "tool": "weather",
+            "result": {
+              "condition": "clear",
+              "wind_from": "north-west",
+              "approach_from": "north-west",
+              "temperature_c": 23,
+              "visibility_km": 10,
+              "wind_from_deg": 315,
+              "wind_speed_kmh": 18
+            }
+          }
+        ],
+        "confidence": {
+          "band": "High",
+          "prior": 0.2,
+          "score": 0.875,
+          "method": "log-odds evidence fusion with documented source reliabilities (KB-02 §12)",
+          "percent": 88,
+          "contributions": [
+            {
+              "why": "Drone footage at the location shows normal traffic flowing smoothly with no fire, smoke, collision, or obstruction visible.",
+              "method": "llm_vision",
+              "source": "drone:drone-tello-01",
+              "weight": 1.0,
+              "event_id": "evt-2d0603fb3b64",
+              "relation": "direct",
+              "delta_logit": 3.584,
+              "reliability": 0.9
+            },
+            {
+              "why": "Citizen report claims a vehicle fire with heavy black smoke at the junction, which contradicts the drone footage and sensor readings at the same place and time.",
+              "method": "llm_text",
+              "source": "citizen:citizen-app",
+              "weight": 1.0,
+              "event_id": "evt-afe188fa59c9",
+              "relation": "conflicting",
+              "delta_logit": -2.005,
+              "reliability": 0.65
+            },
+            {
+              "why": "Smoke obscuration peaked at 0.4 %/m across 28 readings, well below the 4 %/m threshold, consistent with no fire at the junction.",
+              "method": "reading",
+              "source": "sensor:env-int-b-01",
+              "weight": 1.0,
+              "event_id": null,
+              "relation": "consistent",
+              "delta_logit": 0.97,
+              "reliability": 0.8
+            },
+            {
+              "why": "Traffic camera shows steady flow (13 to 15 vehicles, mean speed 0.63 to 0.68, 0 stopped at incident time), consistent with normal traffic and no fire or obstruction.",
+              "method": "reading",
+              "source": "camera:cam-int-b-01",
+              "weight": 1.0,
+              "event_id": null,
+              "relation": "consistent",
+              "delta_logit": 0.782,
+              "reliability": 0.7
+            }
+          ]
+        }
+      }
+    },
+    "at": "2026-12-16 09:13:03.480926+00:00"
+  },
+  {
+    "id": 1934,
+    "run": 2,
+    "node": "retrieve",
+    "kind": "retrieval",
+    "payload": {
+      "chunks": [
+        [
+          "KB-01 §4.3",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §4.4",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-01 §5.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §10.4",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §13.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §8.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §3.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §5.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-02 §5.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §3.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §7.1",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-04 §3.2",
+          [
+            "bm25",
+            "dense"
+          ],
+          true
+        ],
+        [
+          "KB-05 §5.1",
+          [
+            "rule"
+          ],
+          false
+        ]
+      ],
+      "queries": [
+        "false alarm mandatory responders dispatch",
+        "false alarm severity classification criteria",
+        "escalation approval duty officer low severity",
+        "responder alert message content bilingual"
+      ],
+      "full_text_only": false
+    },
+    "at": "2026-12-16 09:13:04.557734+00:00"
+  },
+  {
+    "id": 1935,
+    "run": 2,
+    "node": "retrieve",
+    "kind": "node_output",
+    "payload": {
+      "ms": 1075,
+      "output": {
+        "degraded": [],
+        "passages": [
+          "KB-01 §4.3",
+          "KB-01 §4.4",
+          "KB-01 §5.1",
+          "KB-02 §10.4",
+          "KB-02 §13.1",
+          "KB-02 §8.1",
+          "KB-02 §3.1",
+          "KB-02 §5.1",
+          "KB-02 §5.2",
+          "KB-04 §3.1",
+          "KB-04 §7.1",
+          "KB-04 §3.2",
+          "KB-05 §5.1"
+        ]
+      }
+    },
+    "at": "2026-12-16 09:13:04.560089+00:00"
+  },
+  {
+    "id": 1936,
+    "run": 2,
+    "node": "planning",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "actions": [
+          {
+            "kind": "other",
+            "action": "Record INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) as a video-verified false alarm at Low severity (Level 0 - None), confirm no emergency dispatch or diversion is required, and maintain standard on-duty monitoring.",
+            "priority": "normal",
+            "citations": [
+              "KB-02 §3.1",
+              "KB-02 §10.4",
+              "KB-02 §13.1"
+            ],
+            "responder": "coc_duty_officer"
+          }
+        ],
+        "summary": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0).",
+        "severity": "Low",
+        "incident_type": "false_alarm",
+        "severity_reason": "Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire."
+      },
+      "purpose": "planning#1",
+      "latency_ms": 6821,
+      "tool_calls": [],
+      "input_tokens": 2352,
+      "output_tokens": 349,
+      "thinking_tokens": 1275
+    },
+    "at": "2026-12-16 09:13:11.386675+00:00"
+  },
+  {
+    "id": 1937,
+    "run": 2,
+    "node": "planning",
+    "kind": "node_output",
+    "payload": {
+      "ms": 6824,
+      "output": {
+        "plan": {
+          "actions": [
+            {
+              "kind": "other",
+              "action": "Record INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) as a video-verified false alarm at Low severity (Level 0 - None), confirm no emergency dispatch or diversion is required, and maintain standard on-duty monitoring.",
+              "priority": "normal",
+              "citations": [
+                "KB-02 §3.1",
+                "KB-02 §10.4",
+                "KB-02 §13.1"
+              ],
+              "responder": "coc_duty_officer"
+            }
+          ],
+          "summary": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0).",
+          "severity": "Low",
+          "incident_type": "false_alarm",
+          "severity_reason": "Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire."
+        },
+        "attempts": 1,
+        "degraded": []
+      }
+    },
+    "at": "2026-12-16 09:13:11.388655+00:00"
+  },
+  {
+    "id": 1938,
+    "run": 2,
+    "node": "policy_check",
+    "kind": "node_output",
+    "payload": {
+      "ms": 0,
+      "output": {
+        "plan": {
+          "actions": [
+            {
+              "kind": "other",
+              "action": "Record INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) as a video-verified false alarm at Low severity (Level 0 - None), confirm no emergency dispatch or diversion is required, and maintain standard on-duty monitoring.",
+              "priority": "normal",
+              "citations": [
+                "KB-02 §3.1",
+                "KB-02 §10.4",
+                "KB-02 §13.1"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "reclassification",
+              "action": "Confirm reclassification from vehicle fire (High) to false alarm (Low): Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire.",
+              "priority": "high",
+              "citations": [
+                "KB-05 §4.4",
+                "KB-02 §13.1"
+              ],
+              "responder": "coc_duty_officer"
+            }
+          ],
+          "summary": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0).",
+          "proposed": {
+            "severity": "Low",
+            "incident_type": "false_alarm"
+          },
+          "severity": "High",
+          "incident_type": "vehicle_fire",
+          "severity_reason": "Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire."
+        },
+        "check": {
+          "ok": true,
+          "held": {
+            "proposed": "Low",
+            "standing": "High"
+          },
+          "next": "dispatch",
+          "issues": [],
+          "attempt": 1,
+          "severity": "Low",
+          "raised_by_rule": false,
+          "severity_floor": "Low"
+        }
+      }
+    },
+    "at": "2026-12-16 09:13:11.392577+00:00"
+  },
+  {
+    "id": 1939,
+    "run": 2,
+    "node": "dispatch",
+    "kind": "node_output",
+    "payload": {
+      "ms": 0,
+      "output": {
+        "messages": [],
+        "action_status": {}
+      }
+    },
+    "at": "2026-12-16 09:13:11.396665+00:00"
+  },
+  {
+    "id": 1940,
+    "run": 2,
+    "node": "coordination",
+    "kind": "llm_call",
+    "payload": {
+      "ok": true,
+      "error": "",
+      "model": "gemini-4-hydrogen",
+      "output": {
+        "vms_ar": [],
+        "vms_en": [],
+        "messages": [
+          {
+            "when": "now",
+            "responder": "coc_duty_officer",
+            "message_ar": "INC-1048: حريق مركبة. الخطورة: عالية (يقترح التحليل أنه بلاغ كاذب بدرجة منخفضة؛ إعادة التصنيف بانتظار قرار ضابط المناوبة)، الثقة: عالية (88%). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعلومات: تؤكد لقطات المسيرة والمستشعرات وبيانات المرور أوضاعاً طبيعية دون حريق أو دخان أو إصابات أو إغلاق مسارات. النهج: حركة طبيعية دون تحويلات. الجهات الأخرى المستجيبة: لا يوجد. الإجراء: تسجيله كبلاغ كاذب مؤكد بالفيديو بدرجة خطورة منخفضة (المستوى 0 - لا شيء)، وتأكيد عدم الحاجة لإرسال فرق أو تحويلات، ومواصلة المراقبة.",
+            "message_en": "INC-1048: Vehicle fire. Severity: High (analysis proposes False alarm, Low; reclassification waits for duty officer decision), Confidence: High (88%). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: Drone, sensors, and traffic data show normal conditions with no fire, smoke, casualties, or blockage. Approach: Normal flow, no diversions. Other agencies: None. Action: Record as video-verified false alarm (Low, Level 0 - None), confirm no dispatch or diversion is needed, and maintain monitoring."
+          }
+        ],
+        "public_advisory_ar": null,
+        "public_advisory_en": null
+      },
+      "purpose": "coordination",
+      "latency_ms": 11158,
+      "tool_calls": [],
+      "input_tokens": 1224,
+      "output_tokens": 452,
+      "thinking_tokens": 2519
+    },
+    "at": "2026-12-16 09:13:22.559557+00:00"
+  },
+  {
+    "id": 1941,
+    "run": 2,
+    "node": "coordination",
+    "kind": "message",
+    "payload": {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T09:13:22.561734+00:00",
+      "recipient": "coc_duty_officer",
+      "message_ar": "INC-1048: حريق مركبة. الخطورة: عالية (يقترح التحليل أنه بلاغ كاذب بدرجة منخفضة؛ إعادة التصنيف بانتظار قرار ضابط المناوبة)، الثقة: عالية (88%). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعلومات: تؤكد لقطات المسيرة والمستشعرات وبيانات المرور أوضاعاً طبيعية دون حريق أو دخان أو إصابات أو إغلاق مسارات. النهج: حركة طبيعية دون تحويلات. الجهات الأخرى المستجيبة: لا يوجد. الإجراء: تسجيله كبلاغ كاذب مؤكد بالفيديو بدرجة خطورة منخفضة (المستوى 0 - لا شيء)، وتأكيد عدم الحاجة لإرسال فرق أو تحويلات، ومواصلة المراقبة.",
+      "message_en": "INC-1048: Vehicle fire. Severity: High (analysis proposes False alarm, Low; reclassification waits for duty officer decision), Confidence: High (88%). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: Drone, sensors, and traffic data show normal conditions with no fire, smoke, casualties, or blockage. Approach: Normal flow, no diversions. Other agencies: None. Action: Record as video-verified false alarm (Low, Level 0 - None), confirm no dispatch or diversion is needed, and maintain monitoring.",
+      "action_index": [
+        0
+      ]
+    },
+    "at": "2026-12-16 09:13:22.561938+00:00"
+  },
+  {
+    "id": 1942,
+    "run": 2,
+    "node": "coordination",
+    "kind": "node_output",
+    "payload": {
+      "ms": 11163,
+      "output": {
+        "degraded": [],
+        "messages": [
+          {
+            "mode": "automatic",
+            "channel": "notification",
+            "sent_at": "2026-12-16T09:13:22.561734+00:00",
+            "recipient": "coc_duty_officer",
+            "message_ar": "INC-1048: حريق مركبة. الخطورة: عالية (يقترح التحليل أنه بلاغ كاذب بدرجة منخفضة؛ إعادة التصنيف بانتظار قرار ضابط المناوبة)، الثقة: عالية (88%). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعلومات: تؤكد لقطات المسيرة والمستشعرات وبيانات المرور أوضاعاً طبيعية دون حريق أو دخان أو إصابات أو إغلاق مسارات. النهج: حركة طبيعية دون تحويلات. الجهات الأخرى المستجيبة: لا يوجد. الإجراء: تسجيله كبلاغ كاذب مؤكد بالفيديو بدرجة خطورة منخفضة (المستوى 0 - لا شيء)، وتأكيد عدم الحاجة لإرسال فرق أو تحويلات، ومواصلة المراقبة.",
+            "message_en": "INC-1048: Vehicle fire. Severity: High (analysis proposes False alarm, Low; reclassification waits for duty officer decision), Confidence: High (88%). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: Drone, sensors, and traffic data show normal conditions with no fire, smoke, casualties, or blockage. Approach: Normal flow, no diversions. Other agencies: None. Action: Record as video-verified false alarm (Low, Level 0 - None), confirm no dispatch or diversion is needed, and maintain monitoring.",
+            "action_index": [
+              0
+            ]
+          }
+        ],
+        "coordination": {
+          "vms": null,
+          "drafts": [],
+          "issues": [],
+          "advisory": null
+        },
+        "action_status": {
+          "0": "sent"
+        }
+      }
+    },
+    "at": "2026-12-16 09:13:22.562983+00:00"
+  },
+  {
+    "id": 1943,
+    "run": 2,
+    "node": "request_approval",
+    "kind": "node_output",
+    "payload": {
+      "ms": 2,
+      "output": {
+        "approval": {
+          "request": {
+            "run": 2,
+            "vms": null,
+            "band": "High",
+            "drafts": [],
+            "actions": [
+              {
+                "kind": "reclassification",
+                "index": 1,
+                "action": "Confirm reclassification from vehicle fire (High) to false alarm (Low): Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire.",
+                "priority": "high",
+                "citations": [
+                  "KB-05 §4.4",
+                  "KB-02 §13.1"
+                ],
+                "responder": "coc_duty_officer"
+              }
+            ],
+            "summary": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0).",
+            "advisory": null,
+            "severity": "High",
+            "timeout_s": 180.0,
+            "confidence": 88,
+            "on_timeout": "the escalation broadcast proceeds (KB-02 §5.3); diversions, advisories and drone launch wait for a person (KB-05 §4)",
+            "incident_id": "INC-1048",
+            "requested_at": "2026-12-16T09:13:22.566975+00:00",
+            "incident_type": "vehicle_fire"
+          },
+          "decision": "pending"
+        },
+        "action_status": {
+          "0": "sent"
+        }
+      }
+    },
+    "at": "2026-12-16 09:13:22.569410+00:00"
+  },
+  {
+    "id": 1944,
+    "run": 2,
+    "node": "await_approval",
+    "kind": "decision",
+    "payload": {
+      "note": "The drone shows normal traffic and no fire. Confirm the false alarm.",
+      "flight": null,
+      "actions": [
+        1
+      ],
+      "officer": "COC duty officer (demo)",
+      "decision": "approve",
+      "severity": null
+    },
+    "at": "2026-12-16 09:13:23.040595+00:00"
+  },
+  {
+    "id": 1945,
+    "run": 2,
+    "node": "await_approval",
+    "kind": "node_output",
+    "payload": {
+      "ms": 1,
+      "output": {
+        "plan": {
+          "actions": [
+            {
+              "kind": "other",
+              "action": "Record INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) as a video-verified false alarm at Low severity (Level 0 - None), confirm no emergency dispatch or diversion is required, and maintain standard on-duty monitoring.",
+              "priority": "normal",
+              "citations": [
+                "KB-02 §3.1",
+                "KB-02 §10.4",
+                "KB-02 §13.1"
+              ],
+              "responder": "coc_duty_officer"
+            },
+            {
+              "kind": "reclassification",
+              "action": "Confirm reclassification from vehicle fire (High) to false alarm (Low): Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire.",
+              "priority": "high",
+              "citations": [
+                "KB-05 §4.4",
+                "KB-02 §13.1"
+              ],
+              "responder": "coc_duty_officer"
+            }
+          ],
+          "summary": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0).",
+          "proposed": {
+            "severity": "Low",
+            "incident_type": "false_alarm"
+          },
+          "severity": "Low",
+          "incident_type": "false_alarm",
+          "severity_reason": "Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire.",
+          "reclassified_from": {
+            "severity": "High",
+            "incident_type": "vehicle_fire"
+          },
+          "severity_set_by_officer": "Low"
+        },
+        "approval": {
+          "note": "The drone shows normal traffic and no fire. Confirm the false alarm.",
+          "flight": null,
+          "actions": [
+            1
+          ],
+          "officer": "COC duty officer (demo)",
+          "request": {
+            "run": 2,
+            "vms": null,
+            "band": "High",
+            "drafts": [],
+            "actions": [
+              {
+                "kind": "reclassification",
+                "index": 1,
+                "action": "Confirm reclassification from vehicle fire (High) to false alarm (Low): Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire.",
+                "priority": "high",
+                "citations": [
+                  "KB-05 §4.4",
+                  "KB-02 §13.1"
+                ],
+                "responder": "coc_duty_officer"
+              }
+            ],
+            "summary": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0).",
+            "advisory": null,
+            "severity": "High",
+            "timeout_s": 180.0,
+            "confidence": 88,
+            "on_timeout": "the escalation broadcast proceeds (KB-02 §5.3); diversions, advisories and drone launch wait for a person (KB-05 §4)",
+            "incident_id": "INC-1048",
+            "requested_at": "2026-12-16T09:13:22.566975+00:00",
+            "incident_type": "vehicle_fire"
+          },
+          "decision": "approve",
+          "severity": null,
+          "decided_at": "2026-12-16T09:13:23.041729+00:00"
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "approved"
+        },
+        "manual_review": false
+      }
+    },
+    "at": "2026-12-16 09:13:23.041910+00:00"
+  },
+  {
+    "id": 1946,
+    "run": 2,
+    "node": "release",
+    "kind": "message",
+    "payload": {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.047949+00:00",
+      "recipient": "civil_defense",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | الدفاع المدني (998): لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Civil Defense (998): no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    },
+    "at": "2026-12-16 09:13:23.048113+00:00"
+  },
+  {
+    "id": 1947,
+    "run": 2,
+    "node": "release",
+    "kind": "message",
+    "payload": {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.049078+00:00",
+      "recipient": "drone_unit",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | وحدة الطائرات المسيرة: لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Drone unit: no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    },
+    "at": "2026-12-16 09:13:23.049199+00:00"
+  },
+  {
+    "id": 1948,
+    "run": 2,
+    "node": "release",
+    "kind": "message",
+    "payload": {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.050125+00:00",
+      "recipient": "red_crescent",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | هيئة الهلال الأحمر السعودي (997): لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Saudi Red Crescent (997): no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    },
+    "at": "2026-12-16 09:13:23.050402+00:00"
+  },
+  {
+    "id": 1949,
+    "run": 2,
+    "node": "release",
+    "kind": "message",
+    "payload": {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.051592+00:00",
+      "recipient": "traffic_management",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | مركز إدارة الحركة المرورية: لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Traffic Management Centre: no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    },
+    "at": "2026-12-16 09:13:23.051734+00:00"
+  },
+  {
+    "id": 1950,
+    "run": 2,
+    "node": "release",
+    "kind": "message",
+    "payload": {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.052640+00:00",
+      "recipient": "traffic_police",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | المرور (993): لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Traffic Police (993): no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    },
+    "at": "2026-12-16 09:13:23.052774+00:00"
+  },
+  {
+    "id": 1951,
+    "run": 2,
+    "node": "release",
+    "kind": "approved",
+    "payload": {
+      "actions": [
+        {
+          "kind": "reclassification",
+          "severity": "Low",
+          "responder": "coc_duty_officer"
+        }
+      ]
+    },
+    "at": "2026-12-16 09:13:23.054443+00:00"
+  },
+  {
+    "id": 1952,
+    "run": 2,
+    "node": "release",
+    "kind": "node_output",
+    "payload": {
+      "ms": 8,
+      "output": {
+        "degraded": [],
+        "messages": [
+          {
+            "mode": "after_approval",
+            "channel": "stand_down",
+            "sent_at": "2026-12-16T09:13:23.047949+00:00",
+            "recipient": "civil_defense",
+            "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | الدفاع المدني (998): لم تعد مطلوبة لهذا الحادث",
+            "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Civil Defense (998): no longer required for this incident",
+            "action_index": [
+              1
+            ]
+          },
+          {
+            "mode": "after_approval",
+            "channel": "stand_down",
+            "sent_at": "2026-12-16T09:13:23.049078+00:00",
+            "recipient": "drone_unit",
+            "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | وحدة الطائرات المسيرة: لم تعد مطلوبة لهذا الحادث",
+            "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Drone unit: no longer required for this incident",
+            "action_index": [
+              1
+            ]
+          },
+          {
+            "mode": "after_approval",
+            "channel": "stand_down",
+            "sent_at": "2026-12-16T09:13:23.050125+00:00",
+            "recipient": "red_crescent",
+            "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | هيئة الهلال الأحمر السعودي (997): لم تعد مطلوبة لهذا الحادث",
+            "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Saudi Red Crescent (997): no longer required for this incident",
+            "action_index": [
+              1
+            ]
+          },
+          {
+            "mode": "after_approval",
+            "channel": "stand_down",
+            "sent_at": "2026-12-16T09:13:23.051592+00:00",
+            "recipient": "traffic_management",
+            "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | مركز إدارة الحركة المرورية: لم تعد مطلوبة لهذا الحادث",
+            "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Traffic Management Centre: no longer required for this incident",
+            "action_index": [
+              1
+            ]
+          },
+          {
+            "mode": "after_approval",
+            "channel": "stand_down",
+            "sent_at": "2026-12-16T09:13:23.052640+00:00",
+            "recipient": "traffic_police",
+            "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | المرور (993): لم تعد مطلوبة لهذا الحادث",
+            "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Traffic Police (993): no longer required for this incident",
+            "action_index": [
+              1
+            ]
+          }
+        ],
+        "coordination": {
+          "vms": null,
+          "drafts": [],
+          "issues": [],
+          "advisory": null,
+          "vms_published": false,
+          "advisory_published": false
+        },
+        "action_status": {
+          "0": "sent",
+          "1": "approved"
+        }
+      }
+    },
+    "at": "2026-12-16 09:13:23.055555+00:00"
+  },
+  {
+    "id": 1953,
+    "run": 2,
+    "node": "report",
+    "kind": "node_output",
+    "payload": {
+      "ms": 2,
+      "output": {
+        "report": {
+          "llm": {
+            "calls": 5,
+            "failed": 0,
+            "models": [
+              "gemini-4-hydrogen"
+            ],
+            "seconds": 32.3,
+            "input_tokens": 13593,
+            "output_tokens": 1421
+          },
+          "run": 2,
+          "vms": null,
+          "actions": [
+            {
+              "kind": "other",
+              "action": "Record INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) as a video-verified false alarm at Low severity (Level 0 - None), confirm no emergency dispatch or diversion is required, and maintain standard on-duty monitoring.",
+              "status": "sent",
+              "priority": "normal",
+              "citations": [
+                "KB-02 §3.1",
+                "KB-02 §10.4",
+                "KB-02 §13.1"
+              ],
+              "responder": "coc_duty_officer",
+              "needs_approval": false
+            },
+            {
+              "kind": "reclassification",
+              "action": "Confirm reclassification from vehicle fire (High) to false alarm (Low): Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire.",
+              "status": "approved",
+              "priority": "high",
+              "citations": [
+                "KB-05 §4.4",
+                "KB-02 §13.1"
+              ],
+              "responder": "coc_duty_officer",
+              "needs_approval": true
+            }
+          ],
+          "outcome": [
+            {
+              "items": [
+                "COC duty officer"
+              ],
+              "title": "Notified"
+            },
+            {
+              "items": [
+                "Civil Defense (998)",
+                "Drone unit",
+                "Saudi Red Crescent (997)",
+                "Traffic Management Centre",
+                "Traffic Police (993)"
+              ],
+              "title": "Stood down (KB-04 §8.1)"
+            }
+          ],
+          "summary": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0). Notified: COC duty officer. Stood down (KB-04 §8.1): Civil Defense (998), Drone unit, Saudi Red Crescent (997), Traffic Management Centre, Traffic Police (993).",
+          "approval": {
+            "note": "The drone shows normal traffic and no fire. Confirm the false alarm.",
+            "flight": null,
+            "actions": [
+              1
+            ],
+            "officer": "COC duty officer (demo)",
+            "decision": "approve",
+            "severity": null,
+            "decided_at": "2026-12-16T09:13:23.041729+00:00"
+          },
+          "degraded": [],
+          "evidence": [
+            {
+              "why": "Citizen report claims a vehicle fire with heavy black smoke at the junction, which contradicts the drone footage and sensor readings at the same place and time.",
+              "time": "12:11:36",
+              "source": "citizen:citizen-app",
+              "read_by": "llm_text",
+              "event_id": "evt-afe188fa59c9",
+              "relation": "conflicting",
+              "event_type": "citizen_report",
+              "observation": "A car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running."
+            },
+            {
+              "why": "Drone footage at the location shows normal traffic flowing smoothly with no fire, smoke, collision, or obstruction visible.",
+              "time": "12:12:41",
+              "source": "drone:drone-tello-01",
+              "read_by": "llm_vision",
+              "event_id": "evt-2d0603fb3b64",
+              "relation": "direct",
+              "event_type": "drone_verification",
+              "observation": "Drone footage shows normal nighttime traffic flowing smoothly along the multi-lane road with no collision, obstruction, or incident visible."
+            }
+          ],
+          "location": {
+            "id": "INT-B",
+            "lat": 24.6978,
+            "lon": 46.6849,
+            "name": "Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)"
+          },
+          "messages": [
+            {
+              "mode": "automatic",
+              "channel": "notification",
+              "sent_at": "2026-12-16T09:13:22.561734+00:00",
+              "recipient": "coc_duty_officer",
+              "message_ar": "INC-1048: حريق مركبة. الخطورة: عالية (يقترح التحليل أنه بلاغ كاذب بدرجة منخفضة؛ إعادة التصنيف بانتظار قرار ضابط المناوبة)، الثقة: عالية (88%). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعلومات: تؤكد لقطات المسيرة والمستشعرات وبيانات المرور أوضاعاً طبيعية دون حريق أو دخان أو إصابات أو إغلاق مسارات. النهج: حركة طبيعية دون تحويلات. الجهات الأخرى المستجيبة: لا يوجد. الإجراء: تسجيله كبلاغ كاذب مؤكد بالفيديو بدرجة خطورة منخفضة (المستوى 0 - لا شيء)، وتأكيد عدم الحاجة لإرسال فرق أو تحويلات، ومواصلة المراقبة.",
+              "message_en": "INC-1048: Vehicle fire. Severity: High (analysis proposes False alarm, Low; reclassification waits for duty officer decision), Confidence: High (88%). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: Drone, sensors, and traffic data show normal conditions with no fire, smoke, casualties, or blockage. Approach: Normal flow, no diversions. Other agencies: None. Action: Record as video-verified false alarm (Low, Level 0 - None), confirm no dispatch or diversion is needed, and maintain monitoring.",
+              "action_index": [
+                0
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "stand_down",
+              "sent_at": "2026-12-16T09:13:23.047949+00:00",
+              "recipient": "civil_defense",
+              "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | الدفاع المدني (998): لم تعد مطلوبة لهذا الحادث",
+              "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Civil Defense (998): no longer required for this incident",
+              "action_index": [
+                1
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "stand_down",
+              "sent_at": "2026-12-16T09:13:23.049078+00:00",
+              "recipient": "drone_unit",
+              "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | وحدة الطائرات المسيرة: لم تعد مطلوبة لهذا الحادث",
+              "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Drone unit: no longer required for this incident",
+              "action_index": [
+                1
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "stand_down",
+              "sent_at": "2026-12-16T09:13:23.050125+00:00",
+              "recipient": "red_crescent",
+              "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | هيئة الهلال الأحمر السعودي (997): لم تعد مطلوبة لهذا الحادث",
+              "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Saudi Red Crescent (997): no longer required for this incident",
+              "action_index": [
+                1
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "stand_down",
+              "sent_at": "2026-12-16T09:13:23.051592+00:00",
+              "recipient": "traffic_management",
+              "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | مركز إدارة الحركة المرورية: لم تعد مطلوبة لهذا الحادث",
+              "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Traffic Management Centre: no longer required for this incident",
+              "action_index": [
+                1
+              ]
+            },
+            {
+              "mode": "after_approval",
+              "channel": "stand_down",
+              "sent_at": "2026-12-16T09:13:23.052640+00:00",
+              "recipient": "traffic_police",
+              "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | المرور (993): لم تعد مطلوبة لهذا الحادث",
+              "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Traffic Police (993): no longer required for this incident",
+              "action_index": [
+                1
+              ]
+            }
+          ],
+          "severity": "Low",
+          "situation": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0).",
+          "confidence": {
+            "band": "High",
+            "method": "log-odds evidence fusion with documented source reliabilities (KB-02 §12)",
+            "percent": 88,
+            "contributions": [
+              {
+                "why": "Drone footage at the location shows normal traffic flowing smoothly with no fire, smoke, collision, or obstruction visible.",
+                "method": "llm_vision",
+                "source": "drone:drone-tello-01",
+                "weight": 1.0,
+                "event_id": "evt-2d0603fb3b64",
+                "relation": "direct",
+                "delta_logit": 3.584,
+                "reliability": 0.9
+              },
+              {
+                "why": "Citizen report claims a vehicle fire with heavy black smoke at the junction, which contradicts the drone footage and sensor readings at the same place and time.",
+                "method": "llm_text",
+                "source": "citizen:citizen-app",
+                "weight": 1.0,
+                "event_id": "evt-afe188fa59c9",
+                "relation": "conflicting",
+                "delta_logit": -2.005,
+                "reliability": 0.65
+              },
+              {
+                "why": "Smoke obscuration peaked at 0.4 %/m across 28 readings, well below the 4 %/m threshold, consistent with no fire at the junction.",
+                "method": "reading",
+                "source": "sensor:env-int-b-01",
+                "weight": 1.0,
+                "event_id": null,
+                "relation": "consistent",
+                "delta_logit": 0.97,
+                "reliability": 0.8
+              },
+              {
+                "why": "Traffic camera shows steady flow (13 to 15 vehicles, mean speed 0.63 to 0.68, 0 stopped at incident time), consistent with normal traffic and no fire or obstruction.",
+                "method": "reading",
+                "source": "camera:cam-int-b-01",
+                "weight": 1.0,
+                "event_id": null,
+                "relation": "consistent",
+                "delta_logit": 0.782,
+                "reliability": 0.7
+              }
+            ]
+          },
+          "hypothesis": {
+            "alternative": "vehicle_fire",
+            "most_likely": "false_alarm",
+            "open_questions": [
+              "Whether the citizen report referred to a different location or a brief incident that cleared before drone arrival."
+            ]
+          },
+          "held_drafts": [],
+          "incident_id": "INC-1048",
+          "generated_at": "2026-12-16T09:13:23.060053+00:00",
+          "policy_check": {
+            "issues": [],
+            "attempts": 1,
+            "severity_raised_to_minimum": false
+          },
+          "incident_type": "false_alarm",
+          "manual_review": false,
+          "incident_label": "False alarm",
+          "public_advisory": null,
+          "severity_minimum": "Low",
+          "severity_reasons": [
+            "KB-02 §10.4: no higher criterion applies",
+            "Planner: Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire.",
+            "Set by the duty officer: Low"
+          ],
+          "related_incidents": [],
+          "supporting_sources": [
+            {
+              "excerpt": "**Level 0 - None**: incident handled by agency on-duty staff. Applies to Low severity.",
+              "section": "KB-02 Emergency Escalation Guide > 3. Escalation levels",
+              "chunk_id": "KB-02 §3.1",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "All other incidents, including recurring peak-hour congestion, congestion caused by planned events with an active traffic plan, and alarms disproven by video verification (false alarms).",
+              "section": "KB-02 Emergency Escalation Guide > 10. Severity criteria > 10.4 Low",
+              "chunk_id": "KB-02 §10.4",
+              "document": "KB-02 Emergency Escalation Guide"
+            },
+            {
+              "excerpt": "Severity is re-evaluated on each new corroborating or conflicting event. Upgrades are applied immediately. Downgrades require verification by video or by a field unit.",
+              "section": "KB-02 Emergency Escalation Guide > 13. Severity re-classification",
+              "chunk_id": "KB-02 §13.1",
+              "document": "KB-02 Emergency Escalation Guide"
+            }
+          ],
+          "unpublished_advisory": null,
+          "investigation_tool_calls": [
+            {
+              "args": {
+                "minutes": 30,
+                "radius_m": 1500
+              },
+              "tool": "nearby_events"
+            },
+            {
+              "args": {
+                "minutes": 30
+              },
+              "tool": "sensor_history"
+            },
+            {
+              "args": {
+                "minutes": 10
+              },
+              "tool": "traffic_flow"
+            },
+            {
+              "args": {},
+              "tool": "weather"
+            }
+          ]
+        }
+      }
+    },
+    "at": "2026-12-16 09:13:23.062003+00:00"
+  }
+]

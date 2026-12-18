@@ -1,0 +1,81 @@
+{{- if .Values.mqtt.enabled }}
+{{- $name := printf "%s-mqtt" (include "cognicity.name" .) }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+data:
+  mosquitto.conf: |
+    # Demonstration broker, as in deploy/compose/mosquitto.conf. In production: TLS on 8883 and
+    # one username per edge site, never anonymous.
+    listener 1883
+    allow_anonymous true
+    persistence true
+    persistence_location /mosquitto/data/
+    persistent_client_expiration 1d
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $name }}
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: {{ .Values.mqtt.storage }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.mqtt.service.type }}
+  selector: {{- include "cognicity.selector" (dict "root" . "component" "mqtt") | nindent 4 }}
+  ports:
+    - name: mqtt
+      port: {{ .Values.mqtt.service.port }}
+      targetPort: 1883
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+spec:
+  replicas: 1  # one broker holds the sessions; a cluster of brokers is EMQX or HiveMQ (decision 011)
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: {{- include "cognicity.selector" (dict "root" . "component" "mqtt") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "cognicity.labels" . | nindent 8 }}
+        app.kubernetes.io/component: mqtt
+      annotations:
+        checksum/config: {{ .Values.mqtt | toJson | sha256sum | trunc 12 }}
+    spec:
+      containers:
+        - name: mosquitto
+          image: {{ .Values.mqtt.image }}
+          ports:
+            - { name: mqtt, containerPort: 1883 }
+          readinessProbe:
+            tcpSocket: { port: 1883 }
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: { port: 1883 }
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources: {{- toYaml .Values.mqtt.resources | nindent 12 }}
+          volumeMounts:
+            - { name: config, mountPath: /mosquitto/config/mosquitto.conf, subPath: mosquitto.conf }
+            - { name: data, mountPath: /mosquitto/data }
+      volumes:
+        - name: config
+          configMap: { name: {{ $name }} }
+        - name: data
+          persistentVolumeClaim: { claimName: {{ $name }} }
+{{- end }}

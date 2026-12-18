@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CogniCity: Agentic AI Design</title>
+<link rel="stylesheet" href="brief.css">
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design</span><span>Technical proposal · December 2026</span></div>
+
+  <h1>Four agents, one graph, and a person in charge</h1>
+  <p class="lede">How the platform reasons about an incident: what each agent does, why the work is split this way, how data moves, and the brief's example exactly as it ran. Built on LangGraph; numbers are from the recorded run in <span class="mono">docs/evidence/assignment_example/</span>.</p>
+
+  <h2><span class="n">1</span>The agents, and what is deliberately not an agent</h2>
+  <table>
+    <tr><th style="width:14%">Agent</th><th style="width:22%">Its one job</th><th style="width:24%">Reads</th><th>Produces</th><th style="width:15%">How</th></tr>
+    <tr><td class="k"><span class="tag t-agent">1</span> Perception</td><td>Turn each event into one typed observation</td><td>The event, and the keyframe of camera or drone events</td><td>What was seen, how sure, whether the source is unsure</td><td>Model for text and images; rules otherwise</td></tr>
+    <tr><td class="k"><span class="tag t-agent">2</span> Investigation</td><td>Explain the incident and how each event relates to it</td><td>Observations; four read-only tools: nearby events, sensor history, traffic flow, weather</td><td>Hypothesis and alternative; each event direct, consistent or conflicting; casualties, smoke, lanes</td><td>Model with tools</td></tr>
+    <tr><td class="k"><span class="tag t-agent">3</span> Planning</td><td>Decide type, severity and actions, each cited</td><td>Findings, the severity floor, the retrieved clauses</td><td>Type, severity with its reason, actions with responder and clause ids</td><td>Model; checked in code</td></tr>
+    <tr><td class="k"><span class="tag t-agent">4</span> Coordination</td><td>Write what each agency receives, and when</td><td>The checked plan, stations, routes, wind</td><td>Notifications now; drafts for approval; signs in Arabic and English</td><td>Model; dispatch by template</td></tr>
+  </table>
+  <p class="small" style="margin-top:1.2mm"><b>Code, not agents:</b> grouping events into incidents, confidence fusion, policy retrieval, the policy check, dispatch, the approval gate, the release of approved messages and the report. Their answers can be checked, so no model gives them.</p>
+
+  <h3>Why this decomposition</h3>
+  <ul>
+    <li><b>Split by the kind of judgement, not by source.</b> Reading, explaining, deciding and communicating fail in different ways; each agent is tested and traced on its own, and the trace shows which step went wrong.</li>
+    <li><b>A model proposes; code verifies.</b> Floors, mandatory responders, escalations, citations and timers are checked after Planning. A plan that breaks a rule is sent back at most twice; then code completes it and flags it for review (KB-05 §6).</li>
+    <li><b>Tools, not sub-agents.</b> Investigation calls four tools in one step; an agent per source would add a 10–25 s model call without adding judgement.</li>
+    <li><b>Not one big agent, nor agents in free conversation.</b> Neither can be tested step by step or bounded, and an emergency workflow needs both.</li>
+    <li><b>A graph.</b> LangGraph's typed state, a checkpoint after every node and <span class="mono">interrupt()</span> let an incident wait hours for an officer and resume after a crash.</li>
+  </ul>
+
+  <h2><span class="n">2</span>Agent interaction</h2>
+  <figure style="width:93%;margin-left:auto;margin-right:auto">
+    <img src="../../diagrams/agents.svg" alt="Agent interaction diagram">
+    <figcaption><b>Badges</b> say what decides at each step: a model, code or a person. Two loops: a plan that breaks a rule is regenerated (at most twice), and the drone's verdict joins the incident as new evidence and starts run 2, which keeps the decisions already made.</figcaption>
+  </figure>
+
+  <div class="foot"><span>CogniCity · Agentic AI design</span><span>1 / 2 · appendices A–D follow</span></div>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design</span><span>Technical proposal · December 2026</span></div>
+
+  <h2 style="margin-top:0"><span class="n">3</span>Data flow</h2>
+  <figure style="width:88%;margin-left:auto;margin-right:auto">
+    <img src="../../diagrams/dataflow.svg" alt="Data flow diagram">
+  </figure>
+
+  <h2><span class="n">4</span>Example workflow execution: the brief's example, as recorded</h2>
+  <figure style="width:92%;margin-left:auto;margin-right:auto">
+    <img src="../../diagrams/hitl.svg" alt="Timeline of the example">
+  </figure>
+  <table>
+    <tr><th style="width:15%">Step</th><th>What it produced in run 1 (INC-1043)</th><th style="width:13%">Time</th></tr>
+    <tr><td class="k">Perception</td><td>Three observations: congestion (22 vehicles, near standstill), smoke at 5.3 %/m over a 4 %/m threshold, and "two cars crashed … smoke coming out of one vehicle"</td><td class="num">2.8 s, 1 call</td></tr>
+    <tr><td class="k">Investigation</td><td>Multi-vehicle collision. The report is direct evidence; smoke and congestion are consistent. Called all four tools: nothing else nearby, clear weather, wind from the north-west</td><td class="num">10.0 s, 2 calls</td></tr>
+    <tr><td class="k">Retrieve, Planning, check</td><td>25 clauses retrieved. Floor High (KB-02 §10.2: collision with smoke); plan High with 9 actions citing 17 clauses; the check passed first time; confidence 92% by fusion</td><td class="num">16.6 s, 1 call</td></tr>
+    <tr><td class="k">Dispatch, Coordination</td><td>Red Crescent, Civil Defense and Traffic Police dispatched from templates. Three notifications sent; diversion, Level 2 escalation and drone flight drafted for approval</td><td class="num">14.1 s, 1 call</td></tr>
+    <tr><td class="k">Officer, run 2</td><td>All three approved at 46 s; the drone launched. Its verdict ("a multi-vehicle collision in the middle of the intersection … two fire trucks") started run 2: 100%, nothing sent twice</td><td class="num">run 2: 57 s</td></tr>
+  </table>
+
+  <div class="foot"><span>Evidence: docs/evidence/assignment_example (trace.json, report.md, screenshots) · centre/cognicity/agents/</span><span>2 / 2</span></div>
+</section>
+
+<!-- ============================== APPENDIX A ============================== -->
+<section class="page appendix">
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <h1>A. The workflow trace</h1>
+  <p class="lede">Every node writes to an audit trace in Postgres: its output, its timing, each model call with tokens, each tool call with its arguments and result, and every decision. INC-1043 has 58 records; the console shows them in the Audit trace tab.</p>
+  <table>
+    <tr><th style="width:17%">Node</th><th style="width:11%">Decided by</th><th style="width:13%">Run 1</th><th style="width:13%">Run 2</th><th>Model calls (tokens in → out), run 1</th></tr>
+    <tr><td class="k">perception</td><td>model, rules</td><td class="num">2.8 s</td><td class="num">6.8 s</td><td>1 call, 738 → 117 (citizen text); camera and sensor by rules. Run 2 reads the drone's keyframe: 6,233 tokens in</td></tr>
+    <tr><td class="k">investigation</td><td>model, tools</td><td class="num">10.0 s</td><td class="num">13.3 s</td><td>2 calls: choose the tools (1,221 → 71), then explain (2,765 → 402). Tools: nearby_events, sensor_history, traffic_flow, weather</td></tr>
+    <tr><td class="k">retrieve</td><td>code</td><td class="num">1.3 s</td><td class="num">1.4 s</td><td>BM25 and vectors, re-ranked; 25 clauses, each marked by which search found it</td></tr>
+    <tr><td class="k">planning</td><td>model</td><td class="num">15.2 s</td><td class="num">16.1 s</td><td>1 call, 3,508 → 1,151; structured output validated against the plan schema</td></tr>
+    <tr><td class="k">policy_check</td><td>code</td><td class="num">&lt; 1 ms</td><td class="num">&lt; 1 ms</td><td>Passed at attempt 1: severity High equals the floor; no issues</td></tr>
+    <tr><td class="k">dispatch</td><td>code</td><td class="num">3 ms</td><td class="num">0 ms</td><td>Three agencies from fixed bilingual templates; run 2 sends nothing twice</td></tr>
+    <tr><td class="k">coordination</td><td>model</td><td class="num">14.1 s</td><td class="num">25.8 s</td><td>1 call, 1,612 → 2,356: messages in each agency's format and the Arabic and English road signs</td></tr>
+    <tr><td class="k">request_approval</td><td>code</td><td class="num">2 ms</td><td class="num">0 ms</td><td>Three gated items. Run 2: none new, approvals carried over</td></tr>
+    <tr><td class="k">await_approval</td><td>person</td><td class="num">2.5 s</td><td>–</td><td><span class="mono">interrupt()</span>; the officer's decision resumes the graph from its checkpoint (scripted click in this run)</td></tr>
+    <tr><td class="k">release, report</td><td>code</td><td class="num">6 ms</td><td class="num">2 ms</td><td>The approved drafts are sent as written; the report records who approved what, and when</td></tr>
+  </table>
+  <p class="small" style="margin-top:1.5mm">Model: <span class="mono">gemini-4-hydrogen</span> for all calls in this run (fallback <span class="mono">gemini-3.5-flash</span>, not needed). Five calls per run: 39 s of model time in run 1 and 59 s in run 2; the code steps take milliseconds. Times are wall-clock from the trace.</p>
+
+  <h2><span class="n">A2</span>The state the graph carries</h2>
+  <table>
+    <tr><th style="width:30%">Fields</th><th>Content</th></tr>
+    <tr><td class="mono">incident, events, city</td><td>The incident and its events with keyframe references; the map context: stations, diversions, weather</td></tr>
+    <tr><td class="mono">observations, sensor</td><td>One observation per event, from Perception; the sensor readings</td></tr>
+    <tr><td class="mono">findings, tool_log, signals, floor</td><td>Investigation's explanation and its tool calls; the signals the rules need (casualties, smoke, lanes, PM10); the minimum severity with its clauses</td></tr>
+    <tr><td class="mono">passages</td><td>The retrieved clauses; Planning may cite only these</td></tr>
+    <tr><td class="mono">plan, check, attempts, manual_review</td><td>The plan, the policy check's verdict and issues, attempts so far, and whether a person must review</td></tr>
+    <tr><td class="mono">confidence</td><td>Score, band and every contribution</td></tr>
+    <tr><td class="mono">messages, action_status, coordination</td><td>What was sent, drafted, approved or rejected, per action</td></tr>
+    <tr><td class="mono">approval, report, degraded</td><td>The request and the officer's decision; the report; any step that ran degraded (fallback model, templates)</td></tr>
+  </table>
+
+  <h2><span class="n">A3</span>Two records from the trace, as stored</h2>
+  <pre class="json">{"run": 1, "node": "investigation", "kind": "tool_call", "at": "2026-12-16T08:52:49.929Z",
+ "payload": {"tool": "weather", "args": {}, "result": {"condition": "clear", "wind_from": "north-west",
+   "approach_from": "north-west", "temperature_c": 23, "visibility_km": 10, "wind_speed_kmh": 18}}}
+
+{"run": 1, "node": "await_approval", "kind": "decision", "at": "2026-12-16T08:53:23.153Z",
+ "payload": {"decision": "approve", "officer": "Duty officer (demo)", "actions": null, "note": "",
+   "severity": null, "flight": {"mission_id": "M-923f673e"}}}</pre>
+  <p class="small">The same city weather sets the responders' approach in the dispatch: upwind of the smoke (KB-01 §4.3). <span class="mono">"actions": null</span> means every offered item was approved; the flight it launched is recorded with the decision.</p>
+  <div class="foot"><span>CogniCity · Agentic AI design · Appendix A</span><span>A</span></div>
+</section>
+
+<!-- ============================== APPENDIX B ============================== -->
+<section class="page appendix">
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <h1>B. Confidence and the policy check</h1>
+  <h2><span class="n">B1</span>Confidence is computed from the evidence</h2>
+  <p>Each piece of evidence moves the log-odds from a 20% prior by the source's documented reliability <i>q</i> (KB-02 §12), scaled by how it relates to the hypothesis <i>r</i> (direct 1, consistent 0.35, conflicting −1, not observed −0.35). A second event from the same source counts half, so one noisy camera cannot outvote three sources:</p>
+  <div class="box" style="text-align:center;font-size:10pt">logit(<i>p</i>) = logit(0.20) + Σ<sub><i>i</i></sub> &nbsp;<i>w<sub>i</sub></i> · <i>r<sub>i</sub></i> · [ logit(<i>q<sub>i</sub></i>) − logit(0.20) ] &nbsp;&nbsp;&nbsp;<span class="small"><i>w</i> = 0.5<sup><i>n</i></sup> for the <i>n</i>-th repeat of a source</span></div>
+  <table>
+    <tr><th style="width:28%">Evidence (INC-1043)</th><th style="width:16%">Relation</th><th style="width:13%">Reliability</th><th style="width:13%">Adds (log-odds)</th><th>Running total → confidence</th></tr>
+    <tr><td>Prior</td><td>–</td><td>–</td><td class="num">−1.386</td><td class="num">20%</td></tr>
+    <tr><td>Citizen report</td><td>direct</td><td class="num">0.65</td><td class="num">+2.005</td><td class="num">0.619 → 65%</td></tr>
+    <tr><td>Smoke sensor</td><td>consistent</td><td class="num">0.80</td><td class="num">+0.970</td><td class="num">1.589 → 83%</td></tr>
+    <tr><td>Camera congestion</td><td>consistent</td><td class="num">0.70</td><td class="num">+0.782</td><td class="num">2.371 → <b>92%</b>, run 1</td></tr>
+    <tr><td>Drone verdict (run 2)</td><td>direct</td><td class="num">0.90</td><td class="num">+3.584</td><td class="num">5.955 → <b>100%</b> (99.7%)</td></tr>
+  </table>
+  <p class="small" style="margin-top:1mm">Bands (KB-02 §12.2): High ≥ 85%, Medium 60–84%, Low &lt; 60%. Low confidence never lowers severity (§12.3): it adds a verification request. The weights are assumptions until the city's incident history allows them to be fitted.</p>
+
+  <h2><span class="n">B2</span>What the policy check enforces after Planning answers</h2>
+  <table>
+    <tr><th style="width:40%">Rule</th><th style="width:20%">Policy</th><th>If the plan breaks it</th></tr>
+    <tr><td>Severity never below the matrix's minimum for the signals</td><td>KB-05 §5.1, KB-02 §10</td><td>Raised in code; the reason is shown</td></tr>
+    <tr><td>Every action cites a clause, and only clauses that were retrieved</td><td>KB-05 §6.1</td><td>Sent back to Planning with the issue listed</td></tr>
+    <tr><td>Mandatory responders for the signals and severity are present</td><td>KB-01 §4</td><td>Sent back; after two attempts, code adds them</td></tr>
+    <tr><td>High or above includes the escalation (Level 2; Level 3 if Critical)</td><td>KB-02 §3.3, §3.4</td><td>Sent back; then added by code</td></tr>
+    <tr><td>A blocking incident at High or above has a diversion plan</td><td>KB-01 §10.2</td><td>Sent back; then added by code</td></tr>
+    <tr><td>Drone verification recommended at Medium or above, unless already verified; never with PM10 ≥ 600 µg/m³</td><td>KB-03 §10.1, §11.1</td><td>Added, or removed in dust</td></tr>
+    <tr><td>A lower severity or another type after new evidence is proposed, not applied</td><td>KB-05 §4.4, KB-02 §13.1</td><td>Held until the officer confirms; then every unit no longer needed is stood down (KB-04 §8.1)</td></tr>
+  </table>
+
+  <h2><span class="n">B3</span>Who decides what</h2>
+  <table>
+    <tr><th style="width:36%">Action</th><th>Behaviour</th></tr>
+    <tr><td>Dispatch of ambulance, civil defense, police</td><td>Sent at once from fixed templates; never waits (KB-02 §5.1)</td></tr>
+    <tr><td>Notifications to the duty officer and agencies</td><td>Sent at once</td></tr>
+    <tr><td>Escalation broadcast at High or above</td><td>Waits for the officer; proceeds after 3 minutes without an answer, flagged for review (KB-02 §5.3)</td></tr>
+    <tr><td>Diversions, closures, public advisories, drone launch, downgrades</td><td>Wait for a named person; no timeout (KB-05 §4)</td></tr>
+  </table>
+  <div class="foot"><span>CogniCity · Agentic AI design · Appendix B · code: centre/cognicity/agents/confidence.py, policy.py</span><span>B</span></div>
+</section>
+
+<!-- ============================== APPENDIX C ============================== -->
+<section class="page appendix">
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <h1>C. Policy retrieval (RAG)</h1>
+  <p class="lede">The knowledge base is five policy documents, about 6,000 words (13 pages), split at the clause: one numbered clause is one passage with its heading path, so a citation such as <span class="mono">KB-02 §5.1</span> points at exactly one rule.</p>
+  <figure><img src="../../diagrams/rag.svg" alt="Policy RAG design"></figure>
+  <table>
+    <tr><th style="width:9%">Id</th><th>Document</th><th style="width:12%">Words</th><th style="width:44%">Covers</th></tr>
+    <tr><td class="mono">KB-01</td><td>Traffic Incident Response Procedures</td><td class="num">1,668</td><td>Detection and verification, responders by incident type, diversions and closures (Part B)</td></tr>
+    <tr><td class="mono">KB-02</td><td>Emergency Escalation Guide</td><td class="num">1,380</td><td>Notification, escalation levels and timers, approval; severity matrix and confidence (Part B)</td></tr>
+    <tr><td class="mono">KB-03</td><td>Environmental Hazard and Aerial Verification Protocol</td><td class="num">1,447</td><td>Thresholds for dust, smoke and gas; drone operations and flight limits (Part B)</td></tr>
+    <tr><td class="mono">KB-04</td><td>Responder and Public Messaging Standard</td><td class="num">731</td><td>Message formats per agency, road signs and advisories in Arabic and English</td></tr>
+    <tr><td class="mono">KB-05</td><td>Automated Decision Support Policy</td><td class="num">753</td><td>What always needs a person, severity safeguards, citations, degraded operation</td></tr>
+  </table>
+  <h2><span class="n">C2</span>Why this retrieval, measured</h2>
+  <p>Twelve configurations were compared on 46 labelled questions (<span class="mono">experiments/retrieval/RESULTS.md</span>). Dense search alone is the strongest on this small corpus (MRR@10 0.961); the shipped pipeline, dense twice plus the re-ranker, is within the noise of it (0.947, 95% interval of the difference −0.067 to +0.035). The re-ranker is kept for the day the embedding service is down: BM25 with the re-ranker still reaches 0.85, where plain full-text search scored 0.57.</p>
+  <div class="foot"><span>CogniCity · Agentic AI design · Appendix C · code: centre/cognicity/rag.py</span><span>C</span></div>
+</section>
+
+<!-- ============================== APPENDIX D ============================== -->
+<section class="page appendix">
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <h1>D. Four scenarios through the agents</h1>
+  <p class="lede">Each scenario is a YAML file of timed events (<span class="mono">data/scenarios/</span>), sent through the real ingest path. The duty officer's answer is scripted; everything else is the platform. Reports, traces and screenshots are in <span class="mono">docs/evidence/</span>.</p>
+  <table>
+    <tr><th style="width:15%">Scenario</th><th style="width:22%">Input</th><th>What the agents concluded</th><th style="width:25%">What a person decided</th></tr>
+    <tr><td class="k">The brief's example</td><td>Camera congestion, smoke sensor, citizen report at Intersection A</td><td>Multi-vehicle collision, High, 92%. Dispatch at 29 s. After the drone: 100%</td><td>Approved diversion, Level 2 escalation and drone flight</td></tr>
+    <tr><td class="k">Secondary collision</td><td>A crash, then a rear-end crash in the queue 1 km south, with a 997 call</td><td>Two incidents, linked as cause and consequence; each High with its own plan</td><td>Approved both. The drone flew for the first; for the second it was busy, reported as "not flown"</td></tr>
+    <tr><td class="k">Dust storm</td><td>PM10 rising to 710 µg/m³ on the Northern Ring Road; traffic slowing</td><td>Dust storm, High, 90%. The first plan proposed a drone flight; the policy check sent it back (PM10 ≥ 600, KB-03 §11.1) and the second plan passed. Speed-reduction signs requested at once (KB-03 §4.3)</td><td>Approved the advisory and the Level 2 escalation</td></tr>
+    <tr><td class="k">Unconfirmed report</td><td>One citizen reports a car fire at Tahlia; sensors and cameras show nothing</td><td>Vehicle fire, High severity but Low confidence (24%): Red Crescent, Civil Defense and Traffic Police dispatched at once, verification requested. Run 2, after the drone saw normal traffic: a false alarm (88%), held for the officer</td><td>"Verify first": approved only the flight; then confirmed the false alarm, which stood down the five units alerted (KB-04 §8.1)</td></tr>
+  </table>
+  <div class="cols" style="margin:3mm auto 0;width:86%">
+    <figure><img class="shot" src="../../evidence/unconfirmed_report/assessment_panel.png" alt="Unconfirmed report"><figcaption>Unconfirmed report after the drone: the downgrade was proposed by the agents and confirmed by the officer.</figcaption></figure>
+    <figure><img class="shot" src="../../evidence/dust_storm/plan_panel.png" alt="Dust storm plan"><figcaption>Dust storm plan: each action with its responder, status and clauses.</figcaption></figure>
+  </div>
+  <div class="foot"><span>CogniCity · Agentic AI design · Appendix D</span><span>D</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+{
+  "llm": {
+    "calls": 5,
+    "failed": 0,
+    "models": [
+      "gemini-4-hydrogen"
+    ],
+    "seconds": 32.3,
+    "input_tokens": 13593,
+    "output_tokens": 1421
+  },
+  "run": 2,
+  "vms": null,
+  "actions": [
+    {
+      "kind": "other",
+      "action": "Record INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) as a video-verified false alarm at Low severity (Level 0 - None), confirm no emergency dispatch or diversion is required, and maintain standard on-duty monitoring.",
+      "status": "sent",
+      "priority": "normal",
+      "citations": [
+        "KB-02 §3.1",
+        "KB-02 §10.4",
+        "KB-02 §13.1"
+      ],
+      "responder": "coc_duty_officer",
+      "needs_approval": false
+    },
+    {
+      "kind": "reclassification",
+      "action": "Confirm reclassification from vehicle fire (High) to false alarm (Low): Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire.",
+      "status": "approved",
+      "priority": "high",
+      "citations": [
+        "KB-05 §4.4",
+        "KB-02 §13.1"
+      ],
+      "responder": "coc_duty_officer",
+      "needs_approval": true
+    }
+  ],
+  "outcome": [
+    {
+      "items": [
+        "COC duty officer"
+      ],
+      "title": "Notified"
+    },
+    {
+      "items": [
+        "Civil Defense (998)",
+        "Drone unit",
+        "Saudi Red Crescent (997)",
+        "Traffic Management Centre",
+        "Traffic Police (993)"
+      ],
+      "title": "Stood down (KB-04 §8.1)"
+    }
+  ],
+  "summary": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0). Notified: COC duty officer. Stood down (KB-04 §8.1): Civil Defense (998), Drone unit, Saudi Red Crescent (997), Traffic Management Centre, Traffic Police (993).",
+  "approval": {
+    "note": "The drone shows normal traffic and no fire. Confirm the false alarm.",
+    "flight": null,
+    "actions": [
+      1
+    ],
+    "officer": "COC duty officer (demo)",
+    "decision": "approve",
+    "severity": null,
+    "decided_at": "2026-12-16T09:13:23.041729+00:00"
+  },
+  "degraded": [],
+  "evidence": [
+    {
+      "why": "Citizen report claims a vehicle fire with heavy black smoke at the junction, which contradicts the drone footage and sensor readings at the same place and time.",
+      "time": "12:11:36",
+      "source": "citizen:citizen-app",
+      "read_by": "llm_text",
+      "event_id": "evt-afe188fa59c9",
+      "relation": "conflicting",
+      "event_type": "citizen_report",
+      "observation": "A car is on fire at the Tahlia and Olaya junction with lots of black smoke and people running."
+    },
+    {
+      "why": "Drone footage at the location shows normal traffic flowing smoothly with no fire, smoke, collision, or obstruction visible.",
+      "time": "12:12:41",
+      "source": "drone:drone-tello-01",
+      "read_by": "llm_vision",
+      "event_id": "evt-2d0603fb3b64",
+      "relation": "direct",
+      "event_type": "drone_verification",
+      "observation": "Drone footage shows normal nighttime traffic flowing smoothly along the multi-lane road with no collision, obstruction, or incident visible."
+    }
+  ],
+  "location": {
+    "id": "INT-B",
+    "lat": 24.6978,
+    "lon": 46.6849,
+    "name": "Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)"
+  },
+  "messages": [
+    {
+      "mode": "automatic",
+      "channel": "notification",
+      "sent_at": "2026-12-16T09:13:22.561734+00:00",
+      "recipient": "coc_duty_officer",
+      "message_ar": "INC-1048: حريق مركبة. الخطورة: عالية (يقترح التحليل أنه بلاغ كاذب بدرجة منخفضة؛ إعادة التصنيف بانتظار قرار ضابط المناوبة)، الثقة: عالية (88%). الموقع: التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية) (24.6978, 46.6849). المعلومات: تؤكد لقطات المسيرة والمستشعرات وبيانات المرور أوضاعاً طبيعية دون حريق أو دخان أو إصابات أو إغلاق مسارات. النهج: حركة طبيعية دون تحويلات. الجهات الأخرى المستجيبة: لا يوجد. الإجراء: تسجيله كبلاغ كاذب مؤكد بالفيديو بدرجة خطورة منخفضة (المستوى 0 - لا شيء)، وتأكيد عدم الحاجة لإرسال فرق أو تحويلات، ومواصلة المراقبة.",
+      "message_en": "INC-1048: Vehicle fire. Severity: High (analysis proposes False alarm, Low; reclassification waits for duty officer decision), Confidence: High (88%). Location: Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia) (24.6978, 46.6849). Known: Drone, sensors, and traffic data show normal conditions with no fire, smoke, casualties, or blockage. Approach: Normal flow, no diversions. Other agencies: None. Action: Record as video-verified false alarm (Low, Level 0 - None), confirm no dispatch or diversion is needed, and maintain monitoring.",
+      "action_index": [
+        0
+      ]
+    },
+    {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.047949+00:00",
+      "recipient": "civil_defense",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | الدفاع المدني (998): لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Civil Defense (998): no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    },
+    {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.049078+00:00",
+      "recipient": "drone_unit",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | وحدة الطائرات المسيرة: لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Drone unit: no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    },
+    {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.050125+00:00",
+      "recipient": "red_crescent",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | هيئة الهلال الأحمر السعودي (997): لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Saudi Red Crescent (997): no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    },
+    {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.051592+00:00",
+      "recipient": "traffic_management",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | مركز إدارة الحركة المرورية: لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Traffic Management Centre: no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    },
+    {
+      "mode": "after_approval",
+      "channel": "stand_down",
+      "sent_at": "2026-12-16T09:13:23.052640+00:00",
+      "recipient": "traffic_police",
+      "message_ar": "INC-1048 | إلغاء الاستجابة | 12:13:23 | أعاد الضابط المناوب تصنيف حريق مركبة (عالية) إلى إنذار كاذب (منخفضة) بعد التحقق | المرور (993): لم تعد مطلوبة لهذا الحادث",
+      "message_en": "INC-1048 | STAND DOWN | 12:13:23 | Vehicle fire (High) reclassified as False alarm (Low) by the COC duty officer after verification | Traffic Police (993): no longer required for this incident",
+      "action_index": [
+        1
+      ]
+    }
+  ],
+  "severity": "Low",
+  "situation": "INC-1048 at Intersection B (Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)) was reported as a vehicle fire with heavy black smoke, but drone footage, environmental sensors, and traffic flow data confirm normal conditions with no fire, smoke, casualties, or lane blockage, establishing a high-confidence false alarm at Low severity (Level 0).",
+  "confidence": {
+    "band": "High",
+    "method": "log-odds evidence fusion with documented source reliabilities (KB-02 §12)",
+    "percent": 88,
+    "contributions": [
+      {
+        "why": "Drone footage at the location shows normal traffic flowing smoothly with no fire, smoke, collision, or obstruction visible.",
+        "method": "llm_vision",
+        "source": "drone:drone-tello-01",
+        "weight": 1.0,
+        "event_id": "evt-2d0603fb3b64",
+        "relation": "direct",
+        "delta_logit": 3.584,
+        "reliability": 0.9
+      },
+      {
+        "why": "Citizen report claims a vehicle fire with heavy black smoke at the junction, which contradicts the drone footage and sensor readings at the same place and time.",
+        "method": "llm_text",
+        "source": "citizen:citizen-app",
+        "weight": 1.0,
+        "event_id": "evt-afe188fa59c9",
+        "relation": "conflicting",
+        "delta_logit": -2.005,
+        "reliability": 0.65
+      },
+      {
+        "why": "Smoke obscuration peaked at 0.4 %/m across 28 readings, well below the 4 %/m threshold, consistent with no fire at the junction.",
+        "method": "reading",
+        "source": "sensor:env-int-b-01",
+        "weight": 1.0,
+        "event_id": null,
+        "relation": "consistent",
+        "delta_logit": 0.97,
+        "reliability": 0.8
+      },
+      {
+        "why": "Traffic camera shows steady flow (13 to 15 vehicles, mean speed 0.63 to 0.68, 0 stopped at incident time), consistent with normal traffic and no fire or obstruction.",
+        "method": "reading",
+        "source": "camera:cam-int-b-01",
+        "weight": 1.0,
+        "event_id": null,
+        "relation": "consistent",
+        "delta_logit": 0.782,
+        "reliability": 0.7
+      }
+    ]
+  },
+  "hypothesis": {
+    "alternative": "vehicle_fire",
+    "most_likely": "false_alarm",
+    "open_questions": [
+      "Whether the citizen report referred to a different location or a brief incident that cleared before drone arrival."
+    ]
+  },
+  "held_drafts": [],
+  "incident_id": "INC-1048",
+  "generated_at": "2026-12-16T09:13:23.060053+00:00",
+  "policy_check": {
+    "issues": [],
+    "attempts": 1,
+    "severity_raised_to_minimum": false
+  },
+  "incident_type": "false_alarm",
+  "manual_review": false,
+  "incident_label": "False alarm",
+  "public_advisory": null,
+  "severity_minimum": "Low",
+  "severity_reasons": [
+    "KB-02 §10.4: no higher criterion applies",
+    "Planner: Classified as Low severity (rule-based minimum under KB-05 §5.1 and KB-02 §10.4) because drone video verification (KB-02 §13.1), normal smoke readings (peak 0.4 %/m), and normal traffic flow disproved the reported vehicle fire.",
+    "Set by the duty officer: Low"
+  ],
+  "related_incidents": [],
+  "supporting_sources": [
+    {
+      "excerpt": "**Level 0 - None**: incident handled by agency on-duty staff. Applies to Low severity.",
+      "section": "KB-02 Emergency Escalation Guide > 3. Escalation levels",
+      "chunk_id": "KB-02 §3.1",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "All other incidents, including recurring peak-hour congestion, congestion caused by planned events with an active traffic plan, and alarms disproven by video verification (false alarms).",
+      "section": "KB-02 Emergency Escalation Guide > 10. Severity criteria > 10.4 Low",
+      "chunk_id": "KB-02 §10.4",
+      "document": "KB-02 Emergency Escalation Guide"
+    },
+    {
+      "excerpt": "Severity is re-evaluated on each new corroborating or conflicting event. Upgrades are applied immediately. Downgrades require verification by video or by a field unit.",
+      "section": "KB-02 Emergency Escalation Guide > 13. Severity re-classification",
+      "chunk_id": "KB-02 §13.1",
+      "document": "KB-02 Emergency Escalation Guide"
+    }
+  ],
+  "unpublished_advisory": null,
+  "investigation_tool_calls": [
+    {
+      "args": {
+        "minutes": 30,
+        "radius_m": 1500
+      },
+      "tool": "nearby_events"
+    },
+    {
+      "args": {
+        "minutes": 30
+      },
+      "tool": "sensor_history"
+    },
+    {
+      "args": {
+        "minutes": 10
+      },
+      "tool": "traffic_flow"
+    },
+    {
+      "args": {},
+      "tool": "weather"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+2026-12-16 11:53:22,579 INFO edge.drone: replay: intersection_responders_drone.mp4 stands in for the view at INT-A
+2026-12-16 11:53:25,655 INFO edge.publisher: MQTT connected
+2026-12-16 11:53:25,662 INFO edge.pipeline: source=data\videos\intersection_responders_drone.mp4 1280x720@24.0  device=NPU (Intel(R) AI Boost)
+2026-12-16 11:53:38,706 INFO edge.pipeline: EVENT drone_verification drone-tello-01 conf=0.71 t=10.0s  Drone sees 0 person(s), 37 vehicle(s), 6 stopped
+2026-12-16 11:54:25,162 WARNING edge.publisher: MQTT disconnected (Normal disconnection); events wait in the outbox
+2026-12-16 11:54:26,732 INFO edge.drone: mission M-923f673e: landed (60 s flight limit reached (KB-03 11.4))

@@ -1,0 +1,48 @@
+# secrets
+.env
+*.env.local
+
+# v1 reference code, kept locally only
+_v1/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# node
+node_modules/
+dashboard/dist/
+
+# model weights and compiled models (downloaded or exported by scripts)
+models/
+*.pt
+*.onnx
+*.engine
+*.blob
+ov_cache/
+
+# runtime output: uploads, annotated clips, keyframes, edge logs
+data/media/*
+data/edge_state/
+!data/media/README.md
+runs/
+
+# raw source footage (originals); processed copies live in data/videos/
+vids/
+
+# experiments: downloaded datasets and scratch output
+experiments/data/
+experiments/scratch/
+
+# logs
+*.log
+
+.DS_Store
+Thumbs.db
+
+# private working notes, never published
+_private/

@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" width="1000" height="410"><defs><marker id="m1672405558" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#74D493"/></marker><marker id="m1672405558s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#74D493"/></marker><marker id="m1275380511" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E0A4EE"/></marker><marker id="m1275380511s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E0A4EE"/></marker><marker id="m1370490824" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#AEAAA2"/></marker><marker id="m1370490824s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#AEAAA2"/></marker><marker id="m1741672238" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1B2"/></marker><marker id="m1741672238s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1B2"/></marker></defs><rect width="100%" height="100%" fill="#141518"/><rect x="8" y="8" width="984" height="132" rx="12" fill="#202E28" stroke="#74D493" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="20" y="27" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="10.5" font-weight="700" fill="#74D493" text-anchor="start">INGEST · ONCE PER DOCUMENT CHANGE</text>
+<rect x="22" y="48" width="160" height="62" rx="8" fill="#141518" stroke="#74D493" stroke-width="1.4"/>
+<g transform="translate(33,69) scale(0.8333333333333334)" fill="none" stroke="#74D493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</g>
+<text x="60" y="76" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">5 policy docs</text>
+<text x="60" y="92" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">about 13 pages</text>
+<rect x="214" y="48" width="200" height="62" rx="8" fill="#141518" stroke="#74D493" stroke-width="1.4"/>
+<g transform="translate(225,69) scale(0.8333333333333334)" fill="none" stroke="#74D493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</g>
+<text x="252" y="69" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">Clause chunker</text>
+<text x="252" y="85" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">1 numbered clause = 1 chunk</text>
+<text x="252" y="99" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">id KB-02 §5.1, heading path</text>
+<rect x="446" y="36" width="200" height="42" rx="8" fill="#141518" stroke="#E0A4EE" stroke-width="1.4"/>
+<g transform="translate(457,47) scale(0.8333333333333334)" fill="none" stroke="#E0A4EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 18V5" />
+  <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
+  <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
+  <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
+  <path d="M18 18a4 4 0 0 0 2-7.464" />
+  <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" />
+  <path d="M6 18a4 4 0 0 1-2-7.464" />
+  <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" />
+</g>
+<text x="484" y="61" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">gemini-embedding-2</text>
+<rect x="446" y="86" width="200" height="42" rx="8" fill="#141518" stroke="#AEAAA2" stroke-width="1.4"/>
+<g transform="translate(457,97) scale(0.8333333333333334)" fill="none" stroke="#AEAAA2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</g>
+<text x="484" y="111" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">BM25 term statistics</text>
+<rect x="678" y="48" width="300" height="62" rx="8" fill="#141518" stroke="#AEAAA2" stroke-width="1.4"/>
+<g transform="translate(689,69) scale(0.8333333333333334)" fill="none" stroke="#AEAAA2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" />
+</g>
+<text x="716" y="69" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">Postgres · kb_chunks</text>
+<text x="716" y="85" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">200 clauses: text, 768-d vector,</text>
+<text x="716" y="99" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">BM25 terms; removed docs pruned</text>
+<path d="M182,79 L214,79" fill="none" stroke="#74D493" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1672405558)"/>
+<path d="M414,79 L430,79 L430,57 L446,57" fill="none" stroke="#74D493" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1672405558)"/>
+<path d="M430,79 L430,107 L446,107" fill="none" stroke="#74D493" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1672405558)"/>
+<path d="M646,57 L662,57 L662,79 L678,79" fill="none" stroke="#E0A4EE" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1275380511)"/>
+<path d="M646,107 L662,107 L662,79" fill="none" stroke="#AEAAA2" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="8" y="160" width="984" height="140" rx="12" fill="#2F2834" stroke="#E0A4EE" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="20" y="179" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="10.5" font-weight="700" fill="#E0A4EE" text-anchor="start">QUERY · EVERY INCIDENT AND EVERY ASSISTANT QUESTION</text>
+<rect x="20" y="212" width="128" height="62" rx="8" fill="#141518" stroke="#E0A4EE" stroke-width="1.4"/>
+<g transform="translate(31,233) scale(0.8333333333333334)" fill="none" stroke="#E0A4EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+  <path d="M12 15h.01" />
+  <path d="M12 7v4" />
+</g>
+<text x="58" y="233" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">Question</text>
+<text x="58" y="249" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">incident type,</text>
+<text x="58" y="263" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">signals or text</text>
+<rect x="176" y="190" width="140" height="50" rx="8" fill="#141518" stroke="#E0A4EE" stroke-width="1.4"/>
+<g transform="translate(187,205) scale(0.8333333333333334)" fill="none" stroke="#E0A4EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 18V5" />
+  <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
+  <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
+  <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
+  <path d="M18 18a4 4 0 0 0 2-7.464" />
+  <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" />
+  <path d="M6 18a4 4 0 0 1-2-7.464" />
+  <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" />
+</g>
+<text x="214" y="212" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">Dense top 20</text>
+<text x="214" y="228" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">pgvector, exact scan</text>
+<rect x="176" y="246" width="140" height="50" rx="8" fill="#141518" stroke="#AEAAA2" stroke-width="1.4"/>
+<g transform="translate(187,261) scale(0.8333333333333334)" fill="none" stroke="#AEAAA2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</g>
+<text x="214" y="268" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">BM25 top 20</text>
+<text x="214" y="284" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">in SQL, by rarity</text>
+<rect x="344" y="212" width="140" height="62" rx="8" fill="#141518" stroke="#AEAAA2" stroke-width="1.4"/>
+<g transform="translate(355,233) scale(0.8333333333333334)" fill="none" stroke="#AEAAA2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</g>
+<text x="382" y="233" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">Candidates</text>
+<text x="382" y="249" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">equal-weight RRF,</text>
+<text x="382" y="263" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">top 20</text>
+<rect x="512" y="212" width="158" height="62" rx="8" fill="#141518" stroke="#4FD1B2" stroke-width="1.4"/>
+<g transform="translate(523,233) scale(0.8333333333333334)" fill="none" stroke="#4FD1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" />
+</g>
+<text x="550" y="233" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">Cross-encoder</text>
+<text x="550" y="249" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">MiniLM-L6, OpenVINO;</text>
+<text x="550" y="263" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">re-scores 20 in 66 ms</text>
+<rect x="698" y="212" width="136" height="62" rx="8" fill="#141518" stroke="#E0A4EE" stroke-width="1.4"/>
+<g transform="translate(709,233) scale(0.8333333333333334)" fill="none" stroke="#E0A4EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11 5h10" />
+  <path d="M11 12h10" />
+  <path d="M11 19h10" />
+  <path d="M4 4h1v5" />
+  <path d="M4 9h2" />
+  <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" />
+</g>
+<text x="736" y="233" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">Final order</text>
+<text x="736" y="249" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">RRF: dense ×2</text>
+<text x="736" y="263" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">+ re-scored list</text>
+<rect x="862" y="198" width="120" height="90" rx="8" fill="#141518" stroke="#74D493" stroke-width="1.4"/>
+<g transform="translate(873,233) scale(0.8333333333333334)" fill="none" stroke="#74D493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</g>
+<text x="900" y="226" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="13.5" font-weight="650" fill="#ECEBE7" text-anchor="start">Planning</text>
+<text x="900" y="242" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">cites clause ids;</text>
+<text x="900" y="256" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">others dropped</text>
+<text x="900" y="270" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">by the check</text>
+<path d="M148,243 L162,243 L162,217 L176,215" fill="none" stroke="#E0A4EE" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1275380511)"/>
+<path d="M162,243 L162,269 L176,271" fill="none" stroke="#E0A4EE" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1275380511)"/>
+<path d="M316,215 L330,217 L330,243 L344,243" fill="none" stroke="#E0A4EE" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1275380511)"/>
+<path d="M316,271 L330,269 L330,243" fill="none" stroke="#AEAAA2" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M484,243 L512,243" fill="none" stroke="#AEAAA2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1370490824)"/>
+<path d="M670,243 L698,243" fill="none" stroke="#4FD1B2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1741672238)"/>
+<path d="M302,190 L302,183 L766,183 L766,212" fill="none" stroke="#E0A4EE" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#m1275380511)"/>
+<path d="M834,243 L862,243" fill="none" stroke="#E0A4EE" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1275380511)"/>
+<rect x="8" y="316" width="984" height="86" rx="12" fill="#1B1D21" stroke="#AEAAA2" stroke-width="1.25"/>
+<text x="20" y="335" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="10.5" font-weight="700" fill="#AEAAA2" text-anchor="start">MEASURED ON 46 LABELLED QUESTIONS</text>
+<text x="26" y="368" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="22" font-weight="700" fill="#E0A4EE" text-anchor="start">0.913</text>
+<text x="26" y="388" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">Hit@1, as shipped</text>
+<text x="220" y="368" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="22" font-weight="700" fill="#E0A4EE" text-anchor="start">0.947</text>
+<text x="220" y="388" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">MRR@10, as shipped</text>
+<text x="414" y="368" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="22" font-weight="700" fill="#E0A4EE" text-anchor="start">0.85</text>
+<text x="414" y="388" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">MRR@10 with no embedding API</text>
+<text x="608" y="368" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="22" font-weight="700" fill="#E0A4EE" text-anchor="start">0.57</text>
+<text x="608" y="388" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">MRR@10, plain full-text (before)</text>
+<text x="802" y="368" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="22" font-weight="700" fill="#E0A4EE" text-anchor="start">12</text>
+<text x="802" y="388" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="11" font-weight="400" fill="#AEAAA2" text-anchor="start">configurations compared</text><rect x="476" y="163" width="138" height="15" rx="7.5" fill="#141518" opacity="0.92"/>
+<text x="545" y="174" font-family='"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif' font-size="10.5" font-weight="600" fill="#E0A4EE" text-anchor="middle">dense list, weight 2</text></svg>

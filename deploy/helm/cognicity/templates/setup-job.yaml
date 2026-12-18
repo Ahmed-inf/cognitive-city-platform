@@ -1,0 +1,32 @@
+{{- /* Migrations, then the knowledge base: once per release. Jobs cannot be changed, so each
+       revision gets its own; the services wait for it in their init containers. */}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "cognicity.name" . }}-setup-{{ .Release.Revision }}
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+spec:
+  backoffLimit: 10  # the database may still be starting on a fresh install
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        {{- include "cognicity.labels" . | nindent 8 }}
+        app.kubernetes.io/component: setup
+    spec:
+      restartPolicy: OnFailure
+      securityContext: {{- include "cognicity.podSecurity" . | nindent 8 }}
+      initContainers:
+        - name: migrate
+          image: {{ include "cognicity.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python", "-m", "cognicity.migrate"]
+          {{- include "cognicity.env" . | nindent 10 }}
+          securityContext: {{- include "cognicity.securityContext" . | nindent 12 }}
+      containers:
+        - name: knowledge-base  # embeds the policy documents; unchanged documents are skipped
+          image: {{ include "cognicity.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python", "-m", "cognicity.rag", "ingest"]
+          {{- include "cognicity.env" . | nindent 10 }}
+          securityContext: {{- include "cognicity.securityContext" . | nindent 12 }}

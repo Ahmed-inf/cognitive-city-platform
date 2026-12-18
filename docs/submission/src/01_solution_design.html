@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CogniCity: Solution Design Brief</title>
+<link rel="stylesheet" href="brief.css">
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <div class="run"><span><b>CogniCity</b> · Solution design brief</span><span>Technical proposal · December 2026</span></div>
+
+  <h1>One verified picture of the city's incidents</h1>
+  <p class="lede">Cameras, environmental sensors, emergency calls and citizen reports rarely meet in one place. We propose a platform that turns them into verified, policy-grounded incidents: detection on an Intel edge box where the video is recorded, four AI agents in the operations centre, a drone for verification, and a named duty officer for everything that affects the public. A working prototype backs every number in this brief.</p>
+
+  <h2><span class="n">1</span>The constraints we designed for <span class="aside"><span class="tag t-brief">brief</span> set by the assignment · <span class="tag t-local">local</span> Saudi operating reality</span></h2>
+  <div class="cards">
+    <div class="card brief"><h4><span class="tag t-brief">brief</span>Four sources, one decision</h4>One event contract for every source, each with a documented reliability. Confidence is <b>computed by evidence fusion</b>, never asked of a model.</div>
+    <div class="card brief"><h4><span class="tag t-brief">brief</span>Edge, agentic and physical AI</h4>Vision on the junction's edge box (Intel NPU, OpenVINO), four LangGraph agents in the centre, and a drone that a person launches.</div>
+    <div class="card brief"><h4><span class="tag t-brief">brief</span>Grounded in city policy</h4>Policy retrieved clause by clause and cited (<span class="mono">KB-02 §5.1</span>); mandatory rules <b>enforced in code</b> after the model answers.</div>
+    <div class="card brief"><h4><span class="tag t-brief">brief</span>Scalable and resilient</h4>Stateless services on Kubernetes; job leases and checkpoints in Postgres, so a crash resumes. A fallback for every model.</div>
+    <div class="card brief"><h4><span class="tag t-brief">brief</span>Leverage open source</h4>LangGraph, OpenVINO, YOLO, ByteTrack, pgvector, Mosquitto. We built the glue and the judgement; Metro AI Suite is the production edge.</div>
+    <div class="card local"><h4><span class="tag t-local">local</span>Authority stays with people</h4>Dispatch never waits; escalation waits up to 3 minutes; diversions, public messages, flights and downgrades wait for a named officer.</div>
+    <div class="card local"><h4><span class="tag t-local">local</span>Sensitive video, weak links</h4>Video stays on the edge box. Events and keyframes leave, and wait in an on-disk outbox until the centre confirms them stored.</div>
+    <div class="card local"><h4><span class="tag t-local">local</span>Dust, night and haze</h4>No single source decides. Sensors and reports corroborate cameras; low confidence brings a person and a drone, not a public message.</div>
+    <div class="card local"><h4><span class="tag t-local">local</span>Arabic, English, residency</h4>Signs and public messages in both languages (KB-04). Models sit behind one interface, so a local model server can replace the API.</div>
+  </div>
+
+  <h2><span class="n">2</span>The solution at a glance</h2>
+  <figure style="width:90%;margin-left:auto;margin-right:auto">
+    <img src="../../diagrams/context.svg" alt="Solution context">
+    <figcaption>Colours mark the layer in every figure of this proposal. Only events, keyframes and commands cross the network; video stays on the edge box.</figcaption>
+  </figure>
+
+  <h2><span class="n">3</span>Data sources</h2>
+  <table>
+    <tr><th style="width:17%">Source</th><th style="width:17%">Arrives as</th><th>Turned into an event by</th><th style="width:12%">Reliability</th></tr>
+    <tr><td class="k">Pole cameras</td><td>Video, 24 fps</td><td>YOLO11s on the NPU, ByteTrack and scene rules (stopped vehicle, collision, congestion, person on the road); a vision model reads unsure keyframes</td><td class="num">0.70 rules<br>0.85 vision</td></tr>
+    <tr><td class="k">Environment sensors</td><td>PM10, smoke, CO, wind</td><td>Threshold rules (KB-03); the history is queried by the Investigation agent</td><td class="num">0.80</td></tr>
+    <tr><td class="k">Emergency dispatch</td><td>Call text, location</td><td>A language model extracts type, injuries, vehicles and hazards</td><td class="num">0.80</td></tr>
+    <tr><td class="k">Citizen reports</td><td>App text, location</td><td>The same extraction, at the lowest weight: a report is unverified</td><td class="num">0.65</td></tr>
+    <tr><td class="k">Drone, on request</td><td>Video from above</td><td>YOLO11s fine-tuned on VisDrone, then a vision model's verdict: confirmed, not seen or unclear</td><td class="num">0.85 rules<br>0.90 verdict</td></tr>
+  </table>
+
+  <div class="foot"><span>CogniCity · Solution design brief</span><span>1 / 2 · appendices A–D follow</span></div>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="run"><span><b>CogniCity</b> · Solution design brief</span><span>Technical proposal · December 2026</span></div>
+
+  <h2 style="margin-top:0"><span class="n">4</span>AI components for detection, classification, recommended actions and escalation</h2>
+  <table>
+    <tr><th style="width:14%">Function</th><th>Components</th><th style="width:10%">Runs on</th><th style="width:28%">Why it can be trusted</th></tr>
+    <tr><td class="k">Detection</td><td>YOLO11s (OpenVINO FP16), ByteTrack and readable scene rules for cameras; the aerial model for the drone; thresholds for sensors; text extraction for calls and reports. Each source ends as one <span class="mono">CityEvent</span></td><td><span class="tag t-edge">edge</span> NPU<br><span class="tag t-agent">centre</span> text</td><td>19–20 ms a frame, 36.6 FPS for the whole loop on one NPU; rules read and tuned per camera</td></tr>
+    <tr><td class="k">Correlation and classification</td><td>Events close in place, time and type join one incident. <b>Perception</b> reads each event; <b>Investigation</b> queries sensor history, traffic flow, weather and nearby events; <b>Planning</b> proposes type and severity</td><td><span class="tag t-agent">centre</span></td><td>The severity matrix (KB-02 Part B) sets a floor in code; confidence by fusion, each contribution shown</td></tr>
+    <tr><td class="k">Recommended actions</td><td><b>Planning</b> writes the plan from retrieved policy: BM25 and vector search over 200 clauses, re-ranked by a cross-encoder on OpenVINO. A policy check adds mandatory responders and drops citations not retrieved</td><td><span class="tag t-agent">centre</span></td><td>Every action cites an exact clause; retrieval MRR 0.947 on 46 labelled questions</td></tr>
+    <tr><td class="k">Escalation</td><td><b>Coordination</b> sends dispatch at once and drafts each gated message in the agency's format, in Arabic and English. The graph pauses; the duty officer approves, edits or rejects each item</td><td><span class="tag t-agent">centre</span><br><span class="tag t-human">console</span></td><td>KB-02 levels and timers in code; every model call, rule and decision in the audit trace</td></tr>
+    <tr><td class="k">Physical verification</td><td>The officer's approval launches the drone. The edge enforces a 60 s flight, battery floors, a low fixed height, land-now and link-loss landing, and refuses stale commands. The verdict returns as new evidence</td><td><span class="tag t-physical">edge</span> bridge</td><td>Agents recommend, a person launches; the limits survive a network failure</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Proven on the brief's example <span class="aside">recorded run of INC-1043, <span class="mono">docs/evidence/assignment_example/</span></span></h2>
+  <div class="box">
+    <p class="small" style="margin-bottom:.6mm">Input: camera congestion, a smoke reading and a citizen's accident report at King Fahd Rd / King Abdullah Rd</p>
+    <p class="result" style="margin-bottom:.6mm">Multi-vehicle collision<span class="sep">·</span>High<span class="sep">·</span>92% → 100% after the drone</p>
+    <p class="small">Supporting sources: Emergency Escalation Guide, Traffic Incident Response Procedures, Environmental Hazard and Aerial Verification Protocol, Responder and Public Messaging Standard (16 clauses). Actions: dispatch Red Crescent, Civil Defense and Traffic Police; notify traffic management, the environment authority and the duty officer; Level 2 escalation, diversion with road signs in Arabic and English, and drone verification on approval.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">29 s</div><div class="l">first alert to three emergency services dispatched</div></div>
+    <div class="kpi"><div class="v">44 s</div><div class="l">to the approval card, messages ready to send</div></div>
+    <div class="kpi"><div class="v">128 s</div><div class="l">to the incident confirmed by the drone's footage</div></div>
+    <div class="kpi"><div class="v">0</div><div class="l">public-facing actions sent before a person approved</div></div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Other scenarios</th><th>What the platform did</th></tr>
+    <tr><td class="k">Secondary collision</td><td>Two incidents, two plans. The first approval launched the drone; for the second the drone was busy, and the report says "not flown" instead of claiming the flight</td></tr>
+    <tr><td class="k">Dust storm</td><td>PM10 at 710 µg/m³ and slowing traffic: High, 90%. Speed-reduction signs requested at once (KB-03 §4.3); advisory and escalation on approval. The model proposed a drone flight; the code check removed it (PM10 ≥ 600, KB-03 §11.1)</td></tr>
+    <tr><td class="k">Unconfirmed report</td><td>A lone report of a vehicle fire: High, but Low confidence (24%). Responders go at once; the officer approves only the flight. The drone sees normal traffic, the officer confirms the false alarm, and the five units alerted are stood down (KB-04 §8.1)</td></tr>
+  </table>
+
+  <h2><span class="n">6</span>Resilience and scale</h2>
+  <table>
+    <tr><th style="width:25%">When this fails</th><th>The platform</th><th style="width:23%">Shown by</th></tr>
+    <tr><td>Roadside link or broker</td><td>Keeps events in the edge outbox and resends; the centre stores each once</td><td>Failure test: 58 events, 58 rows</td></tr>
+    <tr><td>A worker or agent runner</td><td>Another claims the job when its lease expires; the graph resumes from its checkpoint</td><td>Job-lease test</td></tr>
+    <tr><td>The language model or quota</td><td>One repair, then the fallback model; a circuit breaker skips a dead model; rule templates last</td><td>Seen live when a quota ran out</td></tr>
+    <tr><td>The embedding service</td><td>Retrieves with BM25 and the cross-encoder alone</td><td>MRR 0.85, against 0.57 before</td></tr>
+    <tr><td>The drone's video link</td><td>Hovers, then lands at 15 s; every flight ends by 60 s</td><td>Edge tests</td></tr>
+    <tr><td>Nobody answers the card</td><td>Escalation goes at 3 minutes, flagged for review; the rest waits</td><td>Graph tests</td></tr>
+  </table>
+  <p style="margin-top:1.8mm"><b>Scale.</b> Detection grows with the city, one edge box per junction: one NPU ran a 1280×720 stream at 36.6 FPS with the iGPU and CPU free, so cameras per box are sized per site. The API, workers and agent runners are stateless and scale out on Kubernetes; Postgres is the one part to run highly available. The same images run on a laptop, in a city data centre and on Google Kubernetes Engine (appendix C).</p>
+
+  <div class="foot"><span>Evidence: docs/evidence · docs/models.md · docs/decisions · experiments/retrieval/RESULTS.md</span><span>2 / 2</span></div>
+</section>
+
+<!-- ============================== APPENDIX A ============================== -->
+<section class="page appendix">
+  <div class="run"><span><b>CogniCity</b> · Solution design brief · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <h1>A. Why we chose what</h1>
+  <p class="lede">Each choice has a decision record in <span class="mono">docs/decisions/</span>: the context, the options, the reason and the evidence. Numbers are measured on the development machine (Intel Core Ultra 7 265K: CPU, Arc iGPU and AI Boost NPU).</p>
+  <table>
+    <tr><th style="width:23%">Decision</th><th style="width:27%">Considered instead</th><th>Deciding reason</th></tr>
+    <tr><td><b>Detection on the edge NPU</b>, OpenVINO</td><td>Stream video to the centre; iGPU; Jetson and DeepStream</td><td>Video stays at the site; 36.6 FPS on the NPU leaves the iGPU for decoding and a small vision model. The iGPU (34.4 FPS) is the fallback device</td></tr>
+    <tr><td><b>One event contract over MQTT 5</b>, confirmed end to end</td><td>Broker acknowledgement alone; Kafka from the edge; HTTP per event</td><td>A failure test lost 6 of 6 events with broker acknowledgement alone; the outbox with a stored-confirmation lost none</td></tr>
+    <tr><td><b>Four agents in one LangGraph graph</b></td><td>One large prompt; LlamaIndex Workflows; CrewAI or AutoGen; Google ADK</td><td>One job per agent can be tested and traced; checkpoints and <span class="mono">interrupt()</span> fit the approval step directly</td></tr>
+    <tr><td><b>Confidence by evidence fusion</b></td><td>The model's own percentage; a trained classifier; a Bayesian network</td><td>Reproducible and explainable: each source adds a documented amount; can be fitted to the city's incident history later</td></tr>
+    <tr><td><b>Clause-level policy retrieval</b>, rules in code</td><td>Fixed-size chunks; a separate vector database; trusting the model</td><td>Citations point at exact clauses; a fallback model once left out a Level 2 escalation and only the code check caught it</td></tr>
+    <tr><td><b>People approve what affects the public</b></td><td>Full automation; approval of everything</td><td>Ambulances must not wait for a click; closures, public messages, flights and downgrades must (KB-05)</td></tr>
+    <tr><td><b>Postgres as the one store</b></td><td>Kafka, Redis, a vector database and Celery</td><td>Events, vectors, text search, jobs, checkpoints and live updates in one transactional system at pilot scale</td></tr>
+    <tr><td><b>The drone as physical AI</b>: observe only</td><td>Autonomous launch; limits enforced in the centre</td><td>Aviation practice and KB-03 §10.5; limits on the edge survive a network failure</td></tr>
+    <tr><td><b>Aerial detector fine-tuned</b> on VisDrone</td><td>COCO weights from above</td><td>COCO found 0 vehicles in our drone clip; after 22 minutes of fine-tuning, 3 cars and the truck (mAP50 0.378 on VisDrone validation)</td></tr>
+    <tr><td><b>Language models behind one interface</b></td><td>Calling a provider's SDK from each agent</td><td>Repair, fallback, circuit breaker and templates in one place; a local model server swaps in for data residency</td></tr>
+    <tr><td><b>Containers, Compose and Helm</b></td><td>Installing services on hosts</td><td>The same images from a laptop to a data centre to GKE; health checks and resource limits declared once</td></tr>
+    <tr><td><b>Open source leveraged</b>; Metro AI Suite mapped</td><td>Building on a closed platform; building everything</td><td>Mature parts where they exist; our code is the event contract, the agents, the policy checks and the console. The edge node maps onto Metro AI Suite's DL Streamer Pipeline Server and MQTT for production</td></tr>
+  </table>
+
+  <h2><span class="n">A2</span>What was measured, and where to check it</h2>
+  <table>
+    <tr><th style="width:26%">Measure</th><th>Result</th><th style="width:27%">Evidence</th></tr>
+    <tr><td>Detection on the NPU, 1280×720</td><td>19–20 ms a frame; 36.6 FPS for the whole loop (Arc iGPU: 34.4 FPS)</td><td class="mono">docs/models.md</td></tr>
+    <tr><td>Aerial detector, fine-tuned</td><td>mAP50 0.378 (cars 0.532); on our drone clip, 0 vehicles before and 3 cars and the truck after</td><td class="mono">docs/models.md, experiments/</td></tr>
+    <tr><td>Policy retrieval, 46 labelled questions</td><td>Hit@1 0.913, MRR@10 0.947; without the embedding service 0.85, where plain full-text scored 0.57</td><td class="mono">experiments/retrieval/RESULTS.md</td></tr>
+    <tr><td>Event delivery under failure</td><td>58 of 58 events stored exactly once; after a broker restart 6 of 6 (0 of 6 before the outbox)</td><td class="mono">docs/decisions/002</td></tr>
+    <tr><td>The brief's example, end to end</td><td>29 s to dispatch, 44 s to the approval card, 128 s to confirmation by the drone; 92% → 100%</td><td class="mono">docs/evidence/assignment_example/</td></tr>
+    <tr><td>Automated tests</td><td>79 in the centre (graph, policy, retrieval, API, database), 21 on the edge (scene rules, outbox, drone bridge)</td><td class="mono">centre/tests, edge/tests</td></tr>
+  </table>
+
+  <h2><span class="n">A3</span>Where the prototype stands, honestly</h2>
+  <ul>
+    <li>The language models today are Google's Gemini over its API (<span class="mono">gemini-4-hydrogen</span> for the agents, <span class="mono">gemini-3.5-flash</span> as fallback and for the operator assistant). A sovereign deployment needs a local model server and a re-run of the evaluation with the chosen model.</li>
+    <li>The detectors were measured on public and staged clips, not on the city's own cameras at night, in dust or in heat haze. Commissioning includes measuring them per camera and fine-tuning where needed.</li>
+    <li>Drone flights so far are recordings replayed through the real edge bridge. The Tello EDU is only a lab unit; the city would fly an approved docked drone (e.g. DJI Dock 2, Matrice 3D) registered with GACA.</li>
+    <li>Confidence weights are documented assumptions until the city's incident history allows them to be fitted.</li>
+  </ul>
+  <div class="foot"><span>CogniCity · Solution design brief · Appendix A</span><span>A</span></div>
+</section>
+
+<!-- ============================== APPENDIX B ============================== -->
+<section class="page appendix">
+  <div class="run"><span><b>CogniCity</b> · Solution design brief · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <h1>B. The models, and what they see</h1>
+  <table>
+    <tr><th style="width:24%">Model</th><th>Job</th><th style="width:20%">Runs on</th><th style="width:25%">Measured</th></tr>
+    <tr><td><b>YOLO11s</b>, COCO</td><td>Vehicles and people in pole-camera video</td><td>Edge NPU, OpenVINO FP16</td><td>19–20 ms per frame; 36.6 FPS whole loop</td></tr>
+    <tr><td><b>YOLO11s</b>, fine-tuned on VisDrone</td><td>The same, seen from a drone</td><td>Edge NPU, OpenVINO FP16</td><td>mAP50 0.378 (cars 0.532); 17 ms</td></tr>
+    <tr><td><b>ByteTrack</b></td><td>One id per vehicle across frames</td><td>Edge CPU</td><td>Ids survive 2 s of occlusion</td></tr>
+    <tr><td><b>MiniLM-L6 cross-encoder</b></td><td>Re-ranks policy clauses</td><td>Centre CPU, OpenVINO</td><td>66–72 ms for 20 clauses</td></tr>
+    <tr><td><b>gemini-embedding-2</b></td><td>Vectors for clauses and questions</td><td>API</td><td>Dense alone Hit@1 0.935</td></tr>
+    <tr><td><b>gemini-4-hydrogen</b></td><td>The four agents; reading keyframes</td><td>API (local server for sovereign)</td><td>5 calls, 39–59 s per analysis</td></tr>
+    <tr><td><b>gemini-3.5-flash</b></td><td>Operator assistant; fallback for the agents</td><td>API</td><td>Takes over when the main model fails</td></tr>
+  </table>
+  <div class="cols" style="margin-top:3mm">
+    <figure><img class="shot" src="../../img/fixed_cam_yolo11s.jpg" alt="Pole camera detections"><figcaption>Pole camera: YOLO11s on the NPU, tracked vehicles with ids.</figcaption></figure>
+    <figure><img class="shot" src="../../img/models/visdrone_val_predictions.jpg" alt="VisDrone validation predictions"><figcaption>Aerial model on VisDrone validation images after fine-tuning.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <figure><img class="shot" src="../../img/drone_coco_yolo11s.jpg" alt="Drone view, COCO weights"><figcaption>Before: COCO weights from above find no vehicles.</figcaption></figure>
+    <figure><img class="shot" src="../../img/drone_visdrone_yolo11s.jpg" alt="Drone view, VisDrone weights"><figcaption>After 22 minutes of fine-tuning: three cars and the truck.</figcaption></figure>
+  </div>
+  <figure style="width:70%;margin:1mm auto"><img src="../../img/models/visdrone_training_curves.png" alt="Training curves"><figcaption>Fine-tuning on VisDrone: 50 epochs on one RTX 4090. Losses fall and mAP rises without a validation gap. Dataset licence: research use; production needs the city's own aerial footage.</figcaption></figure>
+  <div class="foot"><span>CogniCity · Solution design brief · Appendix B · full model cards in docs/models.md</span><span>B</span></div>
+</section>
+
+<!-- ============================== APPENDIX C ============================== -->
+<section class="page appendix">
+  <div class="run"><span><b>CogniCity</b> · Solution design brief · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <h1>C. Edge pipeline and deployment</h1>
+  <h2><span class="n">C1</span>The edge pipeline on one box</h2>
+  <figure><img src="../../diagrams/edge.svg" alt="Edge pipeline"></figure>
+  <h2><span class="n">C2</span>One codebase, three places to run it</h2>
+  <figure><img src="../../diagrams/deployment.svg" alt="Deployment"><figcaption>The demonstration runs on one laptop. The data-centre and cloud columns are the proposed production options; their sizing is an estimate until the pilot measures real load.</figcaption></figure>
+  <div class="foot"><span>CogniCity · Solution design brief · Appendix C</span><span>C</span></div>
+</section>
+
+<!-- ============================== APPENDIX D ============================== -->
+<section class="page appendix">
+  <div class="run"><span><b>CogniCity</b> · Solution design brief · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <h1>D. The duty officer's console</h1>
+  <p class="lede">The brief's example, as the duty officer saw it (INC-1043). The map shows cameras, sensors, the responders' stations and the drone; the right-hand panel is the incident.</p>
+  <figure><img class="shot" src="../../evidence/assignment_example/04_approval.png" alt="Console with the approval card"><figcaption>44 s after the first alert: three services already dispatched, and the approval card listing the exact messages still to send.</figcaption></figure>
+  <div class="cols-3" style="width:92%;margin:0 auto">
+    <figure><img class="shot" src="../../evidence/assignment_example/04_approval_panel.png" alt="Approval card"><figcaption>The approval card: diversion, escalation and drone flight, each approved or rejected on its own.</figcaption></figure>
+    <figure><img class="shot" src="../../evidence/assignment_example/07_assessment_panel.png" alt="Assessment"><figcaption>After the drone: 100%, the situation, and why the severity is High.</figcaption></figure>
+    <figure><img class="shot" src="../../evidence/assignment_example/07_trace_panel.png" alt="Audit trace"><figcaption>The audit trace: every agent step, model call, rule and decision, with timings.</figcaption></figure>
+  </div>
+  <div class="foot"><span>CogniCity · Solution design brief · Appendix D · all screenshots in docs/evidence/</span><span>D</span></div>
+</section>
+
+</body>
+</html>

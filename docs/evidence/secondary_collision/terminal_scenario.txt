@@ -1,0 +1,232 @@
+$ docker compose exec api python -m cognicity.scenario data/scenarios/secondary_collision.yaml --close-open --out /data/media/demo/secondary_collision
+  closed 1 open incidents from earlier runs
+scenario: Secondary collision in the queue behind a crash
+  10 context events stored (traffic counts, sensor readings)
+  collision_suspected camera:cam-int-a-01     -> INC-1041
+  dispatch_call      dispatch:cad-997          -> INC-1041
+  citizen_report     citizen:citizen-app      -> INC-1042
+  collision_suspected camera:cam-kfr-n-07     -> INC-1042
+  note: events went to 2 incidents: ['INC-1041', 'INC-1042']
+  [    0 s] INC-1041 new
+  [    0 s] INC-1042 new
+  [    3 s] INC-1041 analysing
+  [    4 s] INC-1042 analysing
+  [   56 s] INC-1041 awaiting_approval
+  duty officer (COC duty officer (demo)) on INC-1041: approve
+  drone flight M-4dabdc40 launched for INC-1041 (the approval confirms it)
+  [   58 s] INC-1041 active
+  [   58 s] M-4dabdc40 taking_off
+  [   60 s] M-4dabdc40 on_scene
+  [   69 s] INC-1042 awaiting_approval
+  duty officer (COC duty officer (demo)) on INC-1042: approve
+  drone not launched for INC-1042: drone-tello-01 is already on a flight
+  [   70 s] INC-1042 active
+  [   76 s] INC-1041 analysing
+  [  152 s] INC-1041 active
+  [  152 s] M-4dabdc40 landed
+
+# INC-1041: Multi-vehicle collision
+
+**Location:** Intersection A - King Fahd Rd / King Abdullah Rd  
+**Severity:** High  
+**Confidence:** 100% (High)  
+**Status:** active
+
+Confirmed High-severity 3-vehicle collision at Intersection A (King Fahd Rd / King Abdullah Rd, INT-A) with 100% confidence, suspected casualties (neck pain), occupants standing on the roadway, and 4 lanes blocked causing heavy stopped congestion. Recommend immediate dispatch of Red Crescent and Traffic Police, notification of Traffic Management and the COC Duty Officer, pre-approved lane diversions, observe-only drone monitoring, and duty-officer-approved Level 2 escalation. Alerted at once: Saudi Red Crescent (997), Traffic Police (993). Notified: Traffic Management Centre, COC duty officer. Approved in an earlier run: diversion, escalation broadcast.
+
+## Why this severity
+- KB-02 §10.2: multi vehicle collision is High by default
+- KB-02 §10.2: collision with suspected casualties
+- KB-02 §10.2: collision with 4 lanes blocked
+- Planner: Rule-based minimum severity is High per KB-05 §5.1 and KB-02 §10.2 because the incident is a confirmed multi-vehicle collision involving 3 vehicles, suspected casualties (one driver reporting neck pain), and 4 lanes blocked, with no fire, smoke, or trapped persons reported to warrant Critical.
+
+## Evidence
+| Time (AST) | Source | Read by | Observation | Relation |
+|---|---|---|---|---|
+| 11:41:38 | camera:cam-int-a-01 | rule | Two vehicles stopped in contact after one braked hard (track 14 decelerated from 1.3 to 0 box-heights/s) | direct |
+| 11:42:03 | dispatch:cad-997 | llm_text | Two cars crashed in the King Fahd / King Abdullah intersection, blocking northbound lanes, with one driver rep | direct |
+| 11:50:47 | drone:drone-tello-01 | llm_vision | A multi-vehicle collision scene is visible in the center of the intersection, with several passenger vehicles  | direct |
+
+Confidence 100%: log-odds evidence fusion with documented source reliabilities (KB-02 §12). Contributions (log-odds): camera:cam-int-a-01 direct +2.23, dispatch:cad-997 direct +2.77, drone:drone-tello-01 direct +3.58
+
+Investigation tools used: nearby_events, traffic_flow, weather
+
+## Recommended actions
+| # | Action | Responder | Status | Policy |
+|---|---|---|---|---|
+| 1 | Dispatch Saudi Red Crescent Authority (997) from Red Crescent Station - Al Olaya (4.6 km) approaching from the north-west via Al Takhassusi St to Intersection A (King Fahd Rd / King Abdullah Rd, INT-A) for EMS triage and transport to Olaya Medical Complex (3.0 km); alert includes 3 vehicles involved, suspected casualty with neck pain, people on roadway, no fire or smoke, and Traffic Police responding. | Saudi Red Crescent (997) | sent in an earlier run | KB-01 §4.1, KB-02 §5.1, KB-04 §3.1 |
+| 2 | Dispatch Traffic Police (993) from Traffic Police - North Sector (2.1 km) approaching from the north-west via Al Takhassusi St to Intersection A (King Fahd Rd / King Abdullah Rd, INT-A) to secure the 3-vehicle collision scene across 4 blocked lanes, clear pedestrians from the roadway, and coordinate with Red Crescent. | Traffic Police (993) | sent in an earlier run | KB-01 §4.1, KB-02 §5.1, KB-04 §3.1 |
+| 3 | Notify Traffic Management Centre of High-severity 3-vehicle collision INC-1041 blocking 4 lanes at Intersection A (King Fahd Rd / King Abdullah Rd, INT-A) with heavy stopped congestion at cam-int-a-01 to adjust traffic signals and manage corridor flow. | Traffic Management Centre | sent | KB-01 §4.1 |
+| 4 | Recommend duty-officer approval to activate pre-approved diversions at INT-A for 4 blocked lanes: divert Northbound King Fahd Rd early at Al Takhassusi St north to Northern Ring Rd, Eastbound King Abdullah Rd via Olaya St northbound to Imam Saud bin Abdulaziz Rd, Westbound King Abdullah Rd via Al Takhassusi St southbound, and divert heavy vehicles over 3.5 tonnes at the previous major interchange. | Traffic Management Centre | approved in an earlier run; not sent again | KB-01 §10.1, KB-01 §10.2, KB-01 §11.4 |
+| 5 | Notify the COC Duty Officer within 2 minutes of High-severity classification for INC-1041 at Intersection A (King Fahd Rd / King Abdullah Rd, INT-A) with 100% (High) confidence, summary of 3 vehicles, suspected casualties, 4 lanes blocked, and recommended actions for approval and recording. | COC duty officer | sent | KB-02 §2.2, KB-02 §4.1, KB-02 §5.1, KB-02 §5.2 |
+| 6 | Recommend Level 2 (City) escalation broadcast upon COC Duty Officer confirmation, activating a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense for INC-1041 at Intersection A (King Fahd Rd / King Abdullah Rd, INT-A) and recording the approving officer. | COC duty officer | approved in an earlier run; not sent again | KB-02 §3.3, KB-02 §5.1, KB-04 §4.2 |
+
+## Duty officer decision
+not_required by -
+
+## Messages sent
+**Traffic Management Centre** (automatic, notification)
+
+> الحادث INC-1041 تصادم متعدد المركبات. الخطورة عالية، الثقة عالية (100%). الموقع: التقاطع أ - طريق الملك فهد / طريق الملك عبدالله (24.7413, 46.6578). المعلومات: تورط 3 مركبات، إصابات محتملة، أشخاص على الطريق، إغلاق 4 مسارات وازدحام شديد متوقف عند cam-int-a-01. التوجه: الحذر من المسارات المغلقة والمشاة. الجهات الأخرى المستجيبة: الهلال الأحمر، المرور. الإجراء المطلوب: تعديل الإشارات المرورية وإدارة انسيابية المحور.
+>
+> INC-1041 Multi-vehicle collision. Severity High, confidence High (100%). Location: Intersection A - King Fahd Rd / King Abdullah Rd (24.7413, 46.6578). Known: 3 vehicles involved, possible injuries, occupants on roadway, 4 lanes blocked, heavy stopped congestion at cam-int-a-01. Approach: exercise caution near blocked lanes and pedestrians. Other agencies responding: Red Crescent, Traffic Police. Action requested: adjust traffic signals and manage corridor flow.
+
+**COC duty officer** (automatic, notification)
+
+> الحادث INC-1041 تصادم متعدد المركبات. الخطورة عالية، الثقة عالية (100%). الموقع: التقاطع أ - طريق الملك فهد / طريق الملك عبدالله (24.7413, 46.6578). المعلومات: تورط 3 مركبات، إصابات محتملة، أشخاص على الطريق، إغلاق 4 مسارات وازدحام شديد متوقف. التوجه: التنسيق عن بُعد ومراقبة مداخل المحور. الجهات الأخرى المستجيبة: الهلال الأحمر، المرور. الإجراء المطلوب: تسجيل التصنيف عالي الخطورة خلال دقيقتين ومراجعة التحويلات المقترحة والمراقبة بالدرون والتصعيد للمستوى 2.
+>
+> INC-1041 Multi-vehicle collision. Severity High, confidence High (100%). Location: Intersection A - King Fahd Rd / King Abdullah Rd (24.7413, 46.6578). Known: 3 vehicles involved, possible injuries, occupants on roadway, 4 lanes blocked with heavy stopped congestion. Approach: coordinate remotely and monitor corridor access. Other agencies responding: Red Crescent, Traffic Police. Action requested: log High-severity classification within 2 minutes and review recommended diversions, drone observation, and Level 2 escalation.
+
+## Drafts not sent
+- Traffic Management Centre (notification): approved in an earlier run; not sent again
+- COC duty officer (escalation broadcast): approved in an earlier run; not sent again
+
+## Supporting sources
+- **KB-01 §4.1** KB-01 Traffic Incident Response Procedures > 4. Mandatory responders by incident type: "**Multi-vehicle collision**: dispatch Saudi Red Crescent Authority (emergency medical services, 997), Traffic Police (993) and notify the Traffic Management Cen..."
+- **KB-02 §5.1** KB-02 Emergency Escalation Guide > 5. Duty-officer approval: "Escalations at High severity or above require confirmation by the COC duty officer before the escalation notification is broadcast to partner agencies. Life-sav..."
+- **KB-04 §3.1** KB-04 Responder and Public Messaging Standard > 3. Responder alerts: "A responder alert contains, in this order:
+- incident identifier and type;
+- severity and confidence band;
+- location: name, road and direction, and coordinates..."
+- **KB-01 §10.1** KB-01 Traffic Incident Response Procedures > 10. When diversion is required: "A diversion plan shall be activated when two or more lanes in one direction are blocked, regardless of incident type...."
+- **KB-01 §10.2** KB-01 Traffic Incident Response Procedures > 10. When diversion is required: "A diversion plan shall be activated for any collision, vehicle fire or road obstruction classified High or Critical under KB-02...."
+- **KB-01 §11.4** KB-01 Traffic Incident Response Procedures > 11. Choosing the diversion route: "Heavy vehicles (more than 3.5 tonnes) shall be diverted at the previous major interchange, not at the last exit before the scene...."
+- **KB-02 §2.2** KB-02 Emergency Escalation Guide > 2. Notification rules: "**High severity and above**: the COC duty officer must always be notified, regardless of the incident type. The notification shall include the recommended actio..."
+- **KB-02 §4.1** KB-02 Emergency Escalation Guide > 4. Timelines: "Notification of the COC duty officer for High severity: within 2 minutes of classification...."
+- **KB-02 §5.2** KB-02 Emergency Escalation Guide > 5. Duty-officer approval: "The duty officer may approve, modify (for example change severity) or reject the recommended escalation. The decision, the officer's identity and a short justif..."
+- **KB-02 §3.3** KB-02 Emergency Escalation Guide > 3. Escalation levels: "**Level 2 - City**: the COC activates a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent and Civil Defense. Applies to Hig..."
+- **KB-04 §4.2** KB-04 Responder and Public Messaging Standard > 4. Escalation notices: "An escalation notice at High severity or above is broadcast to partner agencies only after duty-officer approval (KB-02 section 5.1). The notice records the app..."
+- **KB-02 §10.2** KB-02 Emergency Escalation Guide > 10. Severity criteria > 10.2 High: "An incident is High, unless it is Critical, when any of the following holds:
+- The incident type is a multi-vehicle collision, a vehicle fire, or a pedestrian s..."
+
+_Language model: 6 calls (0 failed), 71.4 s in total, models gemini-4-hydrogen; policy check passed on attempt 1._
+
+saved to /data/media/demo/secondary_collision/INC-1041/ (report.md, report.json, trace.json: 54 trace records)
+
+# INC-1042: Multi-vehicle collision
+
+**Location:** Citizen GPS on King Fahd Rd northbound, south of Intersection A  
+**Severity:** High  
+**Confidence:** 95% (High)  
+**Status:** active
+
+Secondary two-vehicle rear-end collision (INC-1042) on King Fahd Rd northbound south of Intersection A at the tail of the stationary queue from INC-1041 (1013 m north); airbags deployed with no casualties, trapped persons, or fire/smoke reported (95% High confidence). Alerted at once: Saudi Red Crescent (997), Traffic Police (993). Notified: Traffic Management Centre, COC duty officer. Sent after the duty officer's decision: diversion, escalation broadcast. Approved, but the drone could not fly: drone verification.
+
+## Why this severity
+- KB-02 §10.2: multi vehicle collision is High by default
+- Planner: Multi-vehicle collision (2 vehicles, airbags deployed) on King Fahd Rd northbound south of Intersection A is High by default under KB-02 §10.2 and KB-05 §5.1; no fire, smoke, casualties, or trapped persons are reported to warrant Critical.
+
+## Evidence
+| Time (AST) | Source | Read by | Observation | Relation |
+|---|---|---|---|---|
+| 11:49:08 | citizen:citizen-app | llm_text | A car crashed into the back of stopped traffic on King Fahd Road northbound south of Intersection A, causing a | direct |
+| 11:49:38 | camera:cam-kfr-n-07 | rule | Fast vehicle stopped in contact with the last vehicle of a stationary queue | direct |
+
+Confidence 95%: log-odds evidence fusion with documented source reliabilities (KB-02 §12). Contributions (log-odds): citizen:citizen-app direct +2.00, camera:cam-kfr-n-07 direct +2.23
+
+## Linked incidents
+- **INC-1041** (cause): A two-car crash 1013 m north at Intersection A occurred ~7.5 minutes earlier and blocked northbound lanes, creating the stationary queue into which INC-1042 collided.
+
+Investigation tools used: nearby_events, traffic_flow, weather
+
+## Recommended actions
+| # | Action | Responder | Status | Policy |
+|---|---|---|---|---|
+| 1 | Dispatch Saudi Red Crescent EMS (997) from Red Crescent Station - Al Olaya to King Fahd Rd northbound south of Intersection A, approaching from the north-west, for medical triage and transport to Olaya Medical Complex if injuries are identified. | Saudi Red Crescent (997) | sent | KB-01 §4.1, KB-02 §5.1, KB-04 §3.1 |
+| 2 | Dispatch Traffic Police (993) from Traffic Police - North Sector to King Fahd Rd northbound south of Intersection A, approaching from the north-west, to secure the two-vehicle collision scene and coordinate traffic control with INC-1041. | Traffic Police (993) | sent | KB-01 §4.1, KB-02 §5.1, KB-04 §3.1 |
+| 3 | Notify Traffic Management Centre to adjust traffic signals along King Fahd Rd northbound south of Intersection A, manage traffic flow behind the INC-1041 queue, and keep upstream VMS warnings active until the queue has cleared. | Traffic Management Centre | sent | KB-01 §4.1, KB-01 §7.2 |
+| 4 | Recommend duty-officer approval to activate a diversion plan for King Fahd Rd northbound upstream of the scene south of Intersection A (no pre-approved diversion on file), diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit. | Traffic Management Centre | sent after approval | KB-01 §10.2, KB-01 §11.4 |
+| 5 | Notify the COC duty officer within 2 minutes of classification regarding High-severity multi-vehicle collision INC-1042 (95% High confidence) on King Fahd Rd northbound south of Intersection A with all recommended actions for review and approval. | COC duty officer | sent | KB-02 §2.2, KB-02 §4.1, KB-02 §5.2 |
+| 6 | Recommend duty-officer approval to initiate Level 2 City escalation by activating a COC multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent, and Civil Defense and broadcasting the escalation notice to partner agencies. | COC duty officer | sent after approval | KB-02 §3.3, KB-02 §5.1, KB-04 §4.2 |
+| 7 | Recommend tasking the nearest available unit from the Drone Unit to King Fahd Rd northbound south of Intersection A for observe-only aerial verification at 60 metres or higher with no descent over responders to verify lane blockage and queue extent. | Drone unit | not_flown | KB-03 §10.1, KB-01 §3.4, KB-03 §14.1 |
+
+## Duty officer decision
+approve by COC duty officer (demo): Approved; queue protection on King Fahd Rd northbound.
+Drone not flown: drone-tello-01 is already on a flight.
+
+## Messages sent
+**Saudi Red Crescent (997)** (immediate, dispatch)
+
+> INC-1042 | تصادم متعدد المركبات | الخطورة: عالية، الثقة: عالية | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | عدد المركبات: 2 | جهات مستجيبة أخرى: المرور (993) | المطلوب: الفرز الطبي ونقل المصابين
+>
+> INC-1042 | Multi-vehicle collision | HIGH, confidence High | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | 2 vehicles involved | Also responding: Traffic Police (993) | Requested: EMS triage and transport
+
+**Traffic Police (993)** (immediate, dispatch)
+
+> INC-1042 | تصادم متعدد المركبات | الخطورة: عالية، الثقة: عالية | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | عدد المركبات: 2 | جهات مستجيبة أخرى: هيئة الهلال الأحمر السعودي (997) | المطلوب: تأمين الموقع وتنظيم حركة المرور
+>
+> INC-1042 | Multi-vehicle collision | HIGH, confidence High | Citizen GPS on King Fahd Rd northbound, south of Intersection A (24.7327, 46.6611) | 2 vehicles involved | Also responding: Saudi Red Crescent (997) | Requested: secure the scene and control traffic
+
+**Traffic Management Centre** (automatic, notification)
+
+> بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تعديل الإشارات المرورية على طريق الملك فهد شمالاً جنوب التقاطع أ، وإدارة التدفق خلف طابور INC-1041، وإبقاء تحذيرات اللوحات الإرشادية نشطة حتى زوال الازدحام.
+>
+> INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Adjust signals on King Fahd Rd NB south of Intersection A, manage flow behind INC-1041 queue, and keep upstream VMS warnings active until queue clears.
+
+**COC duty officer** (automatic, notification)
+
+> بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: إشعار فوري خلال دقيقتين من التصنيف بشأن الحادث عالي الخطورة INC-1042 مع الإجراءات الموصى بها لمراجعة ضابط المناوبة.
+>
+> INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Immediate notification within 2 minutes of classification for High-severity incident INC-1042 with recommended response actions submitted for duty-officer review.
+
+**Traffic Management Centre** (after_approval, notification)
+
+> بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد باتجاه الشمال، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً مع الانتباه للطابور المتوقف. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل خطة تحويل مروري على طريق الملك فهد شمالاً قبل الموقع جنوب التقاطع أ، وتحويل المركبات الثقيلة فوق 3.5 طن عند التقاطع الرئيسي السابق بدلاً من المخرج الأخير.
+>
+> INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2 vehicles in secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire reported. Approach: From south upstream on King Fahd Rd NB; expect queue. Responding: Red Crescent, Traffic Police. Action: Activate diversion plan on King Fahd Rd NB upstream south of Intersection A, diverting heavy vehicles over 3.5 tonnes at the previous major interchange rather than the last exit.
+
+**COC duty officer** (after_approval, escalation broadcast)
+
+> بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: تفعيل تصعيد المدينة للمستوى 2 (KB-04 §4.1، ثقة 95%): تشغيل خلية تنسيق مركز العمليات بضباط ارتباط من المرور والهلال الأحمر والدفاع المدني، وتنفيذ التحويل والتحقق بالدرون، وبث الإشعار.
+>
+> INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Initiate Level 2 City escalation (KB-04 §4.1, 95% confidence): activate COC cell with Traffic Police, Red Crescent, and Civil Defense liaisons, apply diversion and drone verification, and broadcast notice.
+
+**Drone unit** (after_approval, notification)
+
+> بلاغ INC-1042 حادث تصادم متعدد المركبات. الخطورة: عالية، الثقة: عالية (95%). الموقع: طريق الملك فهد شمالاً، جنوب التقاطع أ (24.7327, 46.6611). المعطيات: تصادم خلفي ثانوي لمركبتين في ذيل طابور INC-1041 (1013 م شمالاً) دون احتجاز أو حريق. المسار: الوصول من الجنوب على طريق الملك فهد شمالاً. الجهات المشاركة: الهلال الأحمر، شرطة المرور. المطلوب: توجيه أقرب وحدة درون متاحة إلى الموقع للتحقق الجوي بالمراقبة فقط على ارتفاع 60 متراً فأعلى دون النزول فوق المستجيبين، للتحقق من انسداد المسارات وامتداد الطابور.
+>
+> INC-1042 Multi-vehicle collision. Severity: High, Confidence: High (95%). Location: King Fahd Rd NB, south of Intersection A (24.7327, 46.6611). Known: 2-vehicle secondary rear-end collision at tail of INC-1041 queue (1013 m north); no entrapment or fire. Approach: Upstream from south on King Fahd Rd NB. Responding: Red Crescent, Traffic Police. Action: Task nearest available drone unit to scene for observe-only aerial verification at 60 m or higher with no descent over responders to verify lane blockage and queue extent.
+
+## Drafts not sent
+- Drone unit (notification): not approved
+
+## Public advisory
+تنبيه مروري: يُتوقع ازدحام شديد وإغلاق جزئي للمسارات على طريق الملك فهد باتجاه الشمال جنوب التقاطع أ بسبب حادث مروري. يُنصح السائقون بالخروج قبل التقاطع أ واستخدام الطرق البديلة الموازية، مع تحويل المركبات الثقيلة عند التقاطع الرئيسي السابق.
+
+Traffic advisory: Expect heavy delays and lane closures on King Fahd Rd northbound south of Intersection A due to a traffic incident. Motorists are advised to exit before Intersection A and use alternative parallel routes; heavy vehicles should divert at the previous major interchange.
+
+## VMS
+```
+حادث مروري أمامكم
+الملك فهد شمالا
+اسلك طريقا بديلا
+
+INCIDENT AHEAD
+KING FAHD RD NB
+SEEK ALT ROUTE
+```
+
+## Supporting sources
+- **KB-01 §4.1** KB-01 Traffic Incident Response Procedures > 4. Mandatory responders by incident type: "**Multi-vehicle collision**: dispatch Saudi Red Crescent Authority (emergency medical services, 997), Traffic Police (993) and notify the Traffic Management Cen..."
+- **KB-02 §5.1** KB-02 Emergency Escalation Guide > 5. Duty-officer approval: "Escalations at High severity or above require confirmation by the COC duty officer before the escalation notification is broadcast to partner agencies. Life-sav..."
+- **KB-04 §3.1** KB-04 Responder and Public Messaging Standard > 3. Responder alerts: "A responder alert contains, in this order:
+- incident identifier and type;
+- severity and confidence band;
+- location: name, road and direction, and coordinates..."
+- **KB-01 §7.2** KB-01 Traffic Incident Response Procedures > 7. Clearance and recovery: "Secondary incident risk is highest within 30 minutes after the primary incident; VMS warnings shall remain active until the queue has cleared...."
+- **KB-01 §10.2** KB-01 Traffic Incident Response Procedures > 10. When diversion is required: "A diversion plan shall be activated for any collision, vehicle fire or road obstruction classified High or Critical under KB-02...."
+- **KB-01 §11.4** KB-01 Traffic Incident Response Procedures > 11. Choosing the diversion route: "Heavy vehicles (more than 3.5 tonnes) shall be diverted at the previous major interchange, not at the last exit before the scene...."
+- **KB-02 §2.2** KB-02 Emergency Escalation Guide > 2. Notification rules: "**High severity and above**: the COC duty officer must always be notified, regardless of the incident type. The notification shall include the recommended actio..."
+- **KB-02 §4.1** KB-02 Emergency Escalation Guide > 4. Timelines: "Notification of the COC duty officer for High severity: within 2 minutes of classification...."
+- **KB-02 §5.2** KB-02 Emergency Escalation Guide > 5. Duty-officer approval: "The duty officer may approve, modify (for example change severity) or reject the recommended escalation. The decision, the officer's identity and a short justif..."
+- **KB-02 §3.3** KB-02 Emergency Escalation Guide > 3. Escalation levels: "**Level 2 - City**: the COC activates a multi-agency coordination cell with liaison officers from Traffic Police, Red Crescent and Civil Defense. Applies to Hig..."
+- **KB-04 §4.2** KB-04 Responder and Public Messaging Standard > 4. Escalation notices: "An escalation notice at High severity or above is broadcast to partner agencies only after duty-officer approval (KB-02 section 5.1). The notice records the app..."
+- **KB-03 §10.1** KB-03 Environmental Hazard and Aerial Verification Protocol > 10. Tasking and authorisation: "Every newly opened incident of Medium severity or above is recommended for aerial verification. The recommendation appears on the operator console with the inci..."
+- **KB-01 §3.4** KB-01 Traffic Incident Response Procedures > 3. Detection and verification: "The city drone unit flies a continuous patrol of traffic hotspots and streams video at all times. Every newly opened incident of Medium severity or above is rec..."
+- **KB-03 §14.1** KB-03 Environmental Hazard and Aerial Verification Protocol > 14. Drone privacy and data handling: "Drone video is used only for incident verification. It is not used for identification of individuals or for enforcement...."
+- **KB-02 §10.2** KB-02 Emergency Escalation Guide > 10. Severity criteria > 10.2 High: "An incident is High, unless it is Critical, when any of the following holds:
+- The incident type is a multi-vehicle collision, a vehicle fire, or a pedestrian s..."
+
+_Language model: 6 calls (0 failed), 60.1 s in total, models gemini-4-hydrogen; policy check passed on attempt 1._
+
+saved to /data/media/demo/secondary_collision/INC-1042/ (report.md, report.json, trace.json: 32 trace records)

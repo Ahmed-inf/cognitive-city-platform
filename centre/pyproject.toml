@@ -1,0 +1,35 @@
+[project]
+name = "cognicity-centre"
+version = "0.2.0"
+description = "Operations centre: event ingest, correlation, LangGraph incident agents, RAG, API"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "contracts",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic-settings>=2.4",
+    "psycopg[binary,pool]>=3.2",
+    "paho-mqtt>=2.1",
+    "google-genai>=1.0",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-postgres>=2.0",
+    "pyyaml>=6",
+    "httpx>=0.27",
+    "python-multipart>=0.0.9",
+    "openvino>=2026.0",
+    "tokenizers>=0.21,<1.0",
+    "numpy>=2.0",
+]
+
+[project.scripts]
+cognicity-worker = "cognicity.worker:main"
+
+[tool.uv.sources]
+contracts = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cognicity"]

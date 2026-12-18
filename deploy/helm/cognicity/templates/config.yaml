@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "cognicity.name" . }}-settings
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+data:
+  MQTT_URL: {{ include "cognicity.mqttUrl" . | quote }}
+  MEDIA_ROOT: /data/media
+  WORKER_THREADS: {{ .Values.agents.threads | quote }}
+  {{- range $k, $v := .Values.env }}
+  {{ $k }}: {{ $v | quote }}
+  {{- end }}
+{{- if .Values.postgres.enabled }}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ include "cognicity.name" . }}-db
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  POSTGRES_PASSWORD: {{ .Values.postgres.password | quote }}
+  DATABASE_URL: {{ printf "postgresql://cognicity:%s@%s-postgres:5432/cognicity" .Values.postgres.password (include "cognicity.name" .) | quote }}
+{{- end }}
+{{- if not .Values.media.hostPath }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "cognicity.name" . }}-media
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+spec:
+  accessModes: [{{ .Values.media.accessMode }}]
+  {{- with .Values.media.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.media.storage }}
+{{- end }}

@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "cognicity.name" . }}-agents
+  labels: {{- include "cognicity.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.agents.replicas }}
+  selector:
+    matchLabels: {{- include "cognicity.selector" (dict "root" . "component" "agents") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "cognicity.labels" . | nindent 8 }}
+        app.kubernetes.io/component: agents
+      annotations:
+        checksum/settings: {{ .Values.env | toJson | sha256sum | trunc 12 }}
+    spec:
+      terminationGracePeriodSeconds: 90  # an analysis takes about a minute; the runner drains first
+      securityContext: {{- include "cognicity.podSecurity" . | nindent 8 }}
+      initContainers: {{- include "cognicity.waitForDb" (dict "root" . "kb" true) | nindent 8 }}
+      containers:
+        - name: agents  # the LangGraph incident workflow; checkpoints in Postgres
+          image: {{ include "cognicity.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python", "-m", "cognicity.runner"]
+          {{- include "cognicity.env" . | nindent 10 }}
+          livenessProbe:  # heartbeat while every analysis thread is alive (centre/cognicity/health.py)
+            exec: { command: ["python", "-m", "cognicity.health", "agents", "30"] }
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 10
+          resources: {{- toYaml .Values.agents.resources | nindent 12 }}
+          securityContext: {{- include "cognicity.securityContext" . | nindent 12 }}
+          volumeMounts:
+            - { name: media, mountPath: /data/media }
+      volumes: {{- include "cognicity.mediaVolume" . | nindent 8 }}

@@ -1,0 +1,303 @@
+{
+  "_note": "Approximate coordinates for demo purposes. Station names marked (synthetic) are invented.",
+  "city": "Riyadh",
+  "center": {
+    "lat": 24.7136,
+    "lon": 46.6753
+  },
+  "locations": {
+    "INT-A": {
+      "name": "Intersection A - King Fahd Rd / King Abdullah Rd",
+      "name_ar": "التقاطع أ - طريق الملك فهد / طريق الملك عبدالله",
+      "lat": 24.7413,
+      "lon": 46.6578,
+      "district": "Al Olaya North"
+    },
+    "INT-B": {
+      "name": "Intersection B - Olaya St / Prince Mohammed bin Abdulaziz Rd (Tahlia)",
+      "name_ar": "التقاطع ب - شارع العليا / طريق الأمير محمد بن عبدالعزيز (التحلية)",
+      "lat": 24.6973,
+      "lon": 46.6853,
+      "district": "Al Olaya"
+    },
+    "INT-C": {
+      "name": "Intersection C - King Abdullah Rd / Prince Turki Al Awwal Rd",
+      "name_ar": "التقاطع ج - طريق الملك عبدالله / طريق الأمير تركي الأول",
+      "lat": 24.729,
+      "lon": 46.6232,
+      "district": "King Abdullah Financial District"
+    },
+    "INT-D": {
+      "name": "Intersection D - Makkah Al Mukarramah Rd / King Fahd Rd",
+      "name_ar": "التقاطع د - طريق مكة المكرمة / طريق الملك فهد",
+      "lat": 24.688,
+      "lon": 46.6883,
+      "district": "Al Murabba"
+    },
+    "NRR-E": {
+      "name": "Northern Ring Rd - Exit 5 (Othman bin Affan Rd)",
+      "name_ar": "الطريق الدائري الشمالي - مخرج 5 (طريق عثمان بن عفان)",
+      "lat": 24.7905,
+      "lon": 46.687,
+      "district": "Al Nakheel"
+    },
+    "STADIUM": {
+      "name": "King Fahd International Stadium - East Gate approach",
+      "name_ar": "استاد الملك فهد الدولي - مدخل البوابة الشرقية",
+      "lat": 24.7891,
+      "lon": 46.8396,
+      "district": "Al Nadhim"
+    },
+    "KAFD-SITE": {
+      "name": "KAFD construction site - Gate 3",
+      "name_ar": "موقع إنشاءات مركز الملك عبدالله المالي - البوابة 3",
+      "lat": 24.765,
+      "lon": 46.6405,
+      "district": "KAFD"
+    },
+    "ERR-14": {
+      "name": "Eastern Ring Rd / Khurais Rd interchange (Exit 14)",
+      "name_ar": "الطريق الدائري الشرقي / تقاطع طريق خريص (مخرج 14)",
+      "lat": 24.729,
+      "lon": 46.779,
+      "district": "Al Rawdah"
+    }
+  },
+  "cameras": [
+    {
+      "id": "cam-int-a-01",
+      "name": "Intersection A pole camera",
+      "location": "INT-A",
+      "kind": "fixed",
+      "edge_site": "edge-win-01",
+      "upload_profile": true
+    },
+    {
+      "id": "cam-int-b-01",
+      "name": "Intersection B pole camera",
+      "location": "INT-B",
+      "kind": "fixed",
+      "edge_site": "edge-win-01",
+      "upload_profile": false
+    },
+    {
+      "id": "cam-int-c-01",
+      "name": "Intersection C pole camera",
+      "location": "INT-C",
+      "kind": "fixed",
+      "edge_site": "edge-win-01",
+      "upload_profile": false
+    },
+    {
+      "id": "cam-nrr-e-01",
+      "name": "Northern Ring Rd East camera",
+      "location": "NRR-E",
+      "kind": "fixed",
+      "edge_site": "edge-win-01",
+      "upload_profile": false
+    },
+    {
+      "id": "cam-err-14-01",
+      "name": "Eastern Ring Rd Exit 14 mast camera",
+      "location": "ERR-14",
+      "kind": "fixed",
+      "edge_site": "edge-win-01",
+      "upload_profile": true,
+      "clip": "hwy_fixed_cam.mp4"
+    },
+    {
+      "id": "cam-khurais-14-01",
+      "name": "Khurais Rd Exit 14 elevated camera",
+      "location": "ERR-14",
+      "kind": "fixed",
+      "edge_site": "edge-win-01",
+      "upload_profile": true,
+      "clip": "khurais_exit14_fixed.mp4"
+    },
+    {
+      "id": "cam-lab-01",
+      "name": "Desk webcam (stands in for Intersection A)",
+      "location": "INT-A",
+      "kind": "webcam",
+      "edge_site": "edge-win-01",
+      "upload_profile": true
+    }
+  ],
+  "sensors": [
+    {
+      "id": "env-int-a-01",
+      "location": "INT-A",
+      "metrics": [
+        "pm25",
+        "pm10",
+        "co_ppm",
+        "smoke_obscuration",
+        "temperature_c"
+      ]
+    },
+    {
+      "id": "env-int-b-01",
+      "location": "INT-B",
+      "metrics": [
+        "pm25",
+        "pm10",
+        "co_ppm",
+        "smoke_obscuration",
+        "temperature_c"
+      ]
+    },
+    {
+      "id": "env-nrr-e-01",
+      "location": "NRR-E",
+      "metrics": [
+        "pm25",
+        "pm10",
+        "co_ppm",
+        "smoke_obscuration",
+        "temperature_c"
+      ]
+    },
+    {
+      "id": "env-kafd-01",
+      "location": "KAFD-SITE",
+      "metrics": [
+        "pm25",
+        "pm10",
+        "co_ppm",
+        "smoke_obscuration",
+        "temperature_c"
+      ]
+    },
+    {
+      "id": "env-stadium-01",
+      "location": "STADIUM",
+      "metrics": [
+        "pm25",
+        "pm10",
+        "co_ppm",
+        "temperature_c"
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "hosp-kfsh",
+      "type": "hospital",
+      "name": "King Faisal Specialist Hospital",
+      "lat": 24.6726,
+      "lon": 46.675,
+      "trauma_level": 1
+    },
+    {
+      "id": "hosp-kfmc",
+      "type": "hospital",
+      "name": "King Fahad Medical City",
+      "lat": 24.6889,
+      "lon": 46.705,
+      "trauma_level": 1
+    },
+    {
+      "id": "hosp-olaya",
+      "type": "hospital",
+      "name": "Olaya Medical Complex (synthetic)",
+      "lat": 24.718,
+      "lon": 46.672,
+      "trauma_level": 2
+    },
+    {
+      "id": "src-north",
+      "type": "ems_station",
+      "name": "Red Crescent Station - Al Sahafa (synthetic)",
+      "lat": 24.798,
+      "lon": 46.645
+    },
+    {
+      "id": "src-olaya",
+      "type": "ems_station",
+      "name": "Red Crescent Station - Al Olaya (synthetic)",
+      "lat": 24.705,
+      "lon": 46.68
+    },
+    {
+      "id": "cd-12",
+      "type": "civil_defense",
+      "name": "Civil Defense Station 12 - Al Mursalat (synthetic)",
+      "lat": 24.747,
+      "lon": 46.67
+    },
+    {
+      "id": "cd-07",
+      "type": "civil_defense",
+      "name": "Civil Defense Station 7 - Al Malaz (synthetic)",
+      "lat": 24.67,
+      "lon": 46.73
+    },
+    {
+      "id": "tp-north",
+      "type": "traffic_police",
+      "name": "Traffic Police - North Sector (synthetic)",
+      "lat": 24.76,
+      "lon": 46.66
+    },
+    {
+      "id": "tmc",
+      "type": "traffic_management",
+      "name": "Riyadh Traffic Management Centre (synthetic)",
+      "lat": 24.711,
+      "lon": 46.674
+    }
+  ],
+  "diversions": {
+    "INT-A": [
+      "Northbound King Fahd Rd: exit early at Al Takhassusi St, continue north to Northern Ring Rd",
+      "Eastbound King Abdullah Rd: divert via Olaya St northbound to Imam Saud bin Abdulaziz Rd",
+      "Westbound King Abdullah Rd: divert via Al Takhassusi St southbound"
+    ],
+    "INT-B": [
+      "Olaya St southbound: divert via Al Urubah Rd to King Fahd Rd",
+      "Tahlia eastbound: divert via Al Takhassusi St"
+    ],
+    "INT-C": [
+      "King Abdullah Rd westbound: divert via Prince Turki Al Awwal Rd and Northern Ring Rd"
+    ],
+    "INT-D": [
+      "Makkah Rd eastbound: divert via Al Urubah Rd",
+      "King Fahd Rd southbound: divert via Olaya St"
+    ],
+    "NRR-E": [
+      "Northern Ring Rd eastbound: exit at Exit 4 (King Abdulaziz Rd), rejoin at Exit 7",
+      "Use service road parallel to Northern Ring Rd between Exit 4 and Exit 6"
+    ],
+    "STADIUM": [
+      "Stagger exit gates; route eastbound traffic via Eastern Ring Rd",
+      "Hold signals on Al Nadhim approach for 90 s cycles"
+    ],
+    "KAFD-SITE": [
+      "No traffic diversion normally required"
+    ],
+    "ERR-14": [
+      "Eastern Ring Rd northbound: exit at Exit 13 (Al Hassan bin Ali St), rejoin at Exit 15",
+      "Khurais Rd westbound traffic: hold at the interchange ramp metering signals"
+    ]
+  },
+  "drone": {
+    "id": "drone-tello-01",
+    "name": "Tello EDU (indoor demonstration unit, KB-03 9.3)",
+    "home": "INT-A",
+    "edge_site": "edge-win-01",
+    "note": "Flies indoors at about 1.2 m; its findings are reported at the incident location it was sent to.",
+    "replay_clips": {
+      "_note": "Replay mode only (no drone connected): the recorded aerial clip that stands in for the drone's view at each location. Other locations use the edge's --replay-clip. Flights are labelled replay everywhere.",
+      "INT-A": "intersection_responders_drone.mp4",
+      "INT-B": "riyadh_drone_patrol.mp4",
+      "ERR-14": "hwy_drone_verify.mp4"
+    }
+  },
+  "weather": {
+    "wind_from_deg": 315,
+    "wind_speed_kmh": 18,
+    "temperature_c": 23,
+    "visibility_km": 10,
+    "condition": "clear"
+  }
+}

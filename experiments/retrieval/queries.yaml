@@ -1,0 +1,99 @@
+# Retrieval test set for the knowledge base: 46 questions an operator or an agent would ask,
+# each with the clause ids that answer it (binary relevance, labelled by hand from the KB text).
+# Mixed on purpose: paraphrases with no shared words ("a car is burning" -> "vehicle fire"),
+# exact policy terms ("PM10", "997"), and agent-style topic queries.
+# Limitation: written by the same team that wrote the KB, so wording may sit closer to the
+# documents than real operators' questions would.
+queries:
+  - q: how many sources must agree before a crash is considered corroborated
+    rel: ["KB-01 §2.3", "KB-01 §3.3"]
+  - q: two cars collided, who do we send
+    rel: ["KB-01 §4.1"]
+  - q: a car is burning on the highway
+    rel: ["KB-01 §4.4"]
+  - q: someone was hit by a car while crossing the street
+    rel: ["KB-01 §4.5"]
+  - q: debris fell from a truck and is blocking a lane
+    rel: ["KB-01 §4.6"]
+  - q: how fast must an ambulance arrive downtown
+    rel: ["KB-01 §6.1"]
+  - q: how long until fire and rescue reach a vehicle fire
+    rel: ["KB-01 §6.3"]
+  - q: when is the risk of a second crash in the queue highest
+    rel: ["KB-01 §7.2"]
+  - q: how long do we keep the camera footage of an accident
+    rel: ["KB-01 §5.6"]
+  - q: what must the final incident report contain
+    rel: ["KB-01 §8.1"]
+  - q: who must be told when an incident is rated High
+    rel: ["KB-02 §2.2", "KB-01 §5.4"]
+  - q: when does the emergency management director have to be informed
+    rel: ["KB-02 §2.4", "KB-02 §4.3"]
+  - q: toxic smoke from a chemical tanker, which authority is informed
+    rel: ["KB-02 §2.5", "KB-03 §4.1"]
+  - q: what does a Level 2 city escalation involve
+    rel: ["KB-02 §3.3"]
+  - q: when do we ask for national resources like an air ambulance
+    rel: ["KB-02 §3.4"]
+  - q: the duty officer did not answer the approval request
+    rel: ["KB-02 §5.3"]
+  - q: can the AI broadcast an escalation without a human approving it
+    rel: ["KB-02 §5.4", "KB-02 §5.1", "KB-05 §4.1"]
+  - q: what makes an incident critical
+    rel: ["KB-02 §10.1"]
+  - q: a crash with smoke, what severity is it
+    rel: ["KB-02 §10.2", "KB-02 §11.1"]
+  - q: busy traffic after a football match and nothing else reported
+    rel: ["KB-02 §11.2", "KB-02 §10.4", "KB-01 §10.4"]
+  - q: confidence is low, do we lower the severity
+    rel: ["KB-02 §12.3"]
+  - q: what are the confidence bands
+    rel: ["KB-02 §12.2"]
+  - q: when must a diversion be activated
+    rel: ["KB-01 §10.1", "KB-01 §10.2"]
+  - q: detour route for Intersection A
+    rel: ["KB-01 §15.1"]
+  - q: lorries over 3.5 tonnes, where do they leave the road
+    rel: ["KB-01 §11.4"]
+  - q: who can close a ring road for an hour
+    rel: ["KB-01 §12.2", "KB-01 §12.1"]
+  - q: when can the diversion be removed
+    rel: ["KB-01 §16.1"]
+  - q: carbon monoxide danger level
+    rel: ["KB-03 §3.2"]
+  - q: dust storm with poor visibility on the roads
+    rel: ["KB-03 §4.3", "KB-03 §3.4", "KB-02 §11.4"]
+  - q: is one sensor spike enough to raise an alarm
+    rel: ["KB-03 §2.2"]
+  - q: which side should fire crews approach smoke from
+    rel: ["KB-03 §5.1"]
+  - q: smoke reported near a construction site
+    rel: ["KB-03 §4.4", "KB-02 §11.3"]
+  - q: can the system launch the drone by itself
+    rel: ["KB-03 §10.5", "KB-05 §4.3"]
+  - q: the drone battery is getting low, what happens
+    rel: ["KB-03 §11.2"]
+  - q: is it too windy to fly
+    rel: ["KB-03 §11.1"]
+  - q: the drone sees normal traffic at the reported location
+    rel: ["KB-03 §13.3"]
+  - q: maximum length of a road sign message
+    rel: ["KB-04 §6.1"]
+  - q: can we name the driver or show the plate in a message
+    rel: ["KB-04 §2.5"]
+  - q: may the public advisory mention injuries
+    rel: ["KB-04 §5.2", "KB-02 §6.3"]
+  - q: which language comes first in messages
+    rel: ["KB-04 §2.1", "KB-02 §6.2"]
+  - q: does the ambulance wait for the duty officer's approval
+    rel: ["KB-04 §3.4", "KB-05 §3.4", "KB-02 §5.1"]
+  - q: what happens if the language model service is down
+    rel: ["KB-05 §7.1", "KB-05 §7.2"]
+  - q: how many times is a failed recommendation regenerated
+    rel: ["KB-05 §6.2"]
+  - q: how long is the audit trail kept
+    rel: ["KB-05 §8.2"]
+  - q: PM10 alert threshold
+    rel: ["KB-03 §3.4"]
+  - q: Red Crescent 997 dispatch channel
+    rel: ["KB-02 §6.4", "KB-01 §4.1"]

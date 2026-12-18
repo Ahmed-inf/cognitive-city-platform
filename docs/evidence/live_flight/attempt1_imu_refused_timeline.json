@@ -1,0 +1,45 @@
+{
+  "mission_id": "M-1ee1cbc5",
+  "timeline": [
+    {
+      "at": "2026-12-17T21:17:40.867905Z",
+      "state": "connecting",
+      "battery": 70,
+      "height_cm": 10,
+      "flight_s": null,
+      "message": "to Intersection A - King Fahd Rd / King Abdullah Rd",
+      "verdict_event_id": null,
+      "seen": "2026-12-18T00:17:41+03:00"
+    },
+    {
+      "at": "2026-12-17T21:17:42.693388Z",
+      "state": "taking_off",
+      "battery": 70,
+      "height_cm": 10,
+      "flight_s": null,
+      "message": null,
+      "verdict_event_id": null,
+      "seen": "2026-12-18T00:17:42+03:00"
+    },
+    {
+      "at": "2026-12-17T21:17:47.463182Z",
+      "state": "landing",
+      "battery": 67,
+      "height_cm": 80,
+      "flight_s": 0.3,
+      "message": "DroneError: drone refused 'up': error No valid imu",
+      "verdict_event_id": null,
+      "seen": "2026-12-18T00:17:47+03:00"
+    },
+    {
+      "at": "2026-12-17T21:17:51.604608Z",
+      "state": "idle",
+      "battery": 65,
+      "height_cm": 10,
+      "flight_s": null,
+      "message": "ready",
+      "verdict_event_id": null,
+      "seen": "2026-12-18T00:17:51+03:00"
+    }
+  ]
+}

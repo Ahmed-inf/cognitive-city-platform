@@ -1,0 +1,13 @@
+# A docked DJI drone (DJI Dock 2 with a Matrice 3D/3TD) flown through DJI Cloud API
+# (edge/edge_node/dji_dock.py; written to DJI's docs, not flown yet). Its video runs through the
+# same edge pipeline and reports what it sees as drone_verification events, located at the
+# incident it was sent to. The location below is only the dock's home area.
+camera_id: drone-dock-01
+location_id: ERR-14
+location_name: Eastern Ring Rd / Khurais Rd interchange (Exit 14)
+lat: 24.7291
+lon: 46.7788
+source_type: drone
+enabled_rules: [drone_verification, person_down]
+# It looks down from 60 m or higher (KB-03 11.3): the aerial model trained by experiments/train_aerial.py.
+model: models/yolo11s_visdrone_fp16_openvino_model/yolo11s_visdrone.xml

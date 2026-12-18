@@ -1,0 +1,60 @@
+# One citizen reports a fire at the Tahlia intersection. Nothing else agrees: the roadside sensor
+# reads clean air and the camera counts normal, moving traffic. Expect low confidence, the
+# contradiction stated in the findings, manual review, and a recommendation to verify (the drone).
+#
+# Times are seconds relative to the report (t = 0, stamped "now").
+name: Unconfirmed report - one citizen, nothing else agrees
+about: A single citizen reports a car fire at Tahlia; the sensor and camera show nothing. Expect low confidence and a request to verify - try the drone.
+location: INT-B
+
+# one decision per approval request, in order: first fly, then decide on what the drone saw
+decision:
+  - decision: approve
+    officer: COC duty officer (demo)
+    note: Verify first. Fly the drone; diversion and escalation wait for what it sees.
+    approve_kinds: [drone_verification]
+  - decision: approve
+    officer: COC duty officer (demo)
+    note: The drone shows normal traffic and no fire. Confirm the false alarm.
+    approve_kinds: [reclassification]
+
+context:
+  - source_type: camera
+    source_id: cam-int-b-01
+    event_type: traffic_flow
+    description: periodic vehicle count
+    from_s: -300
+    every_s: 60
+    payloads:
+      - {vehicles_on_road: 14, stopped: 0, mean_speed: 0.66}
+      - {vehicles_on_road: 15, stopped: 1, mean_speed: 0.63}
+      - {vehicles_on_road: 13, stopped: 0, mean_speed: 0.68}
+      - {vehicles_on_road: 14, stopped: 0, mean_speed: 0.65}
+      - {vehicles_on_road: 15, stopped: 0, mean_speed: 0.64}
+      - {vehicles_on_road: 14, stopped: 0, mean_speed: 0.67}
+  - source_type: sensor
+    source_id: env-int-b-01
+    event_type: sensor_reading
+    description: smoke obscuration reading
+    from_s: -120
+    every_s: 20
+    payloads:
+      - {metric: smoke_obscuration, value: 0.3, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 0.4, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 0.3, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 0.3, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 0.4, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 0.3, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 0.3, unit: "%/m", threshold: 4.0}
+
+events:
+  - at_s: 0
+    source_type: citizen
+    source_id: citizen-app
+    event_type: citizen_report
+    lat: 24.6978
+    lon: 46.6849
+    location_name: Citizen GPS near Olaya St / Tahlia
+    confidence: 0.6
+    description: >-
+      There is a car on fire at the Tahlia and Olaya junction, lots of black smoke, people running.

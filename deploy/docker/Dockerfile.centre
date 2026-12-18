@@ -1,0 +1,60 @@
+# One image for the operations centre. The command picks the role:
+#   api      uvicorn cognicity.api:app --host 0.0.0.0 --port 8000   (also serves the dashboard)
+#   worker   python -m cognicity.worker      (MQTT -> events -> incidents)
+#   agents   python -m cognicity.runner      (the LangGraph incident workflow)
+#   migrate  python -m cognicity.migrate
+#   kb       python -m cognicity.rag ingest   (load the knowledge base; safe to re-run)
+#   scenario python -m cognicity.scenario data/scenarios/assignment_example.yaml --api http://api:8000
+# Build from the repo root:  docker build -f deploy/docker/Dockerfile.centre -t cognicity-centre .
+
+# ---- dashboard: React + Vite build. Built here on Linux, so no Node toolchain is needed on the
+# host (and none of its native modules: this PC's application-control policy blocks them).
+FROM node:24-alpine AS web
+WORKDIR /web
+COPY dashboard/package.json dashboard/package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
+COPY dashboard/ ./
+RUN npm run build
+
+# ---- build: resolve dependencies from the lock file into /app/.venv -----------------------
+FROM python:3.12-slim AS build
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
+WORKDIR /app
+
+# dependencies first (cached layer), project code second
+COPY pyproject.toml uv.lock ./
+COPY contracts/pyproject.toml contracts/
+COPY edge/pyproject.toml edge/
+COPY centre/pyproject.toml centre/
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-dev --package cognicity-centre --no-install-workspace
+
+# knowledge-base reranker: pinned download (SHA-256 checked), converted to OpenVINO IR. rerank.py
+# runs on its own here, so this layer is rebuilt only when that file changes.
+COPY centre/cognicity/rerank.py /tmp/rerank.py
+RUN /app/.venv/bin/python /tmp/rerank.py fetch /app/models/reranker && rm -rf /app/models/reranker/src
+
+COPY contracts contracts
+COPY centre centre
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-dev --package cognicity-centre --no-editable
+
+# ---- runtime: slim, non-root ----------------------------------------------------------------
+FROM python:3.12-slim
+RUN useradd --uid 10001 --create-home app && mkdir -p /data/media && chown app /data/media
+COPY --from=build --chown=app /app/.venv /app/.venv
+COPY --from=build --chown=app /app/models /app/models
+COPY --from=web --chown=app /web/dist /app/dashboard/dist
+# policy documents (ingested by `python -m cognicity.rag ingest`) and the city map
+COPY --chown=app knowledge_base /app/knowledge_base
+COPY --chown=app data/geo /app/data/geo
+COPY --chown=app data/scenarios /app/data/scenarios
+ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 MEDIA_ROOT=/data/media \
+    KB_DIR=/app/knowledge_base GEO_PATH=/app/data/geo/riyadh.json RERANK_DIR=/app/models/reranker \
+    DASHBOARD_DIR=/app/dashboard/dist
+WORKDIR /app
+USER 10001
+EXPOSE 8000
+HEALTHCHECK --interval=15s --timeout=3s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')" || exit 1
+CMD ["uvicorn", "cognicity.api:app", "--host", "0.0.0.0", "--port", "8000"]

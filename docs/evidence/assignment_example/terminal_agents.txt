@@ -1,0 +1,27 @@
+2026-12-16 08:49:27,334 INFO centre.runner: runner up: 4 threads, started 2026-12-16T08:49:27+00:00
+2026-12-16 08:52:37,112 INFO centre.runner: INC-1043 run 1: 3 events
+2026-12-16 08:52:39,957 INFO centre.agents: INC-1043 run 1: perception done in 2838 ms
+2026-12-16 08:52:49,932 INFO centre.agents: INC-1043 run 1: investigation done in 9970 ms
+2026-12-16 08:52:51,268 INFO centre.agents: INC-1043 run 1: retrieve done in 1332 ms
+2026-12-16 08:53:06,516 INFO centre.agents: INC-1043 run 1: planning done in 15242 ms
+2026-12-16 08:53:06,521 INFO centre.agents: INC-1043 run 1: policy_check done in 0 ms
+2026-12-16 08:53:06,528 INFO centre.agents: INC-1043 run 1: dispatch done in 3 ms
+2026-12-16 08:53:20,629 INFO centre.agents: INC-1043 run 1: coordination done in 14095 ms
+2026-12-16 08:53:20,637 INFO centre.agents: INC-1043 run 1: request_approval done in 2 ms
+2026-12-16 08:53:20,642 INFO centre.runner: INC-1043 run 1: waiting for the duty officer
+2026-12-16 08:53:23,151 INFO centre.runner: INC-1043 run 1: resuming with approve
+2026-12-16 08:53:23,156 INFO centre.agents: INC-1043 run 1: await_approval done in 1 ms
+2026-12-16 08:53:23,165 INFO centre.agents: INC-1043 run 1: release done in 4 ms
+2026-12-16 08:53:23,173 INFO centre.agents: INC-1043 run 1: report done in 2 ms
+2026-12-16 08:53:23,176 INFO centre.runner: INC-1043 run 1: Multi-vehicle collision, High, confidence 92%
+2026-12-16 08:53:41,725 INFO centre.runner: INC-1043 run 2: 4 events
+2026-12-16 08:53:48,518 INFO centre.agents: INC-1043 run 2: perception done in 6784 ms
+2026-12-16 08:54:01,857 INFO centre.agents: INC-1043 run 2: investigation done in 13334 ms
+2026-12-16 08:54:03,252 INFO centre.agents: INC-1043 run 2: retrieve done in 1389 ms
+2026-12-16 08:54:19,354 INFO centre.agents: INC-1043 run 2: planning done in 16097 ms
+2026-12-16 08:54:19,358 INFO centre.agents: INC-1043 run 2: policy_check done in 0 ms
+2026-12-16 08:54:19,362 INFO centre.agents: INC-1043 run 2: dispatch done in 0 ms
+2026-12-16 08:54:45,157 INFO centre.agents: INC-1043 run 2: coordination done in 25791 ms
+2026-12-16 08:54:45,163 INFO centre.agents: INC-1043 run 2: request_approval done in 0 ms
+2026-12-16 08:54:45,169 INFO centre.agents: INC-1043 run 2: report done in 2 ms
+2026-12-16 08:54:45,173 INFO centre.runner: INC-1043 run 2: Multi-vehicle collision, High, confidence 100%

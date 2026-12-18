@@ -1,0 +1,12 @@
+CogniCity operations centre, release {{ .Release.Name }} in namespace {{ .Release.Namespace }}.
+
+Console and API:  http://localhost:{{ .Values.api.service.port }}   (LoadBalancer; on Docker Desktop it is localhost)
+MQTT for the edge: {{ include "cognicity.mqttUrl" . }} inside the cluster
+{{- if and .Values.mqtt.enabled (eq .Values.mqtt.service.type "LoadBalancer") }}, mqtt://localhost:{{ .Values.mqtt.service.port }} from this machine{{ end }}
+
+  kubectl -n {{ .Release.Namespace }} get pods
+  kubectl -n {{ .Release.Namespace }} logs job/{{ include "cognicity.name" . }}-setup-{{ .Release.Revision }} -c migrate
+
+Run the brief's example against this release:
+  kubectl -n {{ .Release.Namespace }} exec deploy/{{ include "cognicity.name" . }}-api -- \
+    python -m cognicity.scenario data/scenarios/assignment_example.yaml --api http://localhost:8000

@@ -1,0 +1,11 @@
+# Fixed pole camera on the Eastern Ring Rd / Khurais Rd interchange.
+# Default demo clip: data/videos/hwy_fixed_cam.mp4 (jackknifed truck, Pexels 12753261).
+camera_id: cam-err-14-01
+location_id: ERR-14
+location_name: Eastern Ring Rd / Khurais Rd interchange (Exit 14)
+lat: 24.7290
+lon: 46.7790
+source_type: camera
+zones:
+  # carriageway only; the parked cars beside the road stay outside this polygon
+  road: [[0.09, 1.0], [0.675, 0.155], [0.77, 0.155], [1.0, 0.86], [1.0, 1.0]]

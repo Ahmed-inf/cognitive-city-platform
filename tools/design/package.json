@@ -1,0 +1,14 @@
+{
+  "name": "cognicity-design",
+  "private": true,
+  "type": "module",
+  "description": "Draws the design package's diagrams (SVG and PNG, light and dark) and prints the briefs and the deck to PDF.",
+  "scripts": {
+    "build": "node build.mjs",
+    "print": "node print.mjs"
+  },
+  "devDependencies": {
+    "lucide-static": "^0.560.0",
+    "playwright-core": "^1.56.0"
+  }
+}

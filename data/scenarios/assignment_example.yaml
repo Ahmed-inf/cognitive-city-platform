@@ -1,0 +1,106 @@
+# The assignment's example input, as it would arrive from the city's sources:
+#   "Heavy congestion at Intersection A"   (edge camera rule)
+#   "Smoke above threshold"                (roadside environmental sensor)
+#   "Citizen reports vehicle accident"     (citizen app, free text)
+# Expected shape of the answer: Multi-Vehicle Collision, High, high confidence,
+# actions with supporting policy sources.
+#
+# Times are seconds relative to the citizen report (t = 0, stamped "now").
+name: Assignment example - congestion, smoke and a citizen report at Intersection A
+about: The brief's example input. Expect a multi-vehicle collision, High, with responders and diversions cited to the procedures.
+location: INT-A
+
+# The duty officer's answer when the workflow pauses for approval. Remove it to answer
+# yourself through POST /api/incidents/<id>/decision (or let the 3-minute timeout apply).
+decision:
+  decision: approve
+  officer: COC duty officer (demo)
+  note: Diversion, escalation and the drone flight approved.
+
+# Context the agents can query (stored, never opens an incident)
+context:
+  - source_type: camera
+    source_id: cam-int-a-01
+    event_type: traffic_flow
+    description: periodic vehicle count
+    from_s: -540
+    every_s: 60
+    payloads:
+      - {vehicles_on_road: 11, stopped: 0, mean_speed: 0.62}
+      - {vehicles_on_road: 12, stopped: 0, mean_speed: 0.58}
+      - {vehicles_on_road: 12, stopped: 0, mean_speed: 0.60}
+      - {vehicles_on_road: 13, stopped: 1, mean_speed: 0.55}
+      - {vehicles_on_road: 12, stopped: 0, mean_speed: 0.57}
+      - {vehicles_on_road: 14, stopped: 2, mean_speed: 0.41}
+      - {vehicles_on_road: 18, stopped: 6, mean_speed: 0.18}
+      - {vehicles_on_road: 22, stopped: 11, mean_speed: 0.07}
+      - {vehicles_on_road: 24, stopped: 15, mean_speed: 0.04}
+  - source_type: sensor
+    source_id: env-int-a-01
+    event_type: sensor_reading
+    description: smoke obscuration reading
+    from_s: -110
+    every_s: 10
+    payloads:
+      - {metric: smoke_obscuration, value: 0.4, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 0.5, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 0.5, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 2.1, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 4.4, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 5.3, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 5.9, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 6.1, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 6.0, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 6.2, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 6.1, unit: "%/m", threshold: 4.0}
+      - {metric: smoke_obscuration, value: 6.3, unit: "%/m", threshold: 4.0}
+  - source_type: sensor
+    source_id: env-int-a-01
+    event_type: sensor_reading
+    description: carbon monoxide reading
+    from_s: -110
+    every_s: 10
+    payloads:
+      - {metric: co_ppm, value: 2.1, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 2.3, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 2.2, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 6.8, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 11.5, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 14.9, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 17.2, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 18.0, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 17.6, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 18.3, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 18.1, unit: ppm, threshold: 35}
+      - {metric: co_ppm, value: 17.9, unit: ppm, threshold: 35}
+
+# Trigger events, in order of arrival
+events:
+  - at_s: -90
+    source_type: camera
+    source_id: cam-int-a-01
+    event_type: congestion
+    location_id: INT-A
+    confidence: 0.9
+    description: "Heavy congestion: 22 vehicles, mean speed 0.07 box-heights/s"
+    payload: {vehicles_on_road: 22, mean_speed: 0.07}
+
+  - at_s: -50
+    source_type: sensor
+    source_id: env-int-a-01
+    event_type: sensor_threshold
+    location_id: INT-A
+    description: "Smoke obscuration 5.3 %/m, above the 4 %/m alert threshold"
+    payload: {metric: smoke_obscuration, value: 5.3, unit: "%/m", threshold: 4.0, consecutive_over: 2}
+
+  - at_s: 0
+    source_type: citizen
+    source_id: citizen-app
+    event_type: citizen_report
+    lat: 24.7424
+    lon: 46.6571
+    location_name: Citizen GPS near King Fahd Rd / King Abdullah Rd
+    confidence: 0.6
+    description: >-
+      Two cars just crashed in the middle of the King Fahd and King Abdullah intersection.
+      Smoke is coming out of one of them and traffic going north is completely stuck.

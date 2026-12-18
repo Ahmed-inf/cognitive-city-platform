@@ -1,0 +1,106 @@
+# Operations centre on one machine:   docker compose up -d --build
+# The edge node runs outside (next to the cameras; on this PC natively on Windows for the NPU)
+# and publishes to mqtt://localhost:1883. The dashboard and API are on http://localhost:8000.
+
+x-centre: &centre
+  build: { context: ., dockerfile: deploy/docker/Dockerfile.centre }
+  image: cognicity-centre:dev
+  env_file: [{ path: .env, required: false }]
+  environment:
+    DATABASE_URL: postgresql://cognicity:cognicity@postgres:5432/cognicity
+    MQTT_URL: mqtt://mosquitto:1883
+    MEDIA_ROOT: /data/media
+  volumes:
+    - ./data/media:/data/media
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: cognicity
+      POSTGRES_PASSWORD: cognicity
+      POSTGRES_DB: cognicity
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cognicity"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes:
+      - ./deploy/compose/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mqttdata:/mosquitto/data
+    restart: unless-stopped
+
+  migrate:
+    <<: *centre
+    command: ["python", "-m", "cognicity.migrate"]
+    healthcheck: { disable: true }  # the image's check probes the API port
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  worker:
+    <<: *centre
+    command: ["python", "-m", "cognicity.worker"]
+    healthcheck:  # no HTTP port: a heartbeat file while connected to the broker (cognicity/health.py)
+      test: ["CMD", "python", "-m", "cognicity.health", "worker", "120"]
+      interval: 30s
+      start_period: 30s
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      mosquitto: { condition: service_started }
+    restart: unless-stopped
+
+  kb:  # embeds the knowledge base; unchanged documents are skipped, so it is cheap to re-run
+    <<: *centre
+    command: ["python", "-m", "cognicity.rag", "ingest"]
+    healthcheck: { disable: true }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: "no"
+
+  agents:  # the incident workflow; scale like the worker: docker compose up -d --scale agents=2
+    <<: *centre
+    command: ["python", "-m", "cognicity.runner"]
+    healthcheck:  # heartbeat while every analysis thread is alive (cognicity/health.py)
+      test: ["CMD", "python", "-m", "cognicity.health", "agents", "30"]
+      interval: 30s
+      start_period: 30s
+    stop_grace_period: 90s  # an analysis takes about a minute; let it finish before the container stops
+    depends_on:
+      kb: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  api:
+    <<: *centre
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  test:  # centre + contract tests on Linux against this Postgres:  docker compose run --rm test
+    profiles: [test]
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    working_dir: /src
+    environment:
+      DATABASE_URL: postgresql://cognicity:cognicity@postgres:5432/cognicity
+      UV_PROJECT_ENVIRONMENT: /venv  # never the Windows .venv in the mounted repo
+      UV_LINK_MODE: copy
+      UV_CACHE_DIR: /uvcache
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes: [".:/src", "testvenv:/venv", "uvcache:/uvcache"]
+    command: ["uv", "run", "--frozen", "--package", "cognicity-centre", "--with", "pytest",
+              "pytest", "-q", "-p", "no:cacheprovider", "centre/tests", "contracts/tests"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  mqttdata:
+  testvenv:
+  uvcache:

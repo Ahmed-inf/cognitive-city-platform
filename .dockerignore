@@ -1,0 +1,18 @@
+# Only source and lock files go into the build context.
+_v1/
+.venv/
+**/__pycache__/
+**/.pytest_cache/
+.git/
+.env
+models/
+data/*
+!data/geo
+!data/scenarios
+vids/
+runs/
+docs/
+experiments/
+dashboard/node_modules/
+dashboard/dist/
+*.log

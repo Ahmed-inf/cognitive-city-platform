@@ -1,0 +1,10 @@
+# Intersection A pole camera. Used as the camera profile for clips uploaded from the dashboard
+# that stand for Intersection A. Uploaded footage has unknown framing, so there is no road zone
+# (the whole frame counts as road): expect parked cars to read as stopped vehicles.
+camera_id: cam-int-a-01
+location_id: INT-A
+location_name: Intersection A - King Fahd Rd / King Abdullah Rd
+lat: 24.7413
+lon: 46.6578
+source_type: camera
+enabled_rules: [stopped_vehicle, collision_suspected, congestion, pedestrian_on_road]
