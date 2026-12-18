@@ -123,14 +123,14 @@
     <tr><td>Policy retrieval, 46 labelled questions</td><td>Hit@1 0.913, MRR@10 0.947; without the embedding service 0.85, where plain full-text scored 0.57</td><td class="mono">experiments/retrieval/RESULTS.md</td></tr>
     <tr><td>Event delivery under failure</td><td>58 of 58 events stored exactly once; after a broker restart 6 of 6 (0 of 6 before the outbox)</td><td class="mono">docs/decisions/002</td></tr>
     <tr><td>The brief's example, end to end</td><td>29 s to dispatch, 44 s to the approval card, 128 s to confirmation by the drone; 92% → 100%</td><td class="mono">docs/evidence/assignment_example/</td></tr>
-    <tr><td>Automated tests</td><td>79 in the centre (graph, policy, retrieval, API, database), 21 on the edge (scene rules, outbox, drone bridge)</td><td class="mono">centre/tests, edge/tests</td></tr>
+    <tr><td>Automated tests</td><td>86 in the centre (graph, policy, retrieval, API, database), 44 on the edge (scene rules, outbox, drone); CI runs them on every push</td><td class="mono">centre/tests, edge/tests</td></tr>
   </table>
 
   <h2><span class="n">A3</span>Where the prototype stands, honestly</h2>
   <ul>
     <li>The language models today are Google's Gemini over its API (<span class="mono">gemini-4-hydrogen</span> for the agents, <span class="mono">gemini-3.5-flash</span> as fallback and for the operator assistant). A sovereign deployment needs a local model server and a re-run of the evaluation with the chosen model.</li>
     <li>The detectors were measured on public and staged clips, not on the city's own cameras at night, in dust or in heat haze. Commissioning includes measuring them per camera and fine-tuning where needed.</li>
-    <li>Drone flights so far are recordings replayed through the real edge bridge. The Tello EDU is only a lab unit; the city would fly an approved docked drone (e.g. DJI Dock 2, Matrice 3D) registered with GACA.</li>
+    <li>The lab Tello EDU has flown from the console (<span class="mono">docs/evidence/live_flight</span>); full observation flights are replays. The city would fly an approved docked drone (e.g. DJI Dock 2, Matrice 3D), GACA-registered.</li>
     <li>Confidence weights are documented assumptions until the city's incident history allows them to be fitted.</li>
   </ul>
   <div class="foot"><span>CogniCity · Solution design brief · Appendix A</span><span>A</span></div>

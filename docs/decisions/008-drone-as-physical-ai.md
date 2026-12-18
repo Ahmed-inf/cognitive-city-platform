@@ -26,4 +26,4 @@
 | Limits enforced in the centre | A network failure would leave the drone without them |
 
 ## Evidence
-`docs/evidence/assignment_example/05_drone_flight.png`; `edge/edge_node/drone.py`, `edge/tests/test_drone.py`; `edge/edge_node/dji_dock.py`, `edge/tests/test_dji_dock.py` (DJI dock, simulated only).
+`docs/evidence/live_flight/` (the real lab drone launched from the console); `docs/evidence/assignment_example/05_drone_flight.png`; `edge/edge_node/drone.py`, `edge/tests/test_drone.py`; `edge/edge_node/dji_dock.py`, `edge/tests/test_dji_dock.py` (DJI dock, simulated only).

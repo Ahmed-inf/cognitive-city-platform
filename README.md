@@ -186,7 +186,9 @@ Every design choice, with the options considered: [`docs/decisions/`](docs/decis
   with a local model server behind the same interface (decision 010), and re-runs the evaluation.
 - **One edge box per junction**; on the demo laptop, one machine is both the edge and the centre.
 - **The Tello EDU is a lab unit, not the city's drone.** It flies indoors at about 1.2 m to show the
-  workflow. In the city the bridge drives a docked drone of an approved type (for example a DJI
+  workflow. It has been launched from the console for real: live video, take-off, and an automatic
+  landing when it refused a command (`docs/evidence/live_flight/`). The full observation flights
+  in the evidence still use recorded clips. In the city the bridge drives a docked drone of an approved type (for example a DJI
   Matrice 3D in a DJI Dock 2), registered with GACA and flown under its operating permit, with any
   approvals other agencies require. Only the driver changes (`Driver` in `edge/edge_node/drone.py`).
   The DJI driver flies to a point 50 m short of the scene at 60 m, checks wind and rain at the dock,

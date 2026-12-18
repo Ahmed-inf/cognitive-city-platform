@@ -1,0 +1,10 @@
+2026-12-18 00:11:42,324 INFO edge.service: edge service edge-win-01 running (drone: live)
+Traceback (most recent call last):
+  File "edge\edge_node\drone.py", line 451, in _fly
+    d.rise(lim.rise_cm)
+  File "edge\edge_node\drone.py", line 210, in rise
+    self.send(f"up {max(20, min(cm, 100))}", timeout_s=10)
+  File "edge\edge_node\drone.py", line 148, in send
+    raise DroneError(f"drone refused '{cmd.split()[0]}': {answer}")
+edge_node.drone.DroneError: drone refused 'up': error No valid imu
+2026-12-18 00:17:51,604 INFO edge.drone: mission M-1ee1cbc5: aborted (DroneError: drone refused 'up': error No valid imu)

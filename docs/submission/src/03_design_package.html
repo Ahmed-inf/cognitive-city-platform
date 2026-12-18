@@ -101,7 +101,7 @@
     <tr><th style="width:31%">The brief asks for</th><th>Delivered</th><th style="width:27%">Evidence</th></tr>
     <tr><td class="k">Phase 1 · Solution design brief</td><td>Data sources; AI components for detection, classification, recommended actions and escalation</td><td class="mono small">01_solution_design.pdf</td></tr>
     <tr><td class="k">Phase 2 · Agentic AI design</td><td>The four agents, interaction and data-flow diagrams, the decomposition, the example as it ran</td><td class="mono small">02_agentic_design.pdf</td></tr>
-    <tr><td class="k">Phase 3 · Prototype (LangGraph)</td><td>Ingestion, orchestration, correlation, actions, report; bonus vision pipeline on the NPU</td><td class="mono small">centre/ · edge/ · 79 + 21 tests</td></tr>
+    <tr><td class="k">Phase 3 · Prototype (LangGraph)</td><td>Ingestion, orchestration, correlation, actions, report; bonus vision pipeline on the NPU</td><td class="mono small">centre/ · edge/ · 86 + 44 tests</td></tr>
     <tr><td class="k">Phase 4 · Policy RAG, 3–5 documents</td><td>5 documents, about 13 pages, 200 clauses; every action cites a clause</td><td class="mono small">knowledge_base/</td></tr>
     <tr><td class="k">Design package</td><td>This deck: architecture 5–7 · agent design 8–13 and 16 · RAG design 14–15 · deployment strategy 17–19</td><td class="mono small">03_design_package.pdf / .pptx</td></tr>
     <tr><td class="k">Source code, configuration, samples</td><td>Docker Compose and Helm; scenario files; sample inputs</td><td class="mono small">deploy/ · data/scenarios/</td></tr>
@@ -156,7 +156,7 @@
           <div class="stat"><div class="v">+3.58</div><div class="l">log-odds a direct drone verdict adds: 92% → 100% in the brief's example</div></div>
         </div>
       </div>
-      <div class="card item physical" style="margin-top:22px"><span class="tile sm"><i data-icon="drone"></i></span><div><h3>In the city, an approved drone</h3><p>A docked drone of an approved type, e.g. a DJI Matrice 3D in a DJI Dock 2, registered with GACA. Its driver is written, not yet flown. The Tello EDU is the indoor lab unit.</p></div></div>
+      <div class="card item physical" style="margin-top:22px"><span class="tile sm"><i data-icon="drone"></i></span><div><h3>Tested on a real drone</h3><p>The lab Tello EDU, launched from the console: live video, take-off, and a landing on its own when it refused a command. The city flies an approved docked drone (e.g. DJI Matrice 3D in a Dock 2), GACA-registered; that driver is written, not yet flown.</p></div></div>
     </div>
     <div style="flex:1;gap:11px" class="grid">
       <div class="item human"><span class="tile sm"><i data-icon="user-check"></i></span><div><h3>A person launches it</h3><p>Agents recommend a flight; the officer's approval launches it</p></div></div>
@@ -169,7 +169,7 @@
     </div>
   </div>
   <div class="foot"><span><b>CogniCity</b> · Design package · Architecture</span><span>Ahmed Ibnouf · 7</span></div>
-  <aside class="notes">Physical AI, kept deliberately narrow: observe only. The limits live on the edge, in the drone bridge, so they hold even if the network to the centre fails. The detector trained on street-level images found nothing from above, so we fine-tuned YOLO11s on VisDrone for 22 minutes; the verdict then returns as new evidence and starts a second analysis. Flights in the evidence are replays of recorded clips through the real bridge. The Tello EDU is only the lab unit, flown indoors to show the workflow; it is not the drone we propose for the city. In the city the same bridge drives a docked drone of an approved type, such as a DJI Matrice 3D in a DJI Dock 2, registered with GACA and flown under its permit. Docked, because DJI's Cloud API flies an aircraft from a control room only through a dock. Its driver is written to DJI's published protocol and tested against a simulated dock, but has not flown. Outdoors it flies to a point 50 metres short of the scene at 60 metres, checks wind and rain at the dock, and returns home.</aside>
+  <aside class="notes">Physical AI, kept deliberately narrow: observe only. The limits live on the edge, in the drone bridge, so they hold even if the network to the centre fails. The detector trained on street-level images found nothing from above, so we fine-tuned YOLO11s on VisDrone for 22 minutes; the verdict then returns as new evidence and starts a second analysis. We tested it on a real drone: from the console, the lab Tello EDU read its battery, started its live video and took off, and when it refused the next command the bridge landed it on its own, as designed. That flight also found two problems no fake drone could, both fixed. The full observation flights in the evidence are recorded clips replayed through the same bridge. The Tello is only the lab unit; it is not the drone we propose for the city. In the city the same bridge drives a docked drone of an approved type, such as a DJI Matrice 3D in a DJI Dock 2, registered with GACA and flown under its permit. Docked, because DJI's Cloud API flies an aircraft from a control room only through a dock. Its driver is written to DJI's published protocol and tested against a simulated dock, but has not flown. Outdoors it flies to a point 50 metres short of the scene at 60 metres, checks wind and rain at the dock, and returns home.</aside>
 </section>
 
 <!-- 8 ============================== FOUR AGENTS -->
@@ -441,11 +441,12 @@
     <div class="stat big data"><div class="v">58 / 58</div><div class="l">events stored exactly once under failure</div><div class="tiny faint">docs/decisions/002</div></div>
     <div class="stat big out"><div class="v">29 s</div><div class="l">to three services dispatched, the brief's example</div><div class="tiny faint">docs/evidence/</div></div>
     <div class="stat big agent"><div class="v">92 → 100%</div><div class="l">confidence before and after the drone</div><div class="tiny faint">docs/evidence/</div></div>
-    <div class="stat big human"><div class="v">79 + 21</div><div class="l">automated tests, centre and edge</div><div class="tiny faint">centre/tests, edge/tests</div></div>
+    <div class="stat big human"><div class="v">86 + 44</div><div class="l">automated tests, centre and edge, run by CI on every push</div><div class="tiny faint">centre/tests, edge/tests</div></div>
   </div>
   <p class="small muted" style="margin-top:56px">Development machine: Intel Core Ultra 7 265K (CPU, Arc iGPU, AI Boost NPU). Language models: gemini-4-hydrogen for the agents, gemini-3.5-flash as fallback; 5 calls and 39–59 s of model time per analysis.</p>
+  <p class="small muted" style="margin-top:14px">Also run for real: the lab Tello EDU launched from the console, with live video, take-off and an automatic landing (docs/evidence/live_flight); and the platform on Kubernetes through a database outage, ready again in 5 s with no pod restarts (docs/evidence/kubernetes).</p>
   <div class="foot"><span><b>CogniCity</b> · Design package</span><span>Ahmed Ibnouf · 20</span></div>
-  <aside class="notes">Eight numbers, each with the file that proves it. The detector timings are on the NPU of the development machine; retrieval is measured against labelled questions; delivery under failure is a scripted failure test; and the end-to-end figures are from the recorded run of the brief's example.</aside>
+  <aside class="notes">Eight numbers, each with the file that proves it. The detector timings are on the NPU of the development machine; retrieval is measured against labelled questions; delivery under failure is a scripted failure test; and the end-to-end figures are from the recorded run of the brief's example. Beyond the numbers, two things ran on real hardware and infrastructure: the lab drone launched from the console, and the platform on Kubernetes surviving a database outage.</aside>
 </section>
 
 <!-- 21 ============================== LIMITS AND ROADMAP -->
@@ -473,7 +474,7 @@
     </div>
   </div>
   <div class="foot"><span><b>CogniCity</b> · Design package</span><span>Ahmed Ibnouf · 21</span></div>
-  <aside class="notes">What is not done yet, said plainly. The language models run over Google's API; for data residency, a local model server goes behind the same interface and the evaluation is re-run. The detectors have not seen the city's own cameras in Riyadh's night, dust and haze, so commissioning measures each camera. The drone evidence is replayed through the real bridge, and the Tello is a lab unit: the city flies an approved docked drone, registered with GACA. Its DJI driver is written but tested only against a simulated dock; its first runs use DJI's simulated mission. The confidence weights are documented assumptions. The pilot plan addresses each.</aside>
+  <aside class="notes">What is not done yet, said plainly. The language models run over Google's API; for data residency, a local model server goes behind the same interface and the evaluation is re-run. The detectors have not seen the city's own cameras in Riyadh's night, dust and haze, so commissioning measures each camera. The drone has flown for real as the lab Tello, launched from the console with a safe automatic landing; the full observation flights are still replays through the same bridge. The Tello is a lab unit: the city flies an approved docked drone, registered with GACA. Its DJI driver is written but tested only against a simulated dock; its first runs use DJI's simulated mission. The confidence weights are documented assumptions. The pilot plan addresses each.</aside>
 </section>
 
 <!-- 22 ============================== RESOURCES -->
