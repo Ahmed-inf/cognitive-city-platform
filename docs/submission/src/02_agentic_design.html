@@ -9,7 +9,7 @@
 
 <!-- ============================== PAGE 1 ============================== -->
 <section class="page">
-  <div class="run"><span><b>CogniCity</b> · Agentic AI design</span><span>Technical proposal · December 2026</span></div>
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design</span><span>Technical proposal · Ahmed Ibnouf · December 2026</span></div>
 
   <h1>Four agents, one graph, and a person in charge</h1>
   <p class="lede">How the platform reasons about an incident: what each agent does, why the work is split this way, how data moves, and the brief's example exactly as it ran. Built on LangGraph; numbers are from the recorded run in <span class="mono">docs/evidence/assignment_example/</span>.</p>
@@ -44,7 +44,7 @@
 
 <!-- ============================== PAGE 2 ============================== -->
 <section class="page">
-  <div class="run"><span><b>CogniCity</b> · Agentic AI design</span><span>Technical proposal · December 2026</span></div>
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design</span><span>Technical proposal · Ahmed Ibnouf · December 2026</span></div>
 
   <h2 style="margin-top:0"><span class="n">3</span>Data flow</h2>
   <figure style="width:88%;margin-left:auto;margin-right:auto">
@@ -69,7 +69,7 @@
 
 <!-- ============================== APPENDIX A ============================== -->
 <section class="page appendix">
-  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · Ahmed Ibnouf · December 2026</span></div>
   <h1>A. The workflow trace</h1>
   <p class="lede">Every node writes to an audit trace in Postgres: its output, its timing, each model call with tokens, each tool call with its arguments and result, and every decision. INC-1043 has 58 records; the console shows them in the Audit trace tab.</p>
   <table>
@@ -114,7 +114,7 @@
 
 <!-- ============================== APPENDIX B ============================== -->
 <section class="page appendix">
-  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · Ahmed Ibnouf · December 2026</span></div>
   <h1>B. Confidence and the policy check</h1>
   <h2><span class="n">B1</span>Confidence is computed from the evidence</h2>
   <p>Each piece of evidence moves the log-odds from a 20% prior by the source's documented reliability <i>q</i> (KB-02 §12), scaled by how it relates to the hypothesis <i>r</i> (direct 1, consistent 0.35, conflicting −1, not observed −0.35). A second event from the same source counts half, so one noisy camera cannot outvote three sources:</p>
@@ -154,7 +154,7 @@
 
 <!-- ============================== APPENDIX C ============================== -->
 <section class="page appendix">
-  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · Ahmed Ibnouf · December 2026</span></div>
   <h1>C. Policy retrieval (RAG)</h1>
   <p class="lede">The knowledge base is five policy documents, about 6,000 words (13 pages), split at the clause: one numbered clause is one passage with its heading path, so a citation such as <span class="mono">KB-02 §5.1</span> points at exactly one rule.</p>
   <figure><img src="../../diagrams/rag.svg" alt="Policy RAG design"></figure>
@@ -173,7 +173,7 @@
 
 <!-- ============================== APPENDIX D ============================== -->
 <section class="page appendix">
-  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · December 2026</span></div>
+  <div class="run"><span><b>CogniCity</b> · Agentic AI design · Appendix</span><span>Technical proposal · Ahmed Ibnouf · December 2026</span></div>
   <h1>D. Four scenarios through the agents</h1>
   <p class="lede">Each scenario is a YAML file of timed events (<span class="mono">data/scenarios/</span>), sent through the real ingest path. The duty officer's answer is scripted; everything else is the platform. Reports, traces and screenshots are in <span class="mono">docs/evidence/</span>.</p>
   <table>

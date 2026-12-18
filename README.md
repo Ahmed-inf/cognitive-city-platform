@@ -1,5 +1,7 @@
 # CogniCity: edge, agentic and physical AI for a Saudi cognitive city
 
+By **Ahmed Ibnouf** · December 2026
+
 CogniCity turns traffic cameras, environmental sensors, emergency calls and citizen reports into
 verified, policy-grounded incidents. Detection runs on an Intel edge box where the video is recorded
 (YOLO11s on the NPU with OpenVINO). Four AI agents in the operations centre (LangGraph) classify the

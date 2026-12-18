@@ -19,6 +19,7 @@ def build(preview: Path, name: str, out: Path) -> int:
     deck = Presentation()
     deck.slide_width, deck.slide_height = Inches(13.333), Inches(7.5)
     deck.core_properties.title = "CogniCity: design package"
+    deck.core_properties.author = "Ahmed Ibnouf"
     blank = deck.slide_layouts[6]
     for i, meta in enumerate(slides, start=1):
         image = preview / f"{name}_p{i}.png"

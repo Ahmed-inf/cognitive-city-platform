@@ -94,6 +94,8 @@ td.k { font-weight: 650; white-space: nowrap; }
 /* title slide */
 .cover h1 { font-size: 50px; line-height: 1.06; }
 .cover .sub { font-size: 20px; }
+.cover .byline { font-size: 17px; color: var(--ink); margin: 0; }
+.cover .byline b { color: var(--brand); }
 
 /* density variants */
 .roomy .card { padding: 20px 22px; }
